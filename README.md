@@ -24,7 +24,6 @@ Units throughout: distances in Angstrom, energies in kelvin (convert with `GHZ_P
 | `data/` | digitised measured spectrum used for comparison |
 | `docs/model_description/` | LaTeX source of the model description (theory, derivations, workflow); see *Documentation* |
 | `docs/STATUS.md` | status, known issues, open points and roadmap |
-| `verification/` | numerical consistency checks of the linear spin-wave derivations in the document |
 
 ## Install
 
