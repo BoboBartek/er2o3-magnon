@@ -4,48 +4,21 @@ Applies to the first public draft (v0.1.0), December 2026.
 
 ## Disclaimer
 
-This is an early, unreviewed research code and document. Both may contain errors: in equations, derivations, numerical values, references and
-implementation. Parts of the document describe functions that are not (yet) in the package. The package has no automated test suite and has not
-been physically validated. The list below is the authors' own current
-account of what is unverified or wrong; it is probably not complete. The software and the document are provided as is, without warranty
-of any kind (see [`LICENSE`](../LICENSE)). Please do not cite results from this repository as established, and check anything you rely on.
+This is an early, unreviewed research code and document (in progress). Both may contain errors: in equations, derivations, numerical values, and implementation. Parts of the document will describe functions that are not (yet) in the package. 
+A work in progress item is an automated test suite for several workflows, which the package does not currently have. 
+
+The list below is the authors' own current account of what is unverified or wrong; it is probably not complete. The software and the document are provided as is, without warranty
+of any kind (see [`LICENSE`](../LICENSE)). 
+Please do not cite results from this repository as established, and check anything you rely on.
 
 ## Known issues to fix
 
 **Document errors and editorial**
-
-1. **Periodicity relation (Section 5.5, label `eq:Gshift`).** It is written
-   H(**k**+**G**) = U_G H(**k**) U_G†. The correct relation is
-   H(**k**+**G**) = U_G† H(**k**) U_G with U_G = diag(e^{i**G**·**r**_A} 𝟙₂); this was verified
-   numerically (`verification/check_lswt.py`), and the proof of the mirror-partner proposition uses the corrected form.
-2. **Typos in Section 5.** "than" → "then" (5.1); "Boguliobov" → "Bogoliubov" (5.1);
-   "Lifschitz" → "Lifshitz" (5.1); "e^{-iw_n t}" → "e^{-iω_n(**k**)t}" (5.3.3).
-3. **Structure of Section 5.** The subsections "When the solver refuses", "Branch tracking" and
-   "From code to equations" sit under "Dipolar lattice sums by Ewald summation" but concern the
-   eigensolver and the band paths; they should move to 5.2.4 and 5.5.
-4. **Notation.** In the document H(**k**) is the stiffness matrix and M(**k**) = iS₀𝕁H(**k**) the dynamical
-   matrix, whereas the experimental Supplement calls the stiffness M(**k**).
-5. **Typesetting.** A few tables and code lines overflow the margin.
-
-**Consistency between the document and the package**
-
-- Several functions named in the Code boxes of the document do not exist in the package:
-  `symplectic_modes`, `relaxation_energy_check`, `excited_ion_perturbation`, `torus_sites`, `torus_hamiltonian`, `torus_forces`,
-  `impurity_class_spectra`, `impurity_observables`, `validate_follower`, `validate_impurity_crystal`, `validate_tensor_exchange`,
-  `k0_modes_vs_field`, `plot_k0_modes_vs_field`. The excited-ion impurity term (Appendix F) is therefore not implemented in the package.
-- Most other functions named in the Code boxes exist in the package under the same name, but their signatures and behaviour have not been compared
-  with the text systematically.
-
-**Numerical values carried over from earlier work without re-derivation**
-
-- Pair-creation weights (10⁻⁴ to 3×10⁻³) and the ≈ 15 GHz bound state of the excited-ion impurity
-  (Appendix F, Section 6.11), whose code is not in the package.
-- The estimate |t_nn| ≈ 9 to 220 MHz of the exciton hopping (Section 6).
+The document is a current work in progress. 
 
 **References and data to verify**
 
-- Ref. [1] is now the arXiv preprint of the experimental paper (arXiv:2612.04508, a preprint, no journal reference yet). The document cites it and its Supplement for
-  parameters, numbers and the workflow; the citations (numbers, section and figure labels of the Supplement, e.g. S1.5) have to be checked against the posted version.
+- Ref. [1] is now the arXiv preprint of the experimental paper (arXiv:2612.04508). The document cites it and its Supplement for parameters, numbers and the workflow; the citations (numbers, section and figure labels of the Supplement, e.g. S1.5) have to be checked against the posted version.
 - Ref. [2] was assembled from a code comment (Böttger et al. for g‖; EPR for g⊥; Gupta et al. for
   g⊥(Y₁)) and has to be checked against the primary sources.
 - Ref. [3]: an earlier draft gave the first author as "Y. Maleki"; the published paper and the
@@ -104,28 +77,23 @@ of any kind (see [`LICENSE`](../LICENSE)). Please do not cite results from this 
 ## Roadmap
 
 **Before the next release (v0.2)**
-- Fix the known document errors above and regroup the subsections of Section 5.
-- Make the Code boxes agree with the package: implement the missing functions or remove them from the document; compare signatures.
+- Complete the document and make sure its description of the code is consistent with the functionalities of this package.
 - Add `CITATION.cff` fields that are still missing (affiliations, ORCIDs) and acknowledgments.
 - Turn the open points above into GitHub issues, labelled by type (error, verification, modelling).
 - Check the first run of the GitHub workflow that builds the PDF.
 
 **Verification**
 - Compare the full Ewald sum with an independent direct summation at several wavevectors; study the η
-  and τ dependence of D(**k**) and of the observables.
-- Repeat the derivation checks with the real Er₂O₃ cell and the Ewald sums, to test the Bloch step and the dipolar sums.
+  and τ dependence of D(**k**). 
 - Prove positivity of H(**k**) on the whole zone (Lipschitz bound), or refine the grid; compare the
   **k** = 0 state with enlarged magnetic cells.
 - Evaluate ⟨a†a⟩ for the accepted states to quantify the 1/S₀ error.
 - Re-run the symmetry-reduction checks with Ewald-summed dipolar sums.
 
 **Physics**
-- Sensitivity or profile-likelihood analysis of the exchange parameters; decide whether an exchange
-  consistent with all experimental constraints exists.
-- Implement and reproduce the excited-ion impurity results and decide whether the impurity term must enter the main calculation;
-  compute the exciton band and the direct one-magnon channel.
-- Include magnon damping from an environment (open-system treatment) as an extension of the quantum
-  approach; model the sample shape.
+- Implement and reproduce the excited-ion impurity results and decide whether the impurity term must enter the main calculation; compute the exciton band and the direct one-magnon channel.
+- (Potential) Include magnon damping from an environment (open-system treatment) as an extension of the quantum
+  approach; expand the model of the sample shape, results currently assume a spherical sample.
 
 **Release**
-- Tag `v0.1.0` as a pre-release with the compiled PDF attached; consider an archived DOI (Zenodo) once the open points are triaged.
+- Tag `v0.1.0` as a pre-release with the compiled PDF attached
