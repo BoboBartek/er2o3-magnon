@@ -10,17 +10,6 @@ been physically validated. The list below is the authors' own current
 account of what is unverified or wrong; it is probably not complete. The software and the document are provided as is, without warranty
 of any kind (see [`LICENSE`](../LICENSE)). Please do not cite results from this repository as established, and check anything you rely on.
 
-## What has been checked
-
-| Component | Status | Notes |
-|---|---|---|
-| Package code (`src/er2o3_magnon/`) | Not independently verified | No automated tests are included. |
-| README quickstart | Runs | About 8 s. |
-| Derivation of the magnon eigenproblem (document Section 5; Appendices A.1, B) | Partly checked | `verification/check_lswt.py` (21 checks, all passing): Hessian of the classical energy, linearized torque and Landau–Lifshitz dynamics, dispersion determinant, Cholesky reduction, Bogoliubov equivalence, mirror partners, normalization and periodicity, on a random 4-spin cluster and a two-class Bloch model. Not checked: the Ewald sums, the Er₂O₃ parameters, the Bloch step with the real lattice. |
-| Ewald representation of the dipolar sum (Section 5.4; Appendix E; `ewald.py`) | Partly checked | The identity is proved for the sum regularized by Poisson summation. Its equality with the conditionally convergent direct sum over expanding spheres is quoted from the literature, not reproved. The real-space tensor was checked against a numerical Hessian (≈ 6×10⁻¹⁰). The full sum has not been compared with an independent direct summation. |
-| Comparison with experiment (Sections 4, 7, 8; `experiment.py`, `ensemble.py`) | Open | No tested exchange reproduces all of the measured features at once (see *Open points*). |
-| LaTeX build | Builds | pdfLaTeX, TeX Live 2023. A few overfull boxes (tables and code lines) remain. The GitHub workflow has not yet run. |
-
 ## Known issues to fix
 
 **Document errors and editorial**
