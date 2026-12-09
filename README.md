@@ -8,11 +8,8 @@ The experiments that this model is built to describe are reported in M. Shmukler
 *A hybrid magnon–optical quantum system in a stoichiometric erbium antiferromagnet*,
 [arXiv:2612.04508](https://arxiv.org/abs/2612.04508) (2026), a preprint.
 
-> [!WARNING]
-> **Early work in progress (v0.1.0).** This code and the accompanying model description have not been peer reviewed. The physics may contain
-> errors, the numerical results have not been validated against the full experimental data, and parts of the document describe functions that
-> do not exist yet in this package. [`docs/STATUS.md`](docs/STATUS.md) lists what has and has not been checked, the known issues and the
-> planned next steps. Please read it before relying on any result, and do not cite results from this repository as established.
+> [!DISCLAIMER]
+> **Early work in progress (v0.1.0).** This code and the accompanying model description have not been fully reviewed. There may be underlying math/physics and computational errors. A pdf description of the model will soon be uploaded, and will initially contain functions that do not exist yet in this package. [`docs/STATUS.md`](docs/STATUS.md) lists what has and has not been checked, the known issues and the planned next steps. Please read it before relying on any result. 
 
 Units throughout: distances in Angstrom, energies in kelvin (convert with `GHZ_PER_K`), fields in tesla.
 
@@ -22,7 +19,7 @@ Units throughout: distances in Angstrom, energies in kelvin (convert with `GHZ_P
 |---|---|
 | `src/er2o3_magnon/` | the Python package (layout below) |
 | `data/` | digitised measured spectrum used for comparison |
-| `docs/model_description/` | LaTeX source of the model description (theory, derivations, workflow); see *Documentation* |
+| `docs/model_description/` | (COMING SOON) LaTeX source of the model description (theory, derivations, workflow); see *Documentation* |
 | `docs/STATUS.md` | status, known issues, open points and roadmap |
 
 ## Install
@@ -68,8 +65,7 @@ print(bands.energy_plus_k.shape, 'bands (k points x modes); lowest at k ~ 0: %.1
 
 ## Exchange ensemble
 
-`ExchangeEnsemble` draws symmetry-allowed exchange tensors, adjusts them to the zero-field band edges, filters them (C3i band, mean-field ordering,
-ground state), follows Moon's structure in field against the measured onsets, and keeps the members that pass (stored in `outputs/er2o3_viable/`).
+`ExchangeEnsemble` draws symmetry-allowed exchange tensors, adjusts them to the zero-field band edges, filters them based on observed experimental data in the paper (C3i band, mean-field ordering, ground state), follows Moon's structure (initial zero field ordered state) in field against the measured onsets, and keeps the members that pass (stored in `outputs/er2o3_viable/`).
 
 ```python
 ens = em.ExchangeEnsemble()                      # default Er2O3 model; options such as search=dict(k_field=4) override the method settings
@@ -86,20 +82,18 @@ Targets and tolerances are in `er2o3_magnon/targets.py`.
 `data/measured_ple_fig1d.csv` is the digitised zero-field PLE spectrum that `experiment.py` compares the model with (read on first use by
 `load_measured_ple`). The model itself does not need it.
 
-## Documentation
+## Documentation (COMING SOON)
 
-`docs/model_description/` holds the LaTeX source of the model description: the macrospin energy, ground states, the linear spin-wave
-derivation (classical and quantum-mechanical), the exciton-magnon coupling, the independent-boson sidebands and the computational workflow.
+`docs/model_description/` holds the LaTeX source of the model description, and the computational workflow.
 Build it with
 
 ```bash
 cd docs/model_description
-latexmk -pdf main.tex        # or run `pdflatex main.tex` three times
+latexmk -pdf main.tex     
 ```
 
-(a full TeX Live installation contains every package used). The CI workflow builds it on every push, and a compiled PDF is attached to each
-tagged release. The Code boxes in the document name functions of this package; a few of them (mostly for the excited-ion impurity term) are not
-implemented yet, see [`docs/STATUS.md`](docs/STATUS.md).
+(a full TeX Live installation contains every package used). The CI workflow builds it on every push, and a compiled PDF is attached to each tagged release. The Code boxes in the document name functions of this package; as previously stated, some in the description's first release will not have been implemented yet in this package, 
+see [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Project status
 
@@ -123,6 +117,6 @@ Released under the [MIT License](LICENSE).
 
 ## Feedback and contributions
 
-Corrections are welcome. To report an error in the document or the code, open an issue (the template *Error or inconsistency* asks for the
-place, the problem and, if possible, a reference or a check). Pull requests that fix typos or clear errors are welcome; for larger changes
-please open an issue first.
+Corrections are welcome. To report an error in the document or the code, open an issue (the template *Error or inconsistency* asks for the place, the problem and, if possible, a reference or a check). 
+
+Pull requests that fix typos or clear errors are welcome; for larger changes please open an issue first.
