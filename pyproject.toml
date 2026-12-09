@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "er2o3-magnon"
+version = "0.1.0"
+description = "Macrospin spin-wave model of magnons and exciton-magnon coupling in Er2O3"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Bartek Fecko"}, {name = "Matt Shmukler"}]
+keywords = ["magnons", "spin waves", "macrospin", "erbium oxide", "rare-earth"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

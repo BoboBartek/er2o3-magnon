@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying model description, please cite it as below."
+title: "er2o3_magnon: macrospin and linear spin-wave model of magnons and exciton-magnon coupling in Er2O3"
+type: software
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+authors:
+  - family-names: Fecko
+    given-names: Bartek
+  - family-names: Shmukler
+    given-names: Matt
+abstract: >-
+  Macrospin model of magnons in stoichiometric Er2O3 (bixbyite, space group Ia-3): classical energy of
+  the 32-ion cell, ground states, linear spin-wave theory with Ewald-summed dipolar interactions,
+  magnon density of states, field sweeps, and magnon-assisted optical sidebands of the C3i-site
+  transition. Early work in progress.
+keywords:
+  - magnons
+  - spin waves
+  - macrospin
+  - erbium oxide
+  - rare-earth
+references:
+  - type: article
+    title: "A hybrid magnon-optical quantum system in a stoichiometric erbium antiferromagnet"
+    authors:
+      - family-names: Shmukler
+        given-names: Matt
+      - family-names: Machiya
+        given-names: Mulundano
+      - family-names: Fecko
+        given-names: Bartek
+      - family-names: Zhang
+        given-names: Haitao
+      - family-names: Zhong
+        given-names: Tian
+    journal: "arXiv preprint"
+    notes: "arXiv:2612.04508"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.04508"

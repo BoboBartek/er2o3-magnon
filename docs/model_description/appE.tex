@@ -1,0 +1,81 @@
+\section{Derivation of the Ewald formulae}\label{app:ewald}
+\textbf{Notation.} $\mathrm{erf}(u)=\frac2{\sqrt\pi}\int_0^u\ee^{-t^2}\dd t$ is the error function and $\mathrm{erfc}=1-\mathrm{erf}$ its complement; $\mathrm{erf}(0)=0$, $\mathrm{erf}(\infty)=1$, $\mathrm{erf}'(u)=\frac2{\sqrt\pi}\ee^{-u^2}$. The Fourier transform of $f$ is $\tilde f(\bq)=\int f(\mathbf y)\ee^{-\ii\bq\cdot\mathbf y}\dd^3y$. $V=L^3$ is the cell volume, $\mathbf G$ the reciprocal lattice.
+
+\textbf{Statement to prove.} For the dipole tensor $D(\mathbf x)=-\nabla\nabla(1/x)=(\id-3\hat{\mathbf x}\hat{\mathbf x}^\transp)/x^3$, the conditionally convergent lattice sum $D_{AB}(\bk)=\sum_{\Rc}'D(\br_B+\Rc-\br_A)\ee^{\ii\bk\cdot(\br_B+\Rc-\br_A)}$ of \cref{eq:XD} equals, for $\bk\notin\{\mathbf G\}$ and any $\eta>0$, the right-hand side of \cref{eq:ewald} with \cref{eq:Dreal,eq:BC,eq:Drec}.
+
+\textbf{Plan.} Split $D$ into a part with a Gaussian-fast decay in real space and a part whose Fourier transform decays like a Gaussian. Lemmas \ref{lem:E-split} and \ref{lem:E-BC} give the real-space tensor; Lemmas \ref{lem:E-FT}--\ref{lem:E-poisson} give the reciprocal-space sum by the Fourier transform of derivatives and Poisson summation; Lemma \ref{lem:E-self} gives the self term.
+
+\begin{lemma}[splitting]\label{lem:E-split}
+For $\mathbf x\neq0$, $\partial_i\partial_j(1/x)=(3x_ix_j-x^2\delta_{ij})/x^5$, so $-\nabla\nabla(1/x)=D(\mathbf x)$; and for every $\eta>0$,
+\begin{equation}
+D=-\nabla\nabla\Big[\frac{\mathrm{erfc}(\eta x)}x\Big]-\nabla\nabla\Big[\frac{\mathrm{erf}(\eta x)}x\Big].
+\end{equation}
+\end{lemma}
+\emph{Proof.} The first statement is a direct computation; the second follows from $\mathrm{erfc}+\mathrm{erf}=1$. \hfill$\square$
+
+The first term decays like $\ee^{-\eta^2x^2}$ at large $x$ (since $\mathrm{erfc}(u)\le\ee^{-u^2}$), so its lattice sum converges after a few shells. The second term, $\psi(x)=\mathrm{erf}(\eta x)/x$, is finite at $x=0$ and analytic, so its Fourier transform decays like a Gaussian and its lattice sum converges quickly in reciprocal space. This is the Ewald splitting~\cite{ewald,bornhuang,nijboer}; the form used here for dipolar tensors follows the multipole literature~\cite{multipole}.
+
+\begin{lemma}[real-space tensor]\label{lem:E-BC}
+For $\varphi(x)=\mathrm{erfc}(\eta x)/x$: $-\nabla\nabla\varphi=B(x)\id-C(x)\mathbf x\mathbf x^\transp$ with $B,C$ as in \cref{eq:BC}.
+\end{lemma}
+\emph{Proof.} For a radial function, $\partial_i\partial_j\varphi=\varphi''\hat x_i\hat x_j+(\varphi'/x)(\delta_{ij}-\hat x_i\hat x_j)$, so
+\begin{equation}
+-\nabla\nabla\varphi=-\frac{\varphi'}x\id-\Big(\varphi''-\frac{\varphi'}x\Big)\hat{\mathbf x}\hat{\mathbf x}^\transp.
+\end{equation}
+With $\mathrm{erfc}'(u)=-\frac2{\sqrt\pi}\ee^{-u^2}$ and $\mathsf e=\ee^{-\eta^2x^2}$,
+\begin{align}
+\varphi'&=-\frac{\mathrm{erfc}(\eta x)}{x^2}-\frac{2\eta}{\sqrt\pi}\frac{\mathsf e}x,\qquad\varphi''=\frac{2\,\mathrm{erfc}(\eta x)}{x^3}+\frac{2\eta}{\sqrt\pi}\Big(\frac2{x^2}+2\eta^2\Big)\mathsf e,\\
+\varphi''-\frac{\varphi'}x&=\frac{3\,\mathrm{erfc}(\eta x)}{x^3}+\frac{2\eta}{\sqrt\pi}\Big(\frac3{x^2}+2\eta^2\Big)\mathsf e.\nonumber
+\end{align}
+Hence $-\varphi'/x=B(x)=[\mathrm{erfc}(\eta x)+\frac{2\eta x}{\sqrt\pi}\mathsf e]/x^3$ and, with $\hat{\mathbf x}\hat{\mathbf x}^\transp=\mathbf x\mathbf x^\transp/x^2$, the coefficient of $\mathbf x\mathbf x^\transp$ is $-C(x)$ with $C(x)=(\varphi''-\varphi'/x)/x^2=[3\,\mathrm{erfc}(\eta x)+\frac{2\eta x}{\sqrt\pi}(3+2\eta^2x^2)\mathsf e]/x^5$. \hfill$\square$
+
+(Checked against a numerical Hessian of $\mathrm{erfc}(\eta x)/x$ at a generic point to $6\times10^{-10}$, and the derivatives above against numerical differentiation.) As $\eta\to0$, $\mathrm{erfc}\to1$ and the terms $\propto\eta x$ vanish: $B\to x^{-3}$, $C\to3x^{-5}$, the bare sum.
+
+\begin{lemma}[Fourier transform of a Gaussian and of $\psi$]\label{lem:E-FT}
+Let $\varrho(\mathbf x)=(\eta/\sqrt\pi)^3\ee^{-\eta^2x^2}$ (a normalized Gaussian, $\int\varrho=1$). Then (a) $\tilde\varrho(\bq)=\ee^{-q^2/4\eta^2}$; (b) $\nabla^2\psi=-4\pi\varrho$ for $\mathbf x\neq0$, with $\psi=\mathrm{erf}(\eta x)/x$; (c) $\tilde\psi(\bq)=4\pi\ee^{-q^2/4\eta^2}/q^2$ for $\bq\neq0$.
+\end{lemma}
+\emph{Proof.} (a) The transform factorizes into three one-dimensional integrals; completing the square, $\int\ee^{-\eta^2x^2-\ii qx}\dd x=\ee^{-q^2/4\eta^2}\int\ee^{-\eta^2(x+\ii q/2\eta^2)^2}\dd x=\frac{\sqrt\pi}\eta\ee^{-q^2/4\eta^2}$, and the prefactor $(\eta/\sqrt\pi)^3$ cancels the three factors $\sqrt\pi/\eta$. (b) For a radial function $\nabla^2f=x^{-1}(xf)''$; $x\psi=\mathrm{erf}(\eta x)$ has $(x\psi)'=\frac{2\eta}{\sqrt\pi}\ee^{-\eta^2x^2}$ and $(x\psi)''=-\frac{4\eta^3x}{\sqrt\pi}\ee^{-\eta^2x^2}$, so $\nabla^2\psi=-\frac{4\eta^3}{\sqrt\pi}\ee^{-\eta^2x^2}=-4\pi\varrho$. (c) By \cref{lem:E-deriv} below, $\widetilde{\nabla^2\psi}=-q^2\tilde\psi$, so $-q^2\tilde\psi=-4\pi\tilde\varrho$. Since $\psi\sim1/x$ at large $x$ is not absolutely integrable, $\tilde\psi$ is understood as a distribution; its values at $\bq\neq0$ are as stated, and the singular behaviour at $\bq=0$ is what produces the $\mathbf G=0$ term treated in \cref{sec:kzero-deriv}. \hfill$\square$
+
+\begin{lemma}[Fourier transform of derivatives]\label{lem:E-deriv}
+For a function $f$ decaying fast enough (or in the distributional sense), $\widetilde{\partial_jf}(\bq)=\ii q_j\tilde f(\bq)$, hence $\widetilde{-\partial_i\partial_jf}=+q_iq_j\tilde f$.
+\end{lemma}
+\emph{Proof.} Integrate by parts, $\int\partial_jf\,\ee^{-\ii\bq\cdot\mathbf y}\dd^3y=-\int f\,\partial_j\ee^{-\ii\bq\cdot\mathbf y}\dd^3y=\ii q_j\tilde f$ (the boundary term vanishes). Applying it twice gives $(\ii q_i)(\ii q_j)=-q_iq_j$. \hfill$\square$
+
+Applying \cref{lem:E-deriv} to \cref{lem:E-FT}(c): the transform of $-\nabla\nabla\psi$ is $\mathbf q\mathbf q^\transp\tilde\psi=4\pi\,\mathbf q\mathbf q^\transp\ee^{-q^2/4\eta^2}/q^2$.
+
+\begin{lemma}[Poisson summation]\label{lem:E-poisson}
+For a lattice with cell volume $V$ and reciprocal lattice $\{\mathbf G\}$, and $F$ decaying fast enough, $\sum_{\Rc}F(\mathbf y+\Rc)=V^{-1}\sum_{\mathbf G}\tilde F(\mathbf G)\ee^{\ii\mathbf G\cdot\mathbf y}$. For $F(\mathbf y)=f(\mathbf y)\ee^{\ii\bk\cdot\mathbf y}$ with $f$ even,
+\begin{equation}
+\sum_{\Rc}f(\mathbf y+\Rc)\ee^{\ii\bk\cdot(\mathbf y+\Rc)}=\frac1V\sum_{\mathbf G}\tilde f(\bk+\mathbf G)\ee^{-\ii\mathbf G\cdot\mathbf y}.\label{eq:E4}
+\end{equation}
+\end{lemma}
+\emph{Proof.} The left side is periodic in $\mathbf y$, so it equals its Fourier series; the coefficient of $\ee^{\ii\mathbf G\cdot\mathbf y}$ is $V^{-1}\int_{\mathrm{cell}}\sum_{\Rc}F(\mathbf y+\Rc)\ee^{-\ii\mathbf G\cdot\mathbf y}\dd^3y=V^{-1}\tilde F(\mathbf G)$, because $\ee^{-\ii\mathbf G\cdot\Rc}=1$. For $F=f\ee^{\ii\bk\cdot\mathbf y}$, $\tilde F(\mathbf G)=\tilde f(\mathbf G-\bk)$; for even $f$ the transform is even, $\tilde f(\mathbf G-\bk)=\tilde f(\bk-\mathbf G)$, and relabelling $\mathbf G\to-\mathbf G$ gives \cref{eq:E4}. \hfill$\square$
+
+\begin{lemma}[self term]\label{lem:E-self}
+$-\nabla\nabla\psi(0)=+\frac{4\eta^3}{3\sqrt\pi}\id$.
+\end{lemma}
+\emph{Proof.} $\mathrm{erf}(u)=\frac2{\sqrt\pi}(u-u^3/3+\dots)$, so $\psi=\frac{2\eta}{\sqrt\pi}(1-\eta^2x^2/3+\dots)$ and $\partial_i\partial_j\psi(0)=\frac{2\eta}{\sqrt\pi}\big(-\frac{\eta^2}3\big)2\delta_{ij}=-\frac{4\eta^3}{3\sqrt\pi}\delta_{ij}$. \hfill$\square$
+
+\emph{Proof of the statement.} By \cref{lem:E-split}, $D_{AB}(\bk)=\sum'_{\Rc}[-\nabla\nabla\varphi]\ee^{\ii\bk\cdot\mathbf x}+\sum'_{\Rc}[-\nabla\nabla\psi]\ee^{\ii\bk\cdot\mathbf x}$ at $\mathbf x=\br_B+\Rc-\br_A$. The first sum is $D^{\mathrm{real}}_{AB}$ by \cref{lem:E-BC}. The second sum is over all $\Rc\neq0$ for $A=B$; adding and subtracting the $\Rc=0$ term, which exists only for $A=B$, the full sum over all $\Rc$ is evaluated by \cref{lem:E-poisson} with $f=-\nabla\nabla\psi$, $\tilde f=4\pi\,\mathbf q\mathbf q^\transp\ee^{-q^2/4\eta^2}/q^2$ and $\mathbf y=\br_B-\br_A$, giving $D^{\mathrm{rec}}_{AB}$ of \cref{eq:Drec}; the subtracted $\Rc=0$ term is, by \cref{lem:E-self}, $\frac{4\eta^3}{3\sqrt\pi}\id$ for $A=B$. This is \cref{eq:ewald}. The $\mathbf G=0$ term of the reciprocal sum is singular as $\bk\to0$ and is treated in \cref{sec:kzero-deriv}. \hfill$\blacksquare$
+
+\emph{Independence of $\eta$.} \Cref{eq:ewald} is an identity for every $\eta$, so the sum does not depend on $\eta$; $\eta$ only moves work between the two sums (the choice of cutoffs is discussed in \cref{sec:tolerance}).
+
+\subsection{The limit \texorpdfstring{$\bk\to0$}{k->0} and the sample shape}\label{sec:kzero-deriv}
+\textbf{Statement.} For $\bk\to0$, $D_{AB}(\bk)\to D^{(\mathrm{sphere})}_{AB}(0)+\frac{4\pi}V(\hat{\bk}\hat{\bk}^\transp-\tfrac13\id)$ (\cref{eq:Dk0}).
+
+\paragraph{Phenomenology.}
+A magnetized body produces a \emph{demagnetizing field} that opposes its magnetization, $\mathbf H_{\mathrm{d}}=-N\mathbf M$, where the tensor $N$ ($\tr N=1$) depends only on the shape of the body: $N=\tfrac13\id$ for a sphere, and $N=\mathrm{diag}(0,0,1)$ for a thin plate magnetized perpendicular to its plane. The field is produced by magnetic charges, $\rho_{\mathrm m}=-\nabla\!\cdot\mathbf M$ in the bulk and $\sigma_{\mathrm m}=\mathbf M\!\cdot\mathbf n$ on the surface. A lattice sum of dipoles that is only conditionally convergent carries exactly this ambiguity: its value depends on the shape of the region over which it is summed, which is why $D(\bk=0)$ is not unique and a convention (sphere) has to be chosen.
+
+\paragraph{Long-wavelength magnons.}
+A magnon of wavevector $\bk$ with wavelength much larger than the cell is, seen from far away, a smooth oscillating magnetization $\mathbf M(\br)=\mathbf m\,\ee^{\ii\bk\cdot\br}$, where $\mathbf m$ is the net oscillating moment per volume of the mode (the sum of the oscillating moments of the ions of one cell, divided by $V$; a mode whose oscillating moments cancel within the cell has $\mathbf m=0$ and produces no long-range field). There are no free currents, so magnetostatics gives $\nabla\times\mathbf H=0$ and $\nabla\!\cdot(\mathbf H+\mathbf M)=0$. For a plane wave, $\nabla\times\mathbf H=0$ forces $\mathbf H\parallel\bk$, and $\nabla\!\cdot(\mathbf H+\mathbf M)=0$ gives $\hat{\bk}\!\cdot\mathbf H=-\hat{\bk}\!\cdot\mathbf m$. Hence
+\begin{equation}
+\mathbf H=-\hat{\bk}(\hat{\bk}\!\cdot\mathbf m):
+\end{equation}
+only the component of $\mathbf m$ along $\bk$ carries magnetic charge, $\rho_{\mathrm m}=-\ii\bk\!\cdot\mathbf m$. The wave therefore behaves like a body with demagnetizing tensor $N=\hat{\bk}\hat{\bk}^\transp$.
+
+\paragraph{The lattice sum.}
+The field at a site is $\bB=-(\mu_0/4\pi)D\bmu$ for dipoles $\bmu$, so a demagnetizing contribution $-\mu_0N\mathbf M=-\mu_0N\bmu/V$ corresponds to adding $(4\pi/V)N$ to $D$. Omitting the $\mathbf G=0$ term of \cref{eq:Drec} corresponds to metallic (``tin-foil'') boundary conditions, i.e.\ $N=0$: $D^{\text{tin-foil}}(0)$. A sample with demagnetizing tensor $N$ then has $D^N(0)=D^{\text{tin-foil}}(0)+(4\pi/V)N$. The sphere, $N=\tfrac13\id$, is the convention of the spherical-cutoff energy, so $D^{\text{tin-foil}}(0)=D^{(\mathrm{sphere})}(0)-\frac{4\pi}{3V}\id$. For small $\bk$ the $\mathbf G=0$ term of \cref{eq:Drec} is $(4\pi/V)\hat{\bk}\hat{\bk}^\transp\ee^{-k^2/4\eta^2}\to(4\pi/V)\hat{\bk}\hat{\bk}^\transp$, which realizes $N=\hat{\bk}\hat{\bk}^\transp$. Adding it to the tin-foil value,
+\begin{equation}
+D(\bk\to0)=D^{(\mathrm{sphere})}(0)+\frac{4\pi}V\Big(\hat{\bk}\hat{\bk}^\transp-\tfrac13\id\Big).\label{eq:E5}
+\end{equation}
+For the uniform mode of a finite sample $\hat{\bk}\hat{\bk}^\transp$ is replaced by its demagnetizing tensor (Kittel's shape dependence of FMR and AFMR frequencies~\cite{kittel}), and branches with no net oscillating moment are unaffected.

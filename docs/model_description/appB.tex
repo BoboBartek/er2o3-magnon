@@ -1,0 +1,141 @@
+\section{Quantization, normal modes and normalization}\label{app:quant}
+This appendix gives the derivations behind \cref{sec:eom,sec:quant,sec:damping}.
+
+\subsection{The Heisenberg equation of motion for a quadratic Hamiltonian}\label{sec:B1}\label{app:eom}
+\textbf{Statement.} Let $x_1,\dots,x_n$ be Hermitian operators with c-number commutators $[x_a,x_b]=\ii\kappa\Jc_{ab}$ ($\Jc$ real antisymmetric, $\kappa$ a constant), $Q$ a real symmetric matrix, $\mathbf g$ a real vector, and $H=\tfrac12\sum x_aQ_{ab}x_b+\sum g_ax_a+\text{const}$. Then
+\begin{equation}
+\hbar\dot{\mathbf x}=\ii[H,\mathbf x]=\kappa\Jc\,(Q\mathbf x+\mathbf g)=\kappa\Jc\,\frac{\partial H}{\partial\mathbf x}.\label{eq:B1}
+\end{equation}
+\textbf{Proof.} By the Leibniz rule $[AB,C]=A[B,C]+[A,C]B$ and the c-number commutator, $[\tfrac12x_aQ_{ab}x_b,x_c]=\tfrac12Q_{ab}(x_a[x_b,x_c]+[x_a,x_c]x_b)=\tfrac{\ii\kappa}2Q_{ab}(x_a\Jc_{bc}+\Jc_{ac}x_b)$. The two terms are equal after $a\leftrightarrow b$, so the sum is $\ii\kappa(\Jc^\transp Q\mathbf x)_c=-\ii\kappa(\Jc Q\mathbf x)_c$. Also $[\sum g_ax_a,x_c]=\sum g_a\ii\kappa\Jc_{ac}=-\ii\kappa(\Jc\mathbf g)_c$. Hence $\ii[H,x_c]=\kappa(\Jc Q\mathbf x)_c+\kappa(\Jc\mathbf g)_c$. \hfill$\square$
+
+The equation is exactly linear whatever the state, and it has the form of Hamilton's equation with symplectic form $\kappa\Jc$.
+
+\paragraph{Application: the magnon equation.}
+With $\mathbf x=\bxi$, $\kappa=1/S_0$ (\cref{eq:xi-a}), $Q=S_0^2H$ and $\mathbf g=0$ (\cref{eq:Hg}), \cref{eq:B1} is \cref{eq:eom}.
+
+\paragraph{Application: the excited sector.}
+With the exciton present, $Q=S_0^2H$ (no impurity term) and $\mathbf g=S_0\bff$ (\cref{eq:dE}) give
+\begin{equation}
+\hbar\dot{\bxi}=\Jc[S_0H\bxi+\bff]=S_0\Jc H(\bxi-\bxi^*),\qquad\bxi^*=-H^{-1}\bff/S_0:
+\end{equation}
+the same homogeneous equation for the shifted variable $\bxi-\bxi^*$. The modes of $H$ therefore appear in the excited sector \emph{displaced}, not replaced, which is the classical counterpart of $b_p\to c_p=b_p+x_p$ in \cref{eq:cp}. With an impurity term $\Delta H$ the matrix $H$ is replaced by $H+\Delta H$ and the modes do change (\cref{app:impurity}).
+
+\subsection{Mode expansion and conjugate partners}\label{app:modeexp}
+\textbf{Statement.} The positive eigenvectors of $M(\bk)$ together with the conjugates of those at $-\bk$ form a complete set, and the tilts expand as \cref{eq:modeexp}.
+
+\textbf{Proof.} With Bloch components $\bxi_A(\bk)=N_c^{-1/2}\sum_{\Rc}\ee^{-\ii\bk\cdot\br_j}\bxi_j$ (so $\bxi(\bk)^\dg=\bxi(-\bk)$ for Hermitian operators), \cref{eq:eom} decouples into $\hbar\dot{\bxi}(\bk)=S_0\Jc H(\bk)\bxi(\bk)$. Conjugating $M(-\bk)\bphi_n(-\bk)=\hbar\omega_n(-\bk)\bphi_n(-\bk)$ and using $H(-\bk)^*=H(\bk)$ gives $M(\bk)\bphi_n(-\bk)^*=-\hbar\omega_n(-\bk)\bphi_n(-\bk)^*$, so the $Z$ positive eigenvectors at $\bk$ and the $Z$ conjugated ones from $-\bk$ give the $2Z$ eigenvectors of $M(\bk)$ (\cref{eq:mirror}). The solution is
+\begin{equation}
+\bxi(\bk,t)=\frac1{\sqrt{2S_0}}\sum_n\Big[\bphi_n(\bk)\,b_{n\bk}\,\ee^{-\ii\omega_n(\bk)t}+\bphi_n(-\bk)^*\,b_{n,-\bk}^\dg\,\ee^{\ii\omega_n(-\bk)t}\Big],
+\end{equation}
+the second term being fixed by Hermiticity. Transforming back and relabelling $\bk\to-\bk$ in the second term gives \cref{eq:modeexp}. \hfill$\square$
+
+With $a_j=\sqrt{S_0/2}(\xi_j^1+\ii\xi_j^2)$ this gives the Bogoliubov form $a_j=N_c^{-1/2}\sum_{n\bk}[u_{jn}\ee^{\ii\bk\cdot\br_j}b_{n\bk}+v_{jn}\ee^{-\ii\bk\cdot\br_j}b_{n\bk}^\dg]$ with $u=\tfrac12(\phi^1+\ii\phi^2)$ and $v=\tfrac12(\phi^1-\ii\phi^2)^*$; the $a_j$ contain both $b$ and $b^\dg$ because $H_g$ has pairing terms.
+
+\subsection{Normalization from the commutators}\label{app:normalization}
+\textbf{Statement.} The operators $b_{n\bk}$ defined by \cref{eq:modeexp} obey $[b_{n\bk},b_{n'\bk'}^\dg]=\delta_{nn'}\delta_{\bk\bk'}$ if and only if \cref{eq:norm} holds.
+
+\textbf{Proof.} \emph{Necessity.} Insert \cref{eq:modeexp}; the $bb$ and $b^\dg b^\dg$ terms commute to zero and, after $\bk\to-\bk$ in the second term,
+\begin{equation}
+[\xi_j^c,\xi_{j'}^{c'}]=\frac1{2S_0N_c}\sum_{\bk}\ee^{\ii\bk\cdot(\br_j-\br_{j'})}\,G^{cc'}_{AA'}(\bk),\qquad G^{cc'}_{AA'}(\bk)=\sum_n\Big[\phi^c_{An}(\bk)\phi^{c'*}_{A'n}(\bk)-\phi^{c*}_{An}(-\bk)\phi^{c'}_{A'n}(-\bk)\Big].
+\end{equation}
+This must equal $(\ii/S_0)\delta_{jj'}(\Jtwo)_{cc'}$ by \cref{eq:xi-a}. Using $\delta_{jj'}=\delta_{AA'}N_c^{-1}\sum_{\bk}\ee^{\ii\bk\cdot(\br_j-\br_{j'})}$ and the linear independence of the functions $\ee^{\ii\bk\cdot\Rc}$, each $\bk$ term must match: in the $2Z$-component notation,
+\begin{equation}
+\sum_n\Big[\bphi_n(\bk)\bphi_n(\bk)^\dg-\bphi_n(-\bk)^*\bphi_n(-\bk)^\transp\Big]=2\ii\Jc.\label{eq:B4}
+\end{equation}
+With $\Phi=(\bphi_1(\bk),\dots,\bphi_Z(\bk),\bphi_1(-\bk)^*,\dots)$ and $\Sigma_3=\mathrm{diag}(\id_Z,-\id_Z)$, \cref{eq:B4} reads $\Phi\Sigma_3\Phi^\dg=2\ii\Jc$. Multiplying by $\Phi^{-1}$ from the left and $\Phi^{-\dg}$ from the right and inverting ($\Sigma_3^{-1}=\Sigma_3$, $\Jc^{-1}=-\Jc$) gives $\Phi^\dg(\ii\Jc)\Phi=2\Sigma_3$, whose blocks are \cref{eq:norm}; per site $\bphi_j^\dg(\ii\Jtwo)\bphi_j=2(|u_j|^2-|v_j|^2)$.
+
+\emph{Sufficiency.} From \cref{eq:norm}, $\Phi^{-1}=\tfrac12\Sigma_3\Phi^\dg(\ii\Jc)$, which gives $b_{n\bk}=\sqrt{S_0/2}\,\bphi_n^\dg(\ii\Jc)\bxi(\bk)$. With $[\xi_a(\bk),\xi_b(\bk')^\dg]=(\ii/S_0)\Jc_{ab}\delta_{\bk\bk'}$ and $(\ii\Jc)\Jc(\ii\Jc)=\Jc$ one finds $[b_{n\bk},b_{n'\bk'}^\dg]=\tfrac12\delta_{\bk\bk'}\bphi_n^\dg(\ii\Jc)\bphi_{n'}=\delta_{nn'}\delta_{\bk\bk'}$. \hfill$\square$
+
+\paragraph{In terms of the stiffness.}
+$\ii\Jc H\bphi_m=(\hbar\omega_m/S_0)\bphi_m$ and $(\ii\Jc)^2=\id$ give $H\bphi_m=(\hbar\omega_m/S_0)(\ii\Jc)\bphi_m$ and $H\bphi_m(-\bk)^*=-(\hbar\omega_m(-\bk)/S_0)(\ii\Jc)\bphi_m(-\bk)^*$; multiplying by $\bphi_n^\dg$ and using \cref{eq:norm} gives \cref{eq:norm2}:
+\begin{equation}
+\bphi_n^\dg H\bphi_m=\frac{2\hbar\omega_n}{S_0}\delta_{nm},\qquad\bphi_n(\bk)^\dg H(\bk)\bphi_m(-\bk)^*=0.\label{eq:norm2}
+\end{equation}
+
+\subsection{Diagonal form of \texorpdfstring{$H_g$}{H\_g}}\label{app:diagform}
+\textbf{Statement.} $H_g=E_0+\sum_{n\bk}\hbar\omega_n(\bk)(b_{n\bk}^\dg b_{n\bk}+\tfrac12)$.
+
+\textbf{Proof.} Write \cref{eq:modeexp} as $\bxi=(2S_0N_c)^{-1/2}\sum_{n\bk}[\psi_{n\bk}b_{n\bk}+\psi^*_{n\bk}b^\dg_{n\bk}]$ with $(\psi_{n\bk})_{(j,c)}=\phi^c_{jn}(\bk)\ee^{\ii\bk\cdot\br_j}$. For Bloch vectors $u_{(j,c)}=x^c_A\ee^{\ii\bq\cdot\br_j}$, $w_{(j',c')}=y^{c'}_B\ee^{\ii\bq'\cdot\br_{j'}}$, translation invariance gives $u^\dg Hw=N_c\delta_{\bq\bq'}\,x^\dg H(\bq)y$. Hence: the $b^\dg b$ and $bb^\dg$ terms of $\bxi^\transp H\bxi$ have $\bk'=\bk$ and give $N_c\delta_{\bk\bk'}\delta_{nn'}\,2\hbar\omega_n/S_0$ (the latter via $H(-\bk)=H(\bk)^*$); the $bb$ and $b^\dg b^\dg$ terms pair vectors of opposite type, require $\bk'=-\bk$, and vanish by the second relation of \cref{eq:norm2}. So $\tfrac{S_0^2}2\bxi^\transp H\bxi=\tfrac12\sum\hbar\omega_n(b^\dg b+bb^\dg)$, and with $bb^\dg=b^\dg b+1$ the claim follows. \hfill$\square$
+
+\subsection{Gilbert damping: the linearized damped equation}\label{sec:B5}\label{app:damping}
+\textbf{Statement.} Linearizing the Gilbert equation \cref{eq:gilbert} about a stationary state and projecting on the transverse frame gives \cref{eq:eomdamp}.
+
+\textbf{Preliminaries.} For a right-handed frame $\bs\times\mathbf e_1=\mathbf e_2$ and $\bs\times\mathbf e_2=-\mathbf e_1$, so for $\mathbf x\in\mathbb R^2$, $\bs\times P\mathbf x=\mathbf e_2x^1-\mathbf e_1x^2=P(-x^2,x^1)^\transp=-P\Jtwo\mathbf x$: on transverse vectors $\bs\times$ acts as $-\Jtwo$.
+
+\textbf{Proof.} Put $\bS_A=S_0(\bs_A+P_A\bxi_A+O(\xi^2))$ and $\bb_A=h_A\bs_A+\delta\bb_A$ with $\delta\bb_A=-S_0\sum_BK_{AB}P_B\bxi_B+O(\xi^2)$ (from \cref{eq:bj}). To first order, the left side of \cref{eq:gilbert} is $\hbar S_0P_A\dot{\bxi}_A$, and the right side is
+\begin{equation}
+S_0\Big[P_A\bxi_A\times h_A\bs_A+\bs_A\times\delta\bb_A\Big]-\alpha S_0\,\bs_A\times\hbar P_A\dot{\bxi}_A,
+\end{equation}
+since in the damping term $\bS\to S_0\bs$ at lowest order. The first term is $-h_A\bs_A\times P_A\bxi_A=h_AP_A\Jtwo\bxi_A$. In the second only the transverse part $P_AP_A^\transp\delta\bb_A$ contributes, giving $-P_A\Jtwo P_A^\transp\delta\bb_A=S_0P_A\Jtwo\sum_BP_A^\transp K_{AB}P_B\bxi_B$. The damping term is $+\alpha S_0\hbar P_A\Jtwo\dot{\bxi}_A$. Dividing by $S_0P_A$ and using the definition of $H$ in \cref{eq:harmonic},
+\begin{equation}
+\hbar\dot{\bxi}=S_0\Jc H\bxi+\alpha\hbar\Jc\dot{\bxi}\quad\Longrightarrow\quad(\id-\alpha\Jc)\hbar\dot{\bxi}=S_0\Jc H\bxi.
+\end{equation}
+From $\Jc^2=-\id$, $(\id-\alpha\Jc)(\id+\alpha\Jc)=(1+\alpha^2)\id$, so $\hbar\dot{\bxi}=\frac{S_0}{1+\alpha^2}(\id+\alpha\Jc)\Jc H\bxi=\frac{S_0}{1+\alpha^2}(\Jc-\alpha\id)H\bxi$. \hfill$\square$
+
+At $\alpha=0$ this reproduces the quantum result \cref{eq:eom}; the damping is the only place where the classical spin equation is used in the magnon calculation.
+
+\subsection{Landau--Lifshitz form and energy balance}\label{app:LL}
+\textbf{Purpose.} The Gilbert equation contains $\dot{\vc S}$ on both sides. To linearize it, and to see that damping lowers the energy, it must first be solved for $\dot{\vc S}$.
+\begin{proof}[Derivation of \eqref{eq:LL-5}]
+Length conservation gives $\dot{\vc S}\perp\vc S$, so $\vc S\times(\vc S\times\hbar\dot{\vc S})=-S_0^2\hbar\dot{\vc S}$. Applying $\vc S\times$ to the Gilbert equation gives $\vc S\times\hbar\dot{\vc S}=\vc S\times(\vc S\times\vc b)+\alpha S_0\hbar\dot{\vc S}$, and substituting this into the Gilbert equation yields $\hbar\dot{\vc S}=\vc S\times\vc b-\tfrac\alpha{S_0}\vc S\times(\vc S\times\vc b)-\alpha^2\hbar\dot{\vc S}$, which is the Landau--Lifshitz form. With $\vc S\times(\vc S\times\vc b)=\vc S(\vc S\!\cdot\!\vc b)-S_0^2\vc b=-S_0^2\vc b_\perp$ it reads $(1+\alpha^2)\hbar\dot{\vc S}=\vc S\times\vc b+\alpha S_0\vc b_\perp$. For the energy, $\dot E=\sum(\partial E/\partial\vc S_j)\!\cdot\!\dot{\vc S}_j=-\sum\vc b_j\!\cdot\!\dot{\vc S}_j$; inserting the last form with $\vc b\!\cdot\!(\vc S\times\vc b)=0$ and $\vc b\!\cdot\!\vc b_\perp=|\vc b_\perp|^2$ gives the second equation of \eqref{eq:dEdt}. The right-hand side vanishes if and only if every $\vc b_{j\perp}=0$, which is \eqref{eq:stationary}.
+\end{proof}
+
+\subsection{\texorpdfstring{Properties of $H(\vc k)$ and stability}{Properties of H(k) and stability}}\label{app:bloch}
+\textbf{Purpose.} The derivation of the eigenproblem (\S\ref{sec:bloch}) shows that $H(\vc k)$ is the Fourier transform of the real-space stiffness. This subsection records the properties that follow from the reality and symmetry of the real-space matrix, and the connection of $H(0)$ and $H(\vc k)$ to the stability of the ordered state.
+\begin{proof}[Properties of $H(\vc k)$]
+The second form of \eqref{eq:Hk} follows from $H_{ij}=P_i^TK_{ij}P_j+\delta_{ij}h_j/S_0$ and $K_{ij}=g_i^T(X_{ij}/g_L^2+c_{dd}D(\vc r_{ij}))g_j/\kB$ (\S\ref{sec:hamiltonian}). Since $H$ is real symmetric, $H_{(\vc 0,B),(-\vc R,A)}=H_{(\vc 0,A),(\vc R,B)}^T$, hence $H_{BA}(\vc k)^\dagger=\sum_{\vc R}H_{(\vc 0,A),(-\vc R,B)}e^{-\ii\vc k\cdot(\vc R+\vc r_A-\vc r_B)}=H_{AB}(\vc k)$ after $\vc R\to-\vc R$, so $H(\vc k)$ is Hermitian. Because the real-space matrix is real, $H(-\vc k)=H(\vc k)^*$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:psd}]
+For cell-periodic tilts, \eqref{eq:harmonic} gives the energy per cell $E(\hat{\vc s})+\tfrac{S_0^2}2\sum_{A,B}\vc\xi_A^TH_{AB}(0)\vc\xi_B$, with $H_{AB}(0)=\sum_{\vc R}H_{(\vc 0,A),(\vc R,B)}$; hence $H(0)$ is the Hessian of $E/S_0^2$ on these coordinates and the second-order conditions for a critical point of a smooth function on a manifold give the first statement. For a modulated tilt $\vc\xi_{(\vc R,A)}=\mathrm{Re}[\vc\xi_Ae^{\ii\vc k\cdot\vc R}]$ the same sum over cells, with the phases of \eqref{eq:Hk}, gives $\tfrac{S_0^2}4\vc\xi^\dagger H(\vc k)\vc\xi$ per cell.
+\end{proof}
+
+\subsection{Dispersion relation}\label{app:dispersion}
+\textbf{Purpose.} The secular equation is a polynomial in $\omega$ whose dependence on the damping is not transparent. Multiplication with $\mathbb J+\alpha\mathbb 1$ makes it linear in $\omega$ and shows that damping enters only through $\mathbb J+\alpha\mathbb 1$.
+\begin{proof}[Derivation of \eqref{eq:dispersion}]
+Multiply $\hbar\omega\mathbb 1-M_\alpha$ from the left by $\mathbb J+\alpha\mathbb 1$. Since $\mathbb J^2=-\mathbb 1$, $(\mathbb J+\alpha)(\mathbb J-\alpha)=-(1+\alpha^2)\mathbb 1$ and the product is $\hbar\omega(\mathbb J+\alpha)+\ii S_0H=\ii S_0\big[H-\ii\tfrac{\hbar\omega}{S_0}(\mathbb J+\alpha)\big]$. The factor $\mathbb J+\alpha\mathbb 1$ has determinant $(1+\alpha^2)^Z\ne0$ (each $2\times2$ block has determinant $1+\alpha^2$), so the two determinants vanish together.
+\end{proof}
+
+\subsection{Cholesky reduction and mirror partners}\label{app:colpa}
+\textbf{Purpose.} The similarity transformation by the Cholesky factor converts the non-Hermitian dynamical matrix into a Hermitian one. This guarantees real frequencies and orthonormal modes, fixes the number of positive eigenvalues by Sylvester's law of inertia, 
+\begin{proof}[Proof of Theorem~\ref{thm:colpa}]
+(a) $L^\dagger(\ii S_0\mathbb J)LL^\dagger L^{-\dagger}=S_0L^\dagger(\ii\mathbb J)L$, and $(\ii\mathbb J)^\dagger=\ii\mathbb J$ since $\mathbb J$ is real antisymmetric, so $L^\dagger(\ii\mathbb J)L$ is Hermitian and $M$ is similar to $S_0L^\dagger(\ii\mathbb J)L$. $M\vc\xi=\hbar\omega\vc\xi$ if and only if $S_0L^\dagger(\ii\mathbb J)L\,(L^\dagger\vc\xi)=\hbar\omega\,L^\dagger\vc\xi$. For $\vc\xi_m=L^{-\dagger}\vc y_m$, $\vc\xi_m^\dagger H\vc\xi_n=\vc y_m^\dagger L^{-1}LL^\dagger L^{-\dagger}\vc y_n=\vc y_m^\dagger\vc y_n$.
+(b) $(\ii\mathbb J)^2=-\mathbb J^2=\mathbb 1$, so $\ii\mathbb J$ has eigenvalues $\pm1$, and $\tr(\ii\mathbb J)=0$ gives $Z$ of each. $L^\dagger(\ii\mathbb J)L$ is a congruence of $\ii\mathbb J$ and Sylvester's law of inertia gives the same signature. Directly: if $\mathcal P$ is the positive eigenspace of $\ii\mathbb J$ then $\vc y^\dagger L^\dagger(\ii\mathbb J)L\vc y=(L\vc y)^\dagger(\ii\mathbb J)(L\vc y)>0$ on $L^{-1}\mathcal P\setminus\{0\}$, of dimension $Z$, so there are at least $Z$ positive eigenvalues; the same argument gives at least $Z$ negative ones, and the total is $2Z$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:mirror-eig}]
+Conjugating $M(\vc k)\vc\xi=\lambda\vc\xi$ and using $H(-\vc k)=H(\vc k)^*$, with $\mathbb J$ real and $\lambda$ real, gives $M(-\vc k)\vc\xi^*=-\lambda\vc\xi^*$; hence $\mathrm{spec}\,M(-\vc k)=-\mathrm{spec}\,M(\vc k)$. The positive part of $\mathrm{spec}\,M(-\vc k)$ is $\{\hbar\omega_n(-\vc k)\}$, which gives \eqref{eq:mirror}. If $2\vc k$ is a reciprocal lattice vector, $-\vc k=\vc k+\vc G$ with $\vc G=-2\vc k$, and \eqref{eq:Gshift} with $[U_{\vc G},\mathbb J]=0$ shows that $M(-\vc k)$ and $M(\vc k)$ are unitarily equivalent, so $\mathrm{spec}\,M(\vc k)=-\mathrm{spec}\,M(\vc k)$ and $\omega_n(\vc k)=\omega_n(-\vc k)$.
+\end{proof}
+
+\subsection{Local spin commutators}\label{app:comm}
+This subsection proves the commutation relations of the local spin components on which the Holstein--Primakoff transformation of \S\ref{sec:hp} rests. In this appendix a single ion index $j$ stands for the pair $(A,\vc R)$.
+\textbf{Statement.} For a right-handed orthonormal triad $(\vc e_1,\vc e_2,\hat{\vc s})$ the local components $S^a=\vc e_a\!\cdot\!\vc S$, $S^3=\hat{\vc s}\!\cdot\!\vc S$ satisfy $[S^1,S^2]=\ii S^3$ and cyclic permutations, and components on different ions commute.
+\begin{proof}
+For $O\in SO(3)$ and $\vc S'=O\vc S$, $[S'_a,S'_b]=O_{ac}O_{bd}\,\ii\epsilon_{cde}S_e=\ii\epsilon_{abf}O_{fe}S_e=\ii\epsilon_{abf}S'_f$, using $\epsilon_{cde}O_{ac}O_{bd}=\det(O)\,\epsilon_{abf}O_{fe}$ and $\det O=+1$. The matrix with rows $\vc e_1,\vc e_2,\hat{\vc s}$ is such an $O$ when the triad is right handed. Operators on different ions commute because they act on different tensor factors.
+\end{proof}
+
+\subsection{Consistency of the quantization prescription with the direct expansion of the quantum Hamiltonian}\label{app:qcons}
+For completeness we verify that expanding the quantum Hamiltonian directly in the Holstein--Primakoff bosons gives the quadratic form \eqref{eq:qquad} up to a constant; this justifies replacing the classical tilts by operators in the harmonic energy.
+\textbf{Statement.} Write $\vc S_j=\hat{\vc s}_jS_j^3+P_j\vc S_j^\perp$ with $\vc S_j^\perp=(S_j^1,S_j^2)^T$. Then, \emph{exactly},
+\begin{align}
+  H&=\tfrac12\sum_{i\ne j}\Big[S_i^3S_j^3\,\hat{\vc s}_i^TK_{ij}\hat{\vc s}_j+S_i^3\,\hat{\vc s}_i^TK_{ij}P_j\vc S_j^\perp+S_j^3\,(\vc S_i^\perp)^TP_i^TK_{ij}\hat{\vc s}_j+(\vc S_i^\perp)^TP_i^TK_{ij}P_j\vc S_j^\perp\Big]\notag\\
+  &\quad-\sum_j\Big[S_j^3\,\vc\zeta_j\!\cdot\!\hat{\vc s}_j+\vc\zeta_j\!\cdot\!P_j\vc S_j^\perp\Big],
+  \label{ls:eq-Hexact}
+\end{align}
+(no ordering problem arises, since each product contains at most one operator per ion), and with $S_j^3=S_0-n_j$ and \eqref{eq:HP}, collecting powers of $S_0$ gives, with the quadrature relations below, the quadratic form \eqref{eq:qquad}, namely
+\begin{align}
+  E_0&=\tfrac12S_0^2\sum_{i\ne j}\hat{\vc s}_i^TK_{ij}\hat{\vc s}_j-S_0\sum_j\vc\zeta_j\!\cdot\!\hat{\vc s}_j\qquad(\text{order }S_0^2),\\
+  H^{(1)}&=-\sum_j(P_j^T\vc b_j)\!\cdot\!\vc S_j^\perp\qquad(\text{order }S_0^{3/2}),\\
+  H^{(2)}&=\sum_jh_jn_j+\tfrac12\sum_{i\ne j}(\vc S_i^\perp)^TP_i^TK_{ij}P_j\vc S_j^\perp\qquad(\text{order }S_0).
+\end{align}
+
+\begin{proof}
+Equation \eqref{ls:eq-Hexact} is $\vc S=\hat{\vc s}S^3+P\vc S^\perp$ inserted in $\vc S_i^TK_{ij}\vc S_j$ and $\vc\zeta_j\!\cdot\!\vc S_j$. By \eqref{eq:xicomm}, $\vc S^\perp=S_0\vc\xi=O(S_0^{1/2})$ and $n=O(1)$.
+\emph{Order $S_0^2$:} $\tfrac12S_0^2\hat{\vc s}_i^TK_{ij}\hat{\vc s}_j$ and $-S_0\vc\zeta_j\!\cdot\!\hat{\vc s}_j$.
+\emph{Order $S_0^{3/2}$ (linear in $\vc S^\perp$):} the second and third terms of \eqref{ls:eq-Hexact} with $S^3\to S_0$ give $\tfrac12S_0\sum_{i\ne j}[\hat{\vc s}_i^TK_{ij}P_j\vc S_j^\perp+(\vc S_i^\perp)^TP_i^TK_{ij}\hat{\vc s}_j]$. The two terms are equal after $i\leftrightarrow j$ because $\hat{\vc s}_i^TK_{ij}P_j=(P_j^TK_{ji}\hat{\vc s}_i)^T$, so the sum is $S_0\sum_j(\vc S_j^\perp)^TP_j^T\sum_{i\ne j}K_{ji}\hat{\vc s}_i$; adding $-\sum_j\vc\zeta_j\!\cdot\!P_j\vc S_j^\perp$ gives $H^{(1)}$ with $\vc b_j=\vc\zeta_j-S_0\sum_{i\ne j}K_{ji}\hat{\vc s}_i$.
+\emph{Order $S_0$ (quadratic):} (a) the first term with $S_i^3S_j^3\to-S_0(n_i+n_j)$ gives $-S_0\sum_jn_j\sum_{i\ne j}\hat{\vc s}_j^TK_{ji}\hat{\vc s}_i$ (using $K_{ij}=K_{ji}^T$ and relabelling); (b) the Zeeman term with $S^3\to-n$ gives $+\sum_jn_j\vc\zeta_j\!\cdot\!\hat{\vc s}_j$; (a)+(b) equals $\sum_jn_j\,\hat{\vc s}_j\!\cdot\!\vc b_j=\sum_jh_jn_j$; (c) the tilt--tilt term of \eqref{ls:eq-Hexact}. The corrections $O(n/S_0)$ to the leading-order relations \eqref{eq:xicomm} (from the square roots in \eqref{eq:HP}) multiply terms already of order $S_0^{3/2}$ and produce only cubic terms $O(S_0^{1/2})$; for $H^{(1)}$ they multiply a coefficient that vanishes at a stationary state.
+\end{proof}
+\paragraph{Quadrature form and the ordering constant.} With $\vc\xi_j=\vc S_j^\perp/S_0$ and \eqref{eq:xicomm}, $(\xi_j^1)^2+(\xi_j^2)^2=(2a_j^\dagger a_j+1)/S_0$, so $n_j=\tfrac{S_0}2|\vc\xi_j|^2-\tfrac12$. Substituting in $H^{(2)}$,
+\begin{equation}
+  H^{(2)}=-\tfrac12\sum_jh_j+\sum_j\frac{S_0h_j}2|\vc\xi_j|^2+\frac{S_0^2}2\sum_{i\ne j}\vc\xi_i^TP_i^TK_{ij}P_j\vc\xi_j=E_{ord}+\frac{S_0^2}2\vc\xi^TH\vc\xi,
+\end{equation}
+which is \eqref{eq:qquad}. The commutator \eqref{eq:xicomm} follows from $[a,a^\dagger]=1$: $[\xi^1,\xi^2]=\tfrac{-\ii}{2S_0}[a+a^\dagger,a-a^\dagger]=\tfrac{-\ii}{2S_0}(-[a,a^\dagger]+[a^\dagger,a])=\ii/S_0$.
+

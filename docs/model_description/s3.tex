@@ -1,0 +1,164 @@
+\section{Classical energy of the macrospin model}\label{sec:energy}
+
+\begin{symbols}
+$A,B\in\{1,\dots,Z\}$ & class indices ($Z=32$); the classes of section~2.1\\
+$\mathbf R$ & cubic-cell translation, $\mathbf R\in L\mathbb Z^3$; ion $(B,\mathbf R)$ sits at $\mathbf r_B+\mathbf R$\\
+$\mathbf S_A,\ S_0,\ \hat{\mathbf s}_A$ & spin of class $A$ (units $\hbar$), its length $S_0=\tfrac12$, unit vector $\mathbf m_A=\mathbf S_A/S_0$\\
+$\boldsymbol\delta,\ b=(A,B,\boldsymbol\delta)$ & displacement $\mathbf r_B+\mathbf R-\mathbf r_A\neq0$ and the bond it defines\\
+$X_b$ & exchange tensor between the total angular momenta at the ends of bond $b$\\
+$W_b$ & bare ($g$-independent) coupling of bond $b$\\
+$\mathcal K_{AB}$ & $3\times3$ coupling of class $A$ to all images of class $B$ (energy per cell)\\
+$D(\mathbf r),\ c_{dd}$ & dipole tensor and its prefactor $\mu_0\mu_B^2/4\pi$\\
+$\boldsymbol\zeta_A$ & Zeeman vector $\mu_B\,g_A^T\mathbf B$\\
+$K,\ \mathbf h^Z_A$ & $K=\mathcal K/2k_B$ ($3Z\times3Z$, in K); Zeeman field on class $A$ in K per unit spin, $-(\mu_B/k_B)\,g_A^T\mathbf B$\\
+$\mathbf b_A,\ h_A$ & effective field on class $A$ (K per unit spin) and its component along the spin
+\end{symbols}
+
+\subsection{The macrospin model and magnetic classes}\label{sec:macrospin}
+Under the macrospin approximation, all periodic images under translations of the cubic cell carry the same spin, and spin operators are made classical by ignoring fluctuations i.e. only their expectation - a 3D vector - enters the Hamiltonian. The 32 inequivalent ions of the cell are the \emph{classes} $A=1,\dots,32$ of \cref{sec:structure}; the ordered state, obtained by minimizing the classical energy, is then described by 32 unit vectors $\bm_A=\bS_A/S_0$, i.e.\ by $2\times32=64$ angles in spherical coordinates.
+
+\subsection{The Hamiltonian}\label{sec:hamiltonian}
+Assuming identical cells (macrospin) and ignoring sample edges, the classical energy is proportional (by $N_c$, the no. of cells) to the per-cell energy
+
+\begin{equation}
+  E(\{\mathbf S_A\})=\frac12\sum_{A,B=1}^{Z}\mathbf S_A^{T}\,\mathcal K_{AB}\,\mathbf S_B\;-\;\sum_{A=1}^{Z}\boldsymbol\zeta_A\!\cdot\!\mathbf S_A ,
+  \qquad \mathcal K_{BA}=\mathcal K_{AB}^{T},\qquad \boldsymbol\zeta_A=\mu_B\,g_A^{T}\mathbf B ,
+  \label{eq:3.1}\tag{3.1}
+\end{equation}
+where $\mathcal K_{AB}$ is the coupling of the representative ion $(A,\mathbf 0)$ to \emph{all} images of class $B$ that interact through exchange and/or magnetic dipole interactions (see \cref{sec:tensor-exchange} and \cref{sec:dipolar}),
+\begin{align}
+  \mathcal K_{AB}&=\sum_{\substack{\mathbf R\in L\mathbb Z^3\\ \boldsymbol\delta\neq0}} g_A^{T}\,W_{(A,B,\boldsymbol\delta)}\,g_B ,\qquad
+  \boldsymbol\delta=\mathbf r_B+\mathbf R-\mathbf r_A ,
+  \label{eq:3.2}\tag{3.2}\\
+  W_b&=\frac{X_b}{g_L^{2}}\,\vartheta\!\left(R_{ex}-|\boldsymbol\delta|\right)+c_{dd}\,D(\boldsymbol\delta),\quad
+  D(\mathbf r)=\frac{\mathbb 1-3\hat{\mathbf r}\hat{\mathbf r}^T}{r^{3}},\quad c_{dd}=\frac{\mu_0\mu_B^2}{4\pi}.\notag
+\end{align}, 
+and the second term is the Zeeman contribution. The factor $\tfrac12$ in eq.~\eqref{eq:3.1} compensates for double-counting of interactions between each pair of distinct classes ($A, B$) and between class $A$ and its own periodic images. The first index of every term is the representative ion of class A, (A, $\mathbf{0}$), which interacts with an image of the representative ion of class B, (B, $\mathbf{R}$), defining a 'bond' $b = \mathbf{\delta} = (A, B, \mathbf{\delta})$. As such, the multiplicities of classes do not enter the sum explicitly. 
+ 
+$W_b$ is the bare, $g$-independent coupling of bond $b=(A,B,\boldsymbol\delta)$: an exchange tensor $X_b$ characteristic of the bond, acting between total angular momenta (section~3.4), cut off at $R_{ex}=5.45$\,\AA\ by the step function $\vartheta$, plus the
+magnetic dipole tensor $D$ (section~3.5). The symmetry $\mathcal K_{BA}=\mathcal K_{AB}^T$ follows from the reversal rule (R1)
+of section~3.4, $X_{\bar b}=X_b^T$ with $\bar b=(B,A,-\boldsymbol\delta)$, and the evenness of $D$. The classical energy is
+eq.~\eqref{eq:3.1} evaluated on $\mathbf S_A=S_0\mathbf m_A$.
+ 
+\subsection{Zeeman Energy}\label{sec:zeeman}
+The magnetic moment $\boldsymbol\mu_A=\mu_B\,g_A\mathbf S_A$ of class $A$ in the field $\mathbf B$ (recall the negative sign convention for $g_A$) has energy
+\begin{equation}
+  E_Z=-\sum_A\boldsymbol\mu_A\!\cdot\!\mathbf B=-\mu_B\sum_A\mathbf B^{T}g_A\mathbf S_A=-\sum_A\boldsymbol\zeta_A\!\cdot\!\mathbf S_A
+  \quad\text{(per cell)},
+  \label{eq:3.3}\tag{3.3}
+\end{equation}
+whence the spin of the $Er^{3+}$ ion couples to an 'effective' applied field $g_A^T\mathbf B$, which due to the magnetic anisotropy is not parallel to $\mathbf B$. The code stores, per class,
+$\mathbf h^Z_A=-(\mu_B/k_B)\,g_A^T\mathbf B$ (K per unit spin), so that $E_Z/k_B=S_0\,\mathbf h^Z\!\cdot\mathbf m$ per cell. 
+
+\begin{codebox}
+\textbf{Code}\\
+\texttt{set\_field(params, B\_tesla)}: \texttt{B\_tesla} is a $(3,)$ array in tesla; mutates \texttt{params}, setting
+\texttt{params['B\_field']} and \texttt{params['h\_zeeman']}$=-(\mu_B/k_B)\mathbf B^Tg_A$ per class, flattened to $(3Z,)$.
+\end{codebox}
+ 
+\subsection{Symmetry-allowed exchange tensors}\label{sec:tensor-exchange}
+Any pair of ions of classes (A, B), physically separated by $\bdelta$, defines a \emph{bond} $b=(A,B,\bdelta)$, for which the most general bilinear exchange interaction is:
+
+\begin{equation}
+H_{\mathrm{ex}}=\tfrac12\sum_b\mathbf J_A^\transp X_b\,\mathbf J_B,\qquad X_b\in\mathbb R^{3\times3}\quad(\text{summed over ordered bonds}),
+\end{equation}
+where the exchange acts between the \textit{total} angular momenta $\mathbf{J}$ of the ions. When projected onto the ground doublets ($\mathbf{J} \rightarrow (g/g_L)\mathbf{S}$), this yields the $X_b/g_L^2$ exchange term of the bare coupling $W_b$ in \eqref{eq:3.2}, then filtered by the distance cutoff.
+Two rules constrain the assignment $b\mapsto X_b$:
+\begin{align}
+\text{(R1) reversal:}&\quad X_{\bar b}=X_b^\transp,\qquad\bar b=(B,A,-\bdelta),\label{eq:R1}\\
+\text{(R2) covariance:}&\quad X_{g(b)}=R\,X_b\,R^\transp\quad\text{for every }g=\{R|\mathbf t\}\in Ia\bar3.\label{eq:R2}
+\end{align}
+(R1) holds because $\mathbf J_A^\transp X\mathbf J_B=\mathbf J_B^\transp X^\transp\mathbf J_A$ and the energy is invariant under an inversion of the bond. (R2) holds because the crystal is invariant under all operations $g$ of the space group $Ia\bar3$ (includes 12 proper and improper rotations (det($R$) = -1), and two translations $\mathbf{t}$). Angular momenta transform as axial vectors $\mathbf J\to\det(R)R\mathbf J$, $\det(R)^2=1$, whence the exchange tensor of the \textit{rotated} bond $g(b)=(g(A), g(B), \mathbf{delta})$, where the positions of classes A, B have been mapped via $\mathbf{r_{A,B}} \rightarrow R\mathbf{r_{A,B}} + \mathbf{t}$ to atoms belong to classes g(A), g(B), and the isometry has preserved $\mathbf{\delta}$.
+This is trivially true for isotropic exchange, but in principle, any assignment of exchange tensors $X_b$ that is symmetry-invariant in the sense of satisfying (R1) and (R2) is permitted.
+
+\paragraph{Background.}
+The details are in \cref{app:tensors}; the logic is this.
+\begin{enumerate}[itemsep=1pt]
+\item \emph{Classification of Bonds and Representatives.} In the crystallographic structure, each magnetic ion ($Z = 32$) has 18 neighboring $\Er$ ions within $R_{ex}$, giving 576 ordered bonds. These are mapped onto one another by the 48 $Ia \bar3$ operations and bond reversal. It is an elementary result of group theory that these bonds separate into distinct \emph{classes} that are the orbits under these operations; there are 8. By (R1) and (R2) it suffices to choose a tensor $X_c$ for one representative bond $n_c$ of each class, whence those of all other bonds follow by transforming $X_c$ by g according to (R2), where g is the operation taking the representative to the bond of interest in the class. 
+
+\item \emph{Stabilizer Invariance} 
+The assignments $b \rightarrow X_b$ or, for representatives, $n_c \rightarrow X_c$, satisfying (R1), (R2) are constrained by the symmetry of the space group; namely, that $X_c$ must be unchanged by any operation $h\in H_c$, where $H_c$ is the stabilizer group of the representative bond, $h(b)=b$. \cref{app:tensors} solves this by first converting to a row-major vectorization of the action of the operation: for vec $X_{3a+b} = X_{ab}$, operation $g=\{R|\mathbf t\}$, the vectorized transformation vec $X \rightarrow$ $M$ vec $X$ = vec ($RXR^T$) (vec $RX^TR^T$ if bond is reversed) is satisfied by $M=T^{\varepsilon}(R\otimes R)$, where $R\otimes R$ is the Kronecker product and $T$ the permutation that swaps $a\leftrightarrow b$ ($\varepsilon =1$
+if the operation includes bond reversal). The allowed tensors are then the fixed points of $M$, i.e. the $\lambda = 1$ eigenvalues of a 9 x 9 matrix. It is proven that this is the range of the \textit{projector} $P=|H|^{-1}\sum_{h}M(h)$ averaged over the stabilizer $H$ of the bond.
+
+\item \emph{Symmetric and Antisymmetric Components, Character Formulas}. All $3\times3$ tensors decompose into a symmetric (6 free parameters) and antisymmetric (3 free parameters) component. Symmetric components further decompose into a diagonal tensor, representing isotropic exchange, and symmetric traceless tensors, which includes \textit{pseudo-dipolar} exchange. All antisymmetric tensors are described by the Dzyaloshinskii-Moriya (DM) vector $\mathbf{D}$ that generates the tensor through the transformation $\mathbf{D} \rightarrow L(\mathbf{D})$. The projector controls the allowed symmetric and antisymmetric parts of the tensor, specifying $n_s\le6$ and $n_a\le3$ free numbers.
+\item \emph{Character Formula}. 
+The parameters of the exchange model are the $n_s$ and $n_a$ numbers of each bond class. Their dimensions follow from the following character formulas over the stabilizer:
+
+\begin{equation}
+n_s=\frac1{|H|}\sum_{h\in H}\frac{(\tr R_h)^2+\tr(R_h^2)}{2},\qquad n_a=\frac1{|H|}\sum_{h\in H}(-1)^{\varepsilon_h}\det(R_h)\,\tr R_h.\label{eq:characters}
+\end{equation}
+\end{enumerate}
+Note that all stabilizer formulas use that of the representative bond of each class. It can be shown that repeating the calculations treating other bonds as representatives is consistent with the required transformations (R1) and (R2). 
+
+For interionic $Er^{3+}$ bonds in $\ErO$ within $R_{ex}$:
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+bond class & $n_s$ & $n_a$ & $\dim V_c=n_s+n_a$\\\midrule
+0 & 4 & 2 & 6\\
+1, 2, 6, 7 & 6 each & 3 each & 9 each\\
+3 & 6 & 0 & 6\\
+4 & 4 & 1 & 5\\
+5 & 4 & 2 & 6\\\midrule
+total & 42 & 17 & 59\\\bottomrule
+\end{tabular}\end{center}
+This is implemented in code through the exchange specification (\fn{spec}). It lists, per class, an isotropic part \fn{iso}, a pseudo-dipolar part \fn{pd}, and DM terms (\fn{dm\_vec}, or \fn{dm} along the single allowed direction); which is projected onto the allowed space of each class and carried to every bond. In the pseudospin Hamiltonian the bond tensor becomes $g_A^\transp X_bg_B/\gL^2$.
+\begin{impl}
+\item \fn{space\_group\_ops(metadata, cell\_width)}: 48 triples $(R,\mathbf t,\text{perm})$: signed permutation matrix, translation (cell widths) and class permutation; an operation is kept if the class positions and the local $gg^\transp$ map consistently.
+\item \fn{bond\_symmetry(metadata, cell\_width, R\_ex)}: returns a \fn{BondSymmetry} holding every ordered bond $(A,B,\bdelta)$ with $0<|\bdelta|\le\Rex$, its class, and the projector $P_c$; \fn{allowed(c)} gives $(n_s,n_a,\text{DM basis})$.
+\item \fn{exchange\_tensor\_bonds(metadata, cell\_width, spec, R\_ex)}: \fn{spec} is \fn{spec['classes'][c]} with recipe keys \fn{iso}, \fn{pd}, \fn{dm}, \fn{dm\_vec} ($\mu$eV). Returns a dictionary with \fn{A}, \fn{B}, \fn{delta} $(n,3)$, \fn{X} $(n,3,3)$ in K, \fn{J}$=\tr X/3$ and \fn{cls}: $X_b=RX_cR^\transp$, transposed for a reversed bond.
+\item \fn{isotropic\_spec(crystal\_params, J\_ueV)}: a specification with only \fn{iso} on every bond class, arguments $(J_{\Ctwo\text{-}\Ctwo},J_{\Ctwo\text{-}\Ci},J_{\Ci\text{-}\Ci})$ in $\mu$eV (default 0.9~$\mu$eV).
+\item \fn{spec\_from}, \fn{exchange\_tag}, \fn{exchange\_bond\_table}: building a specification from tensors, labelling an exchange model (checked when a magnon model is built), and listing the bond table.
+\item \fn{validate\_tensor\_exchange}: checks that the bond list is invariant under the space group and that reverse bonds carry $X^\transp$.
+\end{impl}
+
+\subsection{Dipolar Energy: Spherical Lattice Sums}\label{sec:dipolar}
+The dipole--dipole energy, in per-ion indexing, is
+\begin{equation}
+E_{\mathrm{dd}}=\frac{\mu_0}{4\pi}\,\frac12\sum_{i\neq j}\bmu_i^\transp D(\br_{ij})\bmu_j=\frac{\mu_0}{8\pi}\sum_{i\neq j}\frac{\bmu_i\!\cdot\bmu_j-3(\bmu_i\!\cdot\hat{\br}_{ij})(\bmu_j\!\cdot\hat{\br}_{ij})}{r_{ij}^3}.\label{eq:Edd}
+\end{equation}
+To calculate the per-cell dipolar interaction energy, the code uses a direct sum over a spherical cluster of radius
+$R_{\mathrm{int}}=100$~\AA, built by translating the cube in shells of cells and creating a local 'environment'. This is filtered by taking all atoms whose distances from the \textit{origin} are within $R_{\mathrm{env}}=130$~\AA, which is sufficiently large such that every unique atom in the cell sees a complete sphere of radius $R_{int}$:$R_{\mathrm{env}}\ge R_{\mathrm{int}}+\max_A|\br_A|$). For every copy $i$ of class $A$ the tensors $D(\br_{ij})$ to all ions $j$ of class $B$ within the sphere are summed with weight $1/(2n_A)$, which removes both pair double counting and the multiplicity $n_A$ of the copies. This yields a cumulative \textit{effective} dipole interaction between the spins $\mathbf{S}_A$ and $\mathbf{S}_B$ of classes A and B, which enters the classical Hamiltonian in \eqref{eq:3.1} as the dipolar contribution to the bare coupling. In the code, this is flattened to a (3$Z$, 3$Z$) tensor so that the bilinear component of the energy is implemented as a quadratic form.
+
+\paragraph{A note on sample shape.}
+The dipolar sum is only \emph{conditionally} convergent: a spherical cutoff is the energy of a \emph{spherical sample}. For a net moment $\mathbf M$ per volume and another sample shape with demagnetizing tensor $N$ ($\tr N=1$) the dipolar field changes by
+\begin{equation}
+\Delta\bB_{\mathrm{dip}}=\mu_0\Big(\tfrac13\id-N\Big)\mathbf M,\qquad\mathbf M=\frac1{V_{\mathrm{cell}}}\sum_A\bmu_A,\label{eq:shape}
+\end{equation}
+which vanishes for a sphere ($N=\tfrac13\id$) or when $\mathbf M=0$ (the zero-field antiferromagnetic state). The magnetostatic reason is given in \cref{sec:kzero-deriv}. The model therefore describes a spherical sample; the exciton calculation uses $N=\tfrac13\id$ (\fn{SPHERE\_DEMAG}) to stay consistent with the classical energy.
+\begin{impl}
+\item \fn{build\_cluster(metadata, cell\_width, R\_cutoff)}: positions $(N_{\mathrm{env}},3)$ and classes $(N_{\mathrm{env}},)$ of every distinct atom within \fn{R\_cutoff} of the origin, grouped by class.
+\item \fn{precompute\_interaction\_tensors(metadata, env\_pos, env\_cls, R\_max)}: the class-pair sums of $D(\br_{ij})/(2n_A)$ over the sphere, shape $(Z,Z,3,3)$, in \AA$^{-3}$.
+\item \fn{dipole\_coupling(metadata, grid)}: $\Kc_{\mathrm{dd}}=\text{\fn{DD\_PREFACTOR}}\;g^\transp Gg$, flattened to $(3Z,3Z)$, in K.
+\end{impl}
+
+\subsection{Cell energy and effective fields}\label{sec:cell-energy}
+Based on the implementation of the Zeeman, exchange, and dipolar components, the energy per cell is a quadratic (plus linear Zeeman) form in the $3Z=96$ components of $\bm=(\bm_1,\dots,\bm_Z)$. To write it without an explicit factor $\tfrac12$, define the symmetric $3Z\times3Z$ matrix $\Kc=\Kc_{\mathrm{ex}}+\Kc_{\mathrm{dd}}$ by the blocks
+\begin{equation}
+(\Kc_{\mathrm{ex}})_{AB}=\frac1{2\kB}\sum_{j\in B}\frac{g_A^\transp X_{Aj}\,g_B}{\gL^2}\,\vartheta(\Rex-r_{Aj}),\qquad(\Kc_{\mathrm{dd}})_{AB}=\frac{\cdd}{2\kB}\,g_A^\transp\Big[\sum_{j\in B}D(\br_j-\br_A)\Big]g_B,\label{eq:Kcell}
+\end{equation}
+where we have converted to Kelvin units. Then, the energy per cell $\tfrac12\sum_A\sum_{j\neq A}\bS_A^\transp K_{Aj}\bS_j/\kB+E_Z$, becomes
+\begin{equation}
+E(\bm)=S_0^2\,\bm^\transp\Kc\,\bm+S_0\,\bh^Z\!\cdot\bm.\label{eq:Ecell}
+\end{equation}
+An important quantity that can now be defined is the \emph{effective field} in class $A$, in K per unit spin, which is minus the derivative of the energy with respect to the spin,
+\begin{equation}
+\bb_A=-\frac{\partial E}{\partial\bS_A}=-\Big[2S_0\,\Kc\,\bm+\bh^Z\Big]_A\qquad(\text{\fn{local\_field}}),\label{eq:beffA}
+\end{equation}
+where the factor 2 comes from differentiating a symmetric quadratic form. If the energy is written $E=\bs^\transp Q\bs+\mathbf v^\transp\bs$ in the pseudo-1/2 spins ${\bs}$, then $\bb=-(2Q\bs+\mathbf v)$. Mathematically, this is the negative of the gradient of the energy function which is fed to the optimizer (\cref{sec:minimizer}).
+A \emph{stationary state} satisfies
+\begin{equation}
+\boxed{\;\bm_A\times\bb_A=0\ \ \forall A,\qquad h_A\equiv\bs_A\!\cdot\bb_A\;}\label{eq:stationary}
+\end{equation}
+So, spin is parallel to its own field, and $h_A$, defined as the field component along the spin, is the effective field that the ion sees.
+\begin{impl}
+\item \fn{cell\_energy(params, s)}: $E=S_0^2\bs^\transp\Kc\bs+S_0\bh^Z\!\cdot\bs$ (K per cell), \cref{eq:Ecell}; \fn{energy\_components} returns the separate Zeeman, exchange and dipolar parts.
+\item \fn{local\_field(params, s)}: $\bb_A$ of \cref{eq:beffA}, shape $(Z,3)$; $h_A=\bs_A\!\cdot\bb_A$.
+\item \fn{net\_moment(params, s)}: $S_0\sum_Ag_A\bs_A$ in $\muB$ per cell.
+\item \fn{tensor\_exchange\_coupling(metadata, bonds)}: $\Kc_{\mathrm{ex}}$ $(3Z,3Z)$ from the bond list, $T_n=g_A^\transp X_ng_B/\gL^2$ accumulated as \fn{K[A, B] += T\_n/2}.
+\end{impl}
+
+\subsection{Model Assembly}\label{sec:assembly}
+\begin{impl}
+\item \fn{prepare\_model(crystal\_params)}: assembles everything. \fn{crystal\_params} holds \fn{equiv\_classes}, \fn{g\_vecs}, \fn{cell\_width}, \fn{R\_env}, \fn{R\_int\_cut}, \fn{exchange} (a spec), \fn{R\_ex} and \fn{B\_field}. Steps: (1) \fn{meta=get\_optimization\_metadata(\dots)}; (2) check $R_{\mathrm{env}}\ge R_{\mathrm{int}}+\max_i|\br_i|$; (3) \fn{build\_cluster}; (4) \fn{precompute\_interaction\_tensors}; (5) \fn{K\_ex=tensor\_exchange\_coupling(meta, exchange\_tensor\_bonds(\dots))}; (6) \fn{K\_dipole=dipole\_coupling(meta, grid)} and \fn{K\_total=K\_dipole+K\_ex}; (7) \fn{set\_field(model\_params, B\_field)}. Returns \fn{model\_params} with the keys \fn{metadata}, \fn{cell\_width}, \fn{interaction\_grid}, \fn{K\_dipole}, \fn{K\_exchange}, \fn{K\_total}, \fn{exchange\_tag}, \fn{B\_field}, \fn{h\_zeeman}. The dipolar step takes several seconds, so build once and change the field with \fn{set\_field}.
+\item \fn{with\_tensor\_exchange(crystal\_params, model\_params, spec, R\_ex)}: copies of both dictionaries with a new exchange; the dipolar sums are shared.
+\end{impl}

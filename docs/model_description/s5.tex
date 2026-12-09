@@ -1,0 +1,371 @@
+\section{Linear Spin-Wave Theory}\label{sec:lswt}
+\begin{symbols}
+$\bs_A,\ P_A$ & ground-state direction of class $A$; transverse frame $(\mathbf e_{1A}\ \mathbf e_{2A})\in\mathbb R^{3\times2}$\\
+$\bxi_j\in\mathbb R^2$ & transverse deviation of ion $j$ from $\bs_j$ (an operator after quantization)\\
+$a_j,\ a_j^\dg$ & Holstein--Primakoff boson of ion $j$\\
+$h_A$ & $\bs_A\!\cdot\bb_A$, field component along the spin, in K per unit spin\\
+$H(\bk)$ & $2Z\times2Z$ spin-wave stiffness matrix at wavevector $\bk$\\
+$\Jc,\ \Jtwo$ & symplectic forms, $\Jtwo=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, $\Jc=\id_Z\otimes\Jtwo$ ($\Jc^\transp=-\Jc$, $\Jc^2=-\id$)\\
+$\Rc,\ N_c,\ \bk$ & cell translation; number of cells; Bloch wavevector in the first Brillouin zone\\
+$X_{AB}(\bk),\ D_{AB}(\bk)$ & Fourier-transformed exchange and dipole tensors\\
+$M(\bk)=\ii S_0\Jc H(\bk)$ & dynamical matrix\\
+$L,\ \Kh$ & Cholesky factor $H=LL^\dg$; Hermitian matrix $\Kh=L^\dg(\ii\Jc)L$\\
+$\omega_n(\bk),\ \bphi_n(\bk)$ & magnon frequency and mode vector, band $n=1..Z$\\
+$b_{n\bk}$ & magnon annihilation operator\\
+$\eta,\ R_c,\ G_c$ & Ewald splitting parameter and real/reciprocal-space cutoffs\\
+\end{symbols}
+
+\subsection{Local Spin Tilts And The Quadratic Hamiltonian}
+\label{sec:tilts}
+
+Magnons are the elementary excitations of the ordered state, described by collective wave-like behavior of the spins around their equilibrium directions. Here we derive the magnon frequencies and mode shapes of the ground state problem, where all ions reside in the two-level system of the $Z1$ doublet and no exciton has been created, through complementary classical and quantum-mechanical approaches. 
+
+The \textit{classical} formalism follows naturally from the formulation of the macrospin model, where spins are classical vectors that precess in their effective field. We expand the energy to second order in the deviations from the ground state and derive the linearized equation of motion, which in its general form includes damping described by Landau-Lifschitz-Gilbert (LLG) dynamics, a phenomenological addition which causes decay of each magnon mode. We than reduce the equation of motion to a matrix eigenproblem by Bloch reducing to Fourier space and invoking translational invariance. Magnons, being quantized spin waves, can only be understood by the quantum-mechanical formalism. The classical approach yields a numerical eigenproblem whose eigenmodes are seen to be those of magnons only by comparison to the quantum mechanical approach, which derives the same eigenproblem, only with the spin tilts now being fully quantized operators. However, once validated by the quantum approach, the eigenproblem derived by the classical approach has an additional advantage in that it allows an easy description of damping effects.
+
+The \textit{quantum} formalism proceeds first by quantizing the local spin operators, and by extension the transverse tilts, via a Holstein-Primakoff transformation, and invokes the Heisenberg equations of motion to derive a dynamical equation that is seen to be equivalent to the equation of motion of the classical approach. A Boguliobov transformation is performed to generate magnon creation and annihilation operators in Fourier space, and it is demonstrated that the spin tilts correspond to a collective wave motion characteristic of magnons, and that the quantized Hamiltonian consists of the ground-state energy followed by a harmonic oscillator Hamiltonian for the magnon modes that represents the collective excitation. This approach will be extended to model exciton-magnon coupling, but affords no easy description of damping effects, as the Heisenberg equation of motion only includes the Hamiltonian of the crystal and not a bath whose coupling could presumably induce damping. This is of no consequence for $Er_2O_3$, whose damping is negligible.
+
+\paragraph{Result: Numerical Eigenproblem and Harmonic Magnon Hamiltonian}
+
+\begin{theorem}[Magnon eigenproblem]\label{thm:main-eig}
+Let $\hat{\vc s}$ be a stationary state with $h_A>0$ for all $A$, and let the stiffness matrix $H(\vc k)$ of the derived numerical eigenproblem (presented in \eqref{eq:Hk}), be positive definite at every $\vc k$ considered. Then, to second order in the Holstein--Primakoff expansion,
+\begin{equation}
+  \boxed{\;H=\mathrm{const}+\sum_{n,\vc k}\hbar\omega_n(\vc k)\Big(b_{n\vc k}^\dagger b_{n\vc k}+\tfrac12\Big),\;}
+  \label{eq:main-eig}
+\end{equation}
+where the $b_{n\vc k}$ are the bosonic operators \eqref{eq:collective} and $\hbar\omega_n(\vc k)>0$ are the $Z$ positive eigenvalues of $M(\vc k)=\ii S_0\mathbb JH(\vc k)$. Conversely, a diagonal form of this type is obtained only if the mode vectors of the $b_{n\vc k}$ are eigenvectors of $M(\vc k)$.
+\end{theorem}
+
+\subsection{Classical Approach}\label{sec:classical-approach}
+
+\subsubsection{Classical Harmonic Energy}\label{sec:harmonic}
+
+\paragraph{Transverse Tilts.}
+We let spins acquire a small component along the transverse axes in the plane normal to their ground state configuration. For each class we choose a right-handed orthonormal triad $(\vc e_{1A},\vc e_{2A},\hat{\vc s}_A)$ and collect the two transverse axes in $P_A=(\vc e_{1A}\ \vc e_{2A})\in\R^{3\times2}$. To construct $\vc e_1$ we take an arbitrary reference vector $\vc t$ not parallel to $\hat{\vc s}_A$ and set $\vc e_1=\vc t\times\hat{\vc s}_A/|\vc t\times\hat{\vc s}_A|$ and $\vc e_2=\hat{\vc s}_A\times\vc e_1$, whence $\vc e_1\times\vc e_2=\hat{\vc s}_A$ (right-handed). In these local bases the tilt of ion $(A,\vc R)$ is described by the transverse coordinates $\vc\xi_{A\vc R}\in\R^2$, the normalization fixing the remaining longitudinal component of the unit spin $\vc m_{A\vc R}$:
+\begin{equation}
+  \boxed{\;\vc m_{A\vc R}=\hat{\vc s}_A\sqrt{1-|\vc\xi_{A\vc R}|^2}+P_A\vc\xi_{A\vc R}=\hat{\vc s}_A+P_A\vc\xi_{A\vc R}-\tfrac12|\vc\xi_{A\vc R}|^2\hat{\vc s}_A+O(\xi^3),\;}
+  \label{eq:tilt}
+\end{equation}
+where we have kept all terms to second order in the tilts.
+
+
+\paragraph{Harmonic Energy.}
+The classical energy of the unit spins is
+\begin{equation*}
+  E(\vc m)=\frac{S_0^2}2\sum_{A,\vc R}\ \sum_{(B,\vc R')\ne(A,\vc R)}\vc m_{A\vc R}^T\,K_{A\vc R,B\vc R'}\,\vc m_{B\vc R'}-S_0\sum_{A,\vc R}\vc\zeta_A\!\cdot\!\vc m_{A\vc R},
+\end{equation*}
+with the $3\times3$ coupling tensors $K_{A\vc R,B\vc R'}=K_{B\vc R',A\vc R}^T$ of \S\ref{sec:hamiltonian}. The effective field on ion $(A,\vc R)$ is $\vc b_{A\vc R}=\vc\zeta_A-S_0\sum_{(B,\vc R')\ne(A,\vc R)}K_{A\vc R,B\vc R'}\hat{\vc s}_B$; the ground state is stationary when every spin is parallel to it \eqref{eq:stationary}, so that $\vc b_{A\vc R}=h_A\hat{\vc s}_A$ with $h_A=\hat{\vc s}_A\!\cdot\!\vc b_{A\vc R}$ independent of $\vc R$. Expanding $E$ to second order in the tilts using \eqref{eq:tilt} about a stationary state, it is proven in Appendix~\ref{app:classharm} that
+\begin{equation}
+  \boxed{\;\begin{aligned}E&=E_0+\frac{S_0^2}2\sum_{A,\vc R}\sum_{B,\vc R'}\vc\xi_{A\vc R}^T\,H_{A\vc R,B\vc R'}\,\vc\xi_{B\vc R'}+O(\xi^3),\\ H_{A\vc R,B\vc R'}&=P_A^TK_{A\vc R,B\vc R'}P_B+\delta_{A\vc R,B\vc R'}\,\frac{h_A}{S_0}\,\mathbb 1_2\end{aligned}\;}
+  \label{eq:harmonic}
+\end{equation}
+with $E_0=E(\hat{\vc s})$ and $K_{A\vc R,A\vc R}\equiv0$. The linear term vanishes because the effective field is purely longitudinal and therefore does not couple to the transverse tilts. The tilts couple through $H_{A\vc R,B\vc R'}$ in two ways: (1) through the dipolar and exchange interactions between tilts of \emph{distinct} spins, projected onto the transverse directions, $P_A^TK_{A\vc R,B\vc R'}P_B$; and (2) through an interaction of a tilt with \emph{itself}, mediated by the local longitudinal field $h_A$, which arises because a transverse component reduces the projection of the spin on the field. It is clear that $H$ is real and symmetric. 
+
+\subsubsection{Equation of Motion with LLG Damping}\label{sec:damping}
+The tilts evolve under the torque exerted on each spin by its effective field. Without dissipation the spin $\vc S_{A\vc R}=S_0\vc m_{A\vc R}$ obeys the torque equation
+\begin{equation}
+  \hbar\dot{\vc S}_{A\vc R}=\vc S_{A\vc R}\times\vc b_{A\vc R},
+  \label{eq:eomop}
+\end{equation}
+which conserves both $|\vc S|$ and energy. To incorporate damping we include dissipation through the Gilbert term
+\begin{equation*}
+  \hbar\dot{\vc S}_{A\vc R}=\vc S_{A\vc R}\times\vc b_{A\vc R}-\frac\alpha{S_0}\vc S_{A\vc R}\times\hbar\dot{\vc S}_{A\vc R},
+\end{equation*}
+where $\alpha\ll1$ is the dimensionless Gilbert constant. The implicit dependence on $\dot{\vc S}$ is removed by taking the cross product of the equation with $\vc S$ and using that the length $|\vc S|=S_0$ is conserved; as shown in Appendix~\ref{app:LL}, this yields the explicit Landau--Lifshitz form and, in the same step, the energy balance of the damped dynamics:
+\begin{align}
+  &\boxed{\;(1+\alpha^2)\,\hbar\dot{\vc S}_{A\vc R}=\vc S_{A\vc R}\times\vc b_{A\vc R}-\frac\alpha{S_0}\vc S_{A\vc R}\times\big(\vc S_{A\vc R}\times\vc b_{A\vc R}\big)\;}\label{eq:LL-5}\\
+  &\boxed{\;\frac{\dd E}{\dd t}=-\frac{\alpha S_0}{\hbar(1+\alpha^2)}\sum_{A,\vc R}\big|\vc b_{A\vc R,\perp}\big|^2\le0\;}\label{eq:dEdt}
+\end{align}
+where $\vc b_\perp$ is the component of $\vc b$ perpendicular to the spin. The energy decreases monotonically and is stationary only where every spin is parallel to its field; the stationary states of \eqref{eq:stationary} are therefore the fixed points of the damped dynamics.
+
+\paragraph{Linearization About The Ordered State.}
+We now insert the form of the tilted spins, \eqref{eq:tilt}, into \eqref{eq:LL-5} and keep first-order terms. Appendix~\ref{app:damping} carries out this expansion in the frame $(\vc e_{1A},\vc e_{2A},\hat{\vc s}_A)$. The torque of the unperturbed state vanishes because the state is stationary, and the first-order terms have two origins: the tilted spin acting in the unperturbed longitudinal field, which produces the diagonal block $h_A/S_0$ of $H$, and the unperturbed spin acting in the change of the field of its neighbours, which produces the blocks $P_A^TK_{A\vc R,B\vc R'}P_B$. Together they reassemble exactly the matrix $H$ of \eqref{eq:harmonic}. The result is
+\begin{equation}
+  \boxed{\;\hbar\,\dot{\vc\xi}_{A\vc R}=\frac{S_0}{1+\alpha^2}\,(\mathbb J_2-\alpha\,\mathbb 1_2)\sum_{B,\vc R'}H_{A\vc R,B\vc R'}\,\vc\xi_{B\vc R'},\qquad\mathbb J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.\;}
+  \label{eq:gilbert-lin}
+\end{equation}
+The effect of damping is to modify the symplectic form $\mathbb J_2\to(\mathbb J_2-\alpha\mathbb 1_2)/(1+\alpha^2)$ that couples to the stiffness matrix H, which is the Hessian of the energy. For $\alpha=0$ the equation is $\hbar\dot{\vc\xi}_{A\vc R}=S_0\mathbb J_2\sum H_{A\vc R,B\vc R'}\vc\xi_{B\vc R'}$.
+
+\subsubsection{Translation Invariance and The Numerical Eigenproblem}\label{sec:bloch}
+\paragraph{Translation invariance of the stiffness.}
+It is clear to see that due to periodic boundary conditions, the stiffness matrix is translationally invariant, and only depends on the separation between cells:
+\begin{equation}
+  \boxed{\;H_{A\vc R,B\vc R'}=H_{A\vc 0,B(\vc R'-\vc R)}.\;}
+  \label{eq:transinv}
+\end{equation}
+We take $N_c=N^3$ cells with periodic boundary conditions, so that cells are identified modulo $NL\,\Z^3$ and $H_{A\vc R,B\vc R'}$ includes the sum over the periodic images of ion $(B,\vc R')$; \eqref{eq:transinv} then holds with $\vc R'-\vc R$ understood modulo $NL\,\Z^3$.
+
+\paragraph{Translations commute with the dynamics.}
+We define the lattice translation operator $T_{\vc t}$, $\vc t\in L\Z^3$, which shifts the tilts accordingly, $(T_{\vc t}\vc\xi)_{A\vc R}=\vc\xi_{A,\vc R+\vc t}$. Acting with $T_{\vc t}$ on the right-hand side of \eqref{eq:gilbert-lin} and relabelling the summation index $\vc R'\to\vc R'+\vc t$ gives
+\begin{align*}
+  (T_{\vc t}H\vc\xi)_{A\vc R}&=\sum_{B,\vc R'}H_{A,\vc R+\vc t;\,B\vc R'}\,\vc\xi_{B\vc R'}=\sum_{B,\vc R'}H_{A,\vc R+\vc t;\,B,\vc R'+\vc t}\,\vc\xi_{B,\vc R'+\vc t}\\
+  &=\sum_{B,\vc R'}H_{A\vc R,B\vc R'}\,(T_{\vc t}\vc\xi)_{B\vc R'}=(H\,T_{\vc t}\vc\xi)_{A\vc R},
+\end{align*}
+and because $\mathbb J$ and $\alpha\mathbb 1$ are block-diagonal and only act within each tilt's local space, translation commutes with the RHS of \eqref{eq:gilbert-lin}. So, if $\vc\xi(t)$ is a solution, so is $T_{\vc t}\vc\xi(t)$:
+\begin{equation*}
+  \hbar\frac{\dd}{\dd t}(T_{\vc t}\vc\xi)=T_{\vc t}\,\frac{S_0}{1+\alpha^2}(\mathbb J-\alpha\mathbb 1)H\vc\xi=\frac{S_0}{1+\alpha^2}(\mathbb J-\alpha\mathbb 1)H\,(T_{\vc t}\vc\xi).
+\end{equation*}
+
+\paragraph{Normal Modes are Plane Waves.}
+The translation operator $T_{\vc t}$ permutes the cells, whence it is orthogonal: $T_{\vc t}^TT_{\vc t}=\mathbb 1$. Moreover, it is self-evident that the set of translation operators is commuting, $[T_{\vc t}, T_{\vc t'}] = 0$, whence they are simultaneously diagonalizable, i.e. there are vectors with $T_{\vc t}\vc\xi=\lambda_{\vc t}\vc\xi$ for all $\vc t$. The eigenvalues are constrained by the group law for translations, unitarity, and boundary conditions: (i) $T_{\vc t}T_{\vc t'} = T_{\vc t + \vc t'}$ whence $\lambda_{\vc t+\vc t'}=\lambda_{\vc t}\lambda_{\vc t'}$, so that $\lambda_{\vc t}=e^{\ii\vc q\cdot\vc t}$ for some vector $\vc q$; (ii) $\|T_{\vc t}\vc\xi\|=\|\vc\xi\|$ gives $|\lambda_{\vc t}|=1$, so $\vc q$ is real; for an infinite crystal this is the requirement that the mode be bounded. (iii) $T_{NL\hat{\vc e}_i}=\mathbb 1$ gives $e^{\ii\vc q\cdot NL\hat{\vc e}_i}=1$, which quantizes $\vc q=\vc k$,
+\begin{equation}
+  \vc k=\frac{2\pi}{NL}(m_1,m_2,m_3),\qquad m_i\in\Z,
+  \label{eq:kgrid}
+\end{equation}
+with $N_c$ distinct values in the first Brillouin zone. The eigenvalue equation $\vc\xi_{A,\vc R+\vc t}=e^{\ii\vc k\cdot\vc t}\vc\xi_{A\vc R}$ fixes the dependence on the cell,
+\begin{equation*}
+  \vc\xi_{A\vc R}=e^{\ii\vc k\cdot\vc R}\,\vc\xi_{A\vc 0},
+\end{equation*}
+a plane wave. For fixed $\vc k$ these vectors, with amplitudes $\vc\xi_{A\vc 0}\in\C^2$ ($A=1,\dots,Z$), form a subspace $V_{\vc k}$ of dimension $2Z$; the $N_c$ subspaces $V_{\vc k}$ span a space of dimension $2ZN_c$ (they are mutually orthogonal). Since $T_{\vc t}$ commutes with the right-hand side of \eqref{eq:gilbert-lin}, H maps each $V_{\vc k}$ into itself: for $\vc\xi\in V_{\vc k}$, $T_{\vc t}(H\vc\xi)=H\,T_{\vc t}\vc\xi=e^{\ii\vc k\cdot\vc t}H\vc\xi$. Since the symplectic form is also block-diagonal, the equation of motion is block diagonal in $V_{\vc k}$ with $2Z\times2Z$ blocks, and its eigenvectors can be chosen inside a single $V_{\vc k}$, that is, as plane waves. Let $\mathcal D=\tfrac{S_0}{1+\alpha^2}(\mathbb J-\alpha\mathbb 1)H$ so that $\hbar\dot{\vc\xi}=\mathcal D\vc\xi$ for the full vector of $2ZN_c$ tilt components. Since the problem block-diagonalizes, the plane wave amplitudes obey the ordinary differential equation 
+\begin{equation*}
+  \hbar\,\frac{\dd}{\dd t}\vc\xi_{\vc k}=\mathcal D_{\vc k}\,\vc\xi_{\vc k},
+\end{equation*}
+where $\vc\xi_{\vc k}$ collects the amplitudes $\vc\xi_{A\vc 0}$ and $\mathcal D_{\vc k}$ are the $2Z\times2Z$ blocks of $\mathcal D$. Now, if $\mathcal D_{\vc k}\vc v=\mu\vc v$, then $\vc\xi_{\vc k}(t)=e^{\mu t/\hbar}\vc v$ is also a solution, since $\hbar\,\dd(e^{\mu t/\hbar}\vc v)/\dd t=\mu\,e^{\mu t/\hbar}\vc v=\mathcal D_{\vc k}\,(e^{\mu t/\hbar}\vc v)$. Thus, since the block is diagonalizable - proven in Theorem~\ref{thm:colpa} - every solution is a superposition of such exponentials. We parametrize the eigenvalue as $\mu=-\ii\hbar\omega$, which defines the frequency $\omega$, in general complex; $e^{\mu t/\hbar}=e^{-\ii\omega t}$. A normal mode is thus a plane wave with a single frequency,
+\begin{equation*}
+  \vc\xi_{A\vc R}(t)=\vc\xi_A(\vc k)\,e^{\ii[\vc k\cdot(\vc R+\vc r_A)-\omega t]},\qquad\vc\xi_A(\vc k)=e^{-\ii\vc k\cdot\vc r_A}\vc\xi_{A\vc 0},
+\end{equation*}
+where the phase $e^{\ii\vc k\cdot\vc r_A}$ is a convention. 
+
+
+
+\paragraph{The Block at Fixed Wavevector.}
+For $\vc\xi\in V_{\vc k}$ the action of $H$ is, with $\vc R''=\vc R'-\vc R$ and \eqref{eq:transinv},
+\begin{align*}
+  (H\vc\xi)_{A\vc R}&=\sum_B\sum_{\vc R'}H_{A\vc R,B\vc R'}\,e^{\ii\vc k\cdot\vc R'}\vc\xi_{B\vc 0}
+  =e^{\ii\vc k\cdot\vc R}\sum_B\Big[\sum_{\vc R''}H_{A\vc 0,B\vc R''}\,e^{\ii\vc k\cdot\vc R''}\Big]\vc\xi_{B\vc 0}\\
+  &=e^{\ii\vc k\cdot(\vc R+\vc r_A)}\sum_BH_{AB}(\vc k)\,\vc\xi_B(\vc k),
+\end{align*}
+where $H_{AB}(\vc k)=\sum_{\vc R}H_{A\vc 0,B\vc R}\,e^{\ii\vc k\cdot(\vc R+\vc r_B-\vc r_A)}$ is the Fourier-transformed 2 x 2 block that couples the tilts of classes A and B. Inserting the normal mode into \eqref{eq:gilbert-lin}, with $\hbar\dot{\vc\xi}=-\ii\hbar\omega\vc\xi$, and multiplying by $\ii$, we obtain the numerical eigenproblem:
+\begin{equation}
+  \boxed{\;\hbar\omega\,\vc\xi(\vc k)=M_\alpha(\vc k)\,\vc\xi(\vc k),\qquad M_\alpha(\vc k)=\frac{\ii S_0}{1+\alpha^2}(\mathbb J-\alpha\mathbb 1)\,H(\vc k),\qquad H_{AB}(\vc k)=\sum_{\vc R}H_{A\vc 0,B\vc R}\,e^{\ii\vc k\cdot(\vc R+\vc r_B-\vc r_A)}\;}
+  \label{eq:blochmode}
+\end{equation}
+where $\mathbb J=\mathbb 1_Z\otimes\mathbb J_2$: a $2Z\times2Z$ eigenproblem at every wavevector. We write $M\equiv M_0=\ii S_0\mathbb JH(\vc k)$ for the undamped matrix. Explicitly,
+\begin{align}
+  H_{AB}(\vc k)&=P_A^T\,\Kcal_{AB}(\vc k)\,P_B+\delta_{AB}\frac{h_A}{S_0}\mathbb 1_2,\qquad
+  \Kcal_{AB}(\vc k)=\frac{g_A^T}{\kB}\Big[\frac{X_{AB}(\vc k)}{g_L^2}+c_{dd}D_{AB}(\vc k)\Big]g_B,\label{eq:Hk}\\
+  X_{AB}(\vc k)&=\sum_{b:A\to B}X_be^{\ii\vc k\cdot\vc\delta_b},\qquad D_{AB}(\vc k)={\sum_{\vc R}}'D(\vc r_B+\vc R-\vc r_A)\,e^{\ii\vc k\cdot(\vc r_B+\vc R-\vc r_A)},\label{eq:XDk}
+\end{align}
+where $\sum'$ omits $\vc R=0$ for $A=B$. Because the real-space matrix is real and symmetric, $H(\vc k)$ is Hermitian and $H(-\vc k)=H(\vc k)^*$ (Appendix~\ref{app:bloch}).
+
+\paragraph{Dispersion Relation.}
+The frequencies are the roots of the secular equation $\det[\hbar\omega\mathbb 1-M_\alpha(\vc k)]=0$. Multiplying by $\mathbb J+\alpha\mathbb 1$, whose determinant $(1+\alpha^2)^Z$ does not vanish, brings it into the form (Appendix~\ref{app:dispersion}):
+\begin{equation}
+  \boxed{\;\det\Big[H(\vc k)-\ii\frac{\hbar\omega}{S_0}\big(\mathbb J+\alpha\mathbb 1\big)\Big]=0.\;}
+  \label{eq:dispersion}
+\end{equation}
+This displays that damping enters only through $\mathbb J+\alpha\mathbb 1$; the determinant is a polynomial of degree $2Z$ in $\omega$. 
+
+\begin{proposition}[Stability]\label{prop:psd}
+At a stationary state, $H(0)$ is the Hessian of $E/S_0^2$ on the cell-periodic tilts; $H(0)\succeq0$ is necessary and $H(0)\succ0$ sufficient for a local minimum of $E$. Against modulated tilts $\mathrm{Re}[\vc\xi_Ae^{\ii\vc k\cdot\vc R}]$ the second variation per cell is $\tfrac{S_0^2}4\vc\xi^\dagger H(\vc k)\vc\xi$, so stability to second order against all modulations is equivalent to $H(\vc k)\succeq0$ for all $\vc k$.
+\end{proposition}
+This is proven in Appendix~\ref{app:bloch} and ties the spin-wave stiffness to the stability of the assumed ordered state, so that the eigenproblem is meaningful only if $H(\vc k)\succ0$. In the code, stability is only checked on a subset of the first Brillouin zone by considering $\lambda_{\min}(H(\vc k))>0$ - a more rigorous stability assessment has not been done.
+
+\subsubsection{Solution of The Eigenproblem.}\label{sec:eigen}
+
+The matrix $M(\vc k)=\ii S_0\mathbb JH(\vc k)$ (no damping) is the product of the two Hermitian matrices $\ii\mathbb J$ and $H(\vc k)$ and is not Hermitian, so its eigenvectors are not orthogonal and an alternative method of diagonalization must be employed instead of a general-purpose eigensolver, which does not guarantee real-valued frequencies. We employ a Cholesky factorization $H=LL^\dagger$: 
+\begin{theorem}[Hermitian reduction]\label{thm:colpa}
+Let $H\succ0$ and $H=LL^\dagger$ with $L$ invertible. (a) $L^\dagger ML^{-\dagger}=S_0\,L^\dagger(\ii\mathbb J)L$, so $M$ is diagonalizable with real eigenvalues $S_0\kappa$, $\kappa\in\mathrm{spec}\,L^\dagger(\ii\mathbb J)L$, and eigenvectors $\vc\xi=L^{-\dagger}\vc y$ with $\vc y$ an eigenvector of $L^\dagger(\ii\mathbb J)L$; for orthonormal $\vc y$, $\vc\xi_m^\dagger H\vc\xi_n=\delta_{mn}$. (b) $L^\dagger(\ii\mathbb J)L$ has exactly $Z$ positive and $Z$ negative eigenvalues.
+\end{theorem}
+This is proven in Appendix~\ref{app:colpa}, which also uses Sylvester's law of inertia to show exactly Z frequencies are positive, giving Z magnon branches. The eigenvectors returned by the solver are normalized to $\vc\xi_m^\dagger H\vc\xi_n=\delta_{mn}$. For $\alpha\neq0$. The extension of the transformation to the damped problem is presented in section~\ref{sec:damping-rates}. 
+
+\begin{proposition}[Mirror Partners]\label{prop:mirror-eig}
+\begin{equation}
+  \mathrm{spec}\,M(\vc k)=\{+\hbar\omega_n(\vc k)\}\cup\{-\hbar\omega_n(-\vc k)\},\qquad\text{with eigenvectors }\vc\phi_n(\vc k)\text{ and }\vc\phi_n(-\vc k)^*.
+  \label{eq:mirror}
+\end{equation}
+The equality $\omega_n(\vc k)=\omega_n(-\vc k)$ requires a symmetry of the magnetic state, with its field, that relates $\vc k$ and $-\vc k$; it holds at every $\vc k$ with $2\vc k$ in the reciprocal lattice.
+\end{proposition}
+
+\subsubsection{Damping and Damping Rates}\label{sec:damping-rates}
+This subsection is not used in the remainder of this work, since the crystal is approximately undamped; it shows how the Cholesky reduction of the previous subsection extends to the damped problem.
+The magnons of an ordered magnet decay. This is not part of the Hamiltonian; it is added phenomenologically through the Gilbert term of the classical equation of motion \cref{eq:torque}, $\hbar\dot{\bS}=\bS\times\bb-(\alpha/S_0)\bS\times\hbar\dot{\bS}$ with a dimensionless $\alpha\ll1$. Linearized and projected onto the transverse frame (\cref{sec:B5}) it replaces \cref{eq:eom} by
+\begin{equation}
+\hbar\dot{\bxi}=\frac{S_0}{1+\alpha^2}(\Jc-\alpha\id)H\bxi,\qquad M_\alpha=c\,\ii(\Jc-\alpha\id)H,\quad c=\frac{S_0}{1+\alpha^2}.\label{eq:eomdamp}
+\end{equation}
+The same transformation as before gives, with $Q\equiv L^\dg L\succ0$ (similar to $H$),
+\begin{equation}
+A\equiv L^\dg M_\alpha L^{-\dg}=c\big[\Kh-\ii\alpha Q\big].\label{eq:A}
+\end{equation}
+For an eigenvector $A\mathbf y=\lambda\mathbf y$ with $\|\mathbf y\|=1$, $\mathbf y^\dg\Kh\mathbf y$ and $\mathbf y^\dg Q\mathbf y$ are real, so $\lambda=c\,\mathbf y^\dg\Kh\mathbf y-\ii\alpha c\,\mathbf y^\dg Q\mathbf y$ and the decay rate $\Gamma\equiv-\Imag\lambda=\alpha c\,\mathbf y^\dg Q\mathbf y=\alpha c\|L\mathbf y\|^2>0$, bounded by $\alpha c\lambda_{\min}(H)\le\Gamma\le\alpha c\lambda_{\max}(H)$ (Rayleigh quotient of $Q$, which has the eigenvalues of $H$). Every mode decays, independently of rounding. $A$ is non-normal, so \fn{eig} (LAPACK \fn{zgeev}~\cite{lapack}) is used, and the $Z$ roots with $\Real\lambda>0$ are the physical branches.
+
+\emph{First-order rates.} For small $\alpha$, treat $\delta M=M_\alpha-M\simeq-\ii\alpha S_0H$ as a perturbation of the undamped $M$. The left eigenvector of $M$ is $H\bxi$, since $M^\dg H\bxi=S_0H(\ii\Jc)H\bxi=H(M\bxi)=\hbar\omega\,H\bxi$. First-order perturbation theory~\cite{golub} gives $\delta\lambda=(H\bxi)^\dg\delta M\bxi/(H\bxi)^\dg\bxi$, hence
+\begin{equation}
+\Gamma_n\simeq\alpha S_0\frac{\bxi_n^\dg H^2\bxi_n}{\bxi_n^\dg H\bxi_n}=\alpha\,\frac{(\hbar\omega_n)^2\,\|\bxi_n\|^2}{S_0\,\bxi_n^\dg H\bxi_n},\label{eq:Gamma1}
+\end{equation}
+where the last form uses $H\bxi=(\hbar\omega/S_0)(\ii\Jc)\bxi$ (multiply $M\bxi=\hbar\omega\bxi$ by $\ii\Jc$) and unitarity of $\ii\Jc$, so $\|H\bxi\|=(\hbar\omega/S_0)\|\bxi\|$. The real parts change only at $O(\alpha^2)$. For one spin with $H=\mathrm{diag}(a,b)$: $\hbar\omega=S_0\sqrt{ab}$, $\bxi\propto(1,-\ii\sqrt{a/b})$ and
+\begin{equation}
+\frac\Gamma{\alpha\hbar\omega}=\frac{a+b}{2\sqrt{ab}}\ge1:\label{eq:enhance}
+\end{equation}
+circular precession gives 1, elliptical precession enhances the damping (\fn{compute\_damping}). Since damping lowers the frequency only at $O(\alpha^2)$ but adds a decay at $O(\alpha)$, branches and densities of states are computed undamped, damping supplying linewidths. Sublattice-resolved Gilbert damping is discussed by Kamra et al.~\cite{kamra}.
+
+\subsection{Quantum-Mechanical Approach}\label{sec:quantum-approach}
+The real-valued spin tilts are now expressed in terms of spin operators for each ion which locally satisfy the angular-momentum commutation relations. At vanishing damping the quantum and classical equations of motion are equivalent, and the mode vectors of \S\ref{sec:classical-approach} are shown to define independent bosonic oscillators i.e. the magnons in which the Hamiltonian diagonalizes. 
+
+\subsubsection{Quantization of Spin Tilts.}\label{sec:hp}
+\paragraph{Holstein--Primakoff Transformation.}
+To quantize the tilts we replace the classical spins by spin operators $\vc S_{A\vc R}$ of length $S_0$. Their local components $S^1_{A\vc R}=\vc e_{1A}\!\cdot\!\vc S_{A\vc R}$, $S^2_{A\vc R}=\vc e_{2A}\!\cdot\!\vc S_{A\vc R}$ and $S^3_{A\vc R}=\hat{\vc s}_A\!\cdot\!\vc S_{A\vc R}$ satisfy the angular-momentum commutation relations $[S^i,S^j]=\ii \epsilon_{ijk} S^k$ due to right-handedness of the local frame (Lemma~\ref{lem:comm}), and are represented by local bosonic operators with $[a_{A\vc R},a^\dagger_{B\vc R'}]=\delta_{A\vc R,B\vc R'}$ through the Holstein--Primakoff transformation
+\begin{equation}
+  S^3_{A\vc R}=S_0-a^\dagger_{A\vc R}a_{A\vc R},\qquad S^+_{A\vc R}=S^1+\ii S^2=\sqrt{2S_0-a^\dagger_{A\vc R}a_{A\vc R}}\;a_{A\vc R}.
+  \label{eq:HP}
+\end{equation}
+The tilts are the transverse part of the spin in $S_0$ units, whence the tilt operators are $\vc\xi_{A\vc R}=(S^1_{A\vc R},S^2_{A\vc R})^T/S_0$. For small tilts $\sqrt{2S_0-a^\dagger a}=\sqrt{2S_0}\,[1+O(a^\dagger a/S_0)]$, and to leading order in $S_0^{-1/2}$
+\begin{equation}
+  \boxed{\;\xi^1_{A\vc R}=\frac{a_{A\vc R}+a^\dagger_{A\vc R}}{\sqrt{2S_0}},\qquad\xi^2_{A\vc R}=\frac{-\ii\,(a_{A\vc R}-a^\dagger_{A\vc R})}{\sqrt{2S_0}}.\;}
+  \label{eq:xicomm}
+\end{equation}
+\begin{lemma}\label{lem:xicomm}
+The tilt operators \eqref{eq:xicomm} satisfy the $c$-number commutation relations
+\begin{equation*}
+  \boxed{\;[\xi^a_{A\vc R},\xi^b_{B\vc R'}]=\frac{\ii}{S_0}\,\delta_{A\vc R,B\vc R'}\,(\mathbb J_2)^{ab}.\;}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Operators on different ions commute because their local bosons also commute. For one ion, $[\xi^1,\xi^2]=\tfrac{-\ii}{2S_0}[a+a^\dagger,a-a^\dagger]=\tfrac{-\ii}{2S_0}\big(-[a,a^\dagger]+[a^\dagger,a]\big)=\tfrac{\ii}{S_0}$, and $[\xi^a,\xi^a]=0$.
+\end{proof}
+The two components of the tilt of one spin are canonically conjugate, with effective Planck constant $1/S_0$. For the exact spin operators $[\xi^1,\xi^2]=\ii S^3/S_0^2=\tfrac{\ii}{S_0}(1-a^\dagger a/S_0)$, which differs from the $c$-number by an operator of relative order $1/S_0$, the order of the terms neglected in \eqref{eq:xicomm}. 
+
+\paragraph{Quantized Harmonic Hamiltonian.}
+We quantize the harmonic energy \eqref{eq:harmonic} by replacing the classical tilts with the operators \eqref{eq:xicomm}, taking the quadratic form in symmetrized order:
+\begin{equation}
+  \boxed{\;H=E_0+\mathrm{const}+\frac{S_0^2}2\sum_{A,\vc R}\sum_{B,\vc R'}\vc\xi_{A\vc R}^T\,H_{A\vc R,B\vc R'}\,\vc\xi_{B\vc R'},\;}
+  \label{eq:qquad}
+\end{equation}
+with the same matrix $H$ as in the classical energy; the ordering ambiguity changes only the constant. That the same quadratic form, up to a constant, follows from expanding the quantum Hamiltonian directly in the bosons is verified in Appendix~\ref{app:qcons}.
+
+\subsubsection{Heisenberg Equation of Motion.}\label{sec:eom}
+It is proven in Lemma~\ref{lem:B1} of Appendix~\ref{app:eom} that for operators satisfying c-number commutators, $[x_a,x_b]=\ii\kappa\,\mathbb J_{ab}$, and for a Hamiltonian quadratic in these operators, $\mathcal H=\tfrac12\sum x_aQ_{ab}x_b+\mathrm{const}$, then the Heisenberg equation of motion is linear, with $\ii[\mathcal H,\vc x]=\kappa\,\mathbb JQ\vc x$. With $\vc x=\vc\xi$, $\kappa=1/S_0$ and $Q=S_0^2H$ we obtain
+\begin{equation}
+  \boxed{\;\hbar\,\dot{\vc\xi}_{A\vc R}=\ii[H,\vc\xi_{A\vc R}]=S_0\,\mathbb J_2\sum_{B,\vc R'}H_{A\vc R,B\vc R'}\,\vc\xi_{B\vc R'}.\;}
+  \label{eq:xieom}
+\end{equation}
+This is the classical linearized equation \eqref{eq:gilbert-lin} at $\alpha=0$. The quantum and classical approaches therefore coincide at zero damping, and the eigenvectors of $M(\vc k)=\ii S_0\mathbb JH(\vc k)$ obtained classically are the spatial patterns of the operator-valued tilts. What remains is to show that they are the mode vectors of magnon operators.
+
+\subsubsection{Magnon Operators and Diagonalization}\label{sec:magnonops}
+
+\paragraph{Magnon Operators as Collective Sums.}
+To associate the eigenvectors of \eqref{eq:blochmode} with magnons we construct operators that create and annihilate a single collective oscillation of the tilts. Let $\vc\phi_n(\vc k)\in\C^{2Z}$, $n=1,\dots,Z$, be eigenvectors of $M(\vc k)$ with positive eigenvalues $\hbar\omega_n(\vc k)$, and $\vc\phi_{An}=(\phi^1_{An},\phi^2_{An})^T$ their block on class $A$. By Theorem~\ref{thm:colpa} and Proposition~\ref{prop:mirror-eig}, for $H(\vc k)\succ0$ the matrix $M(\vc k)$ is diagonalizable with real eigenvalues, exactly $Z$ of which are positive, and the remaining eigenvectors are the conjugates $\vc\phi_n(-\vc k)^*$; hence $\{\vc\phi_n(\vc k),\vc\phi_n(-\vc k)^*\}$ is a basis of $\C^{2Z}$. We define the magnon annihilation operators as sums over \emph{all} ions of the crystal,
+\begin{equation}
+  \boxed{\;b_{n\vc k}=\frac1{2\sqrt{N_c}}\sum_{A,\vc R}e^{-\ii\vc k\cdot(\vc R+\vc r_A)}\Big[(\phi^1_{An}+\ii\phi^2_{An})^*\,a_{A\vc R}-(\phi^1_{An}-\ii\phi^2_{An})^*\,a^\dagger_{A\vc R}\Big].\;}
+  \label{eq:collective}
+\end{equation}
+Each ion contributes its local bosonic operators weighted by the mode vector and a plane-wave phase, so that $b_{n\vc k}$ is a collective, wave-like superposition of local spin deviations which oscillates in time as $e^{-iw_nt}$ i.e. a spin wave. With $a_{A\vc R}=\sqrt{S_0/2}(\xi^1_{A\vc R}+\ii\xi^2_{A\vc R})$ the same operator reads $b_{n\vc k}=\sqrt{S_0/2}\,\vc\phi_n(\vc k)^\dagger(\ii\mathbb J)\vc\xi(\vc k)$, where $\vc\xi_A(\vc k)=N_c^{-1/2}\sum_{\vc R}e^{-\ii\vc k\cdot(\vc R+\vc r_A)}\vc\xi_{A\vc R}$ is the Fourier amplitude of the tilts.
+
+\paragraph{Normalization and Inversion.}
+We require these operators to satisfy the bosonic commutation relations. From $[a_{A\vc R},a^\dagger_{B\vc R'}]=\delta_{A\vc R,B\vc R'}$, we get $[b_{n\vc k},b^\dagger_{m\vc k}]=\tfrac12\vc\phi_n^\dagger(\ii\mathbb J)\vc\phi_m$, and $[b_{n\vc k},b_{m,-\vc k}]$ is proportional to $\vc\phi_n(\vc k)^\dagger(\ii\mathbb J)\vc\phi_m(-\vc k)^*$ (Appendix~\ref{app:normalization}); the operators are therefore bosons, $[b_{n\vc k},b^\dagger_{m\vc k'}]=\delta_{nm}\delta_{\vc k\vc k'}$ and $[b,b]=0$, if and only if
+\begin{equation}
+  \boxed{\;\vc\phi_n(\vc k)^\dagger(\ii\mathbb J)\vc\phi_m(\vc k)=2\,\delta_{nm},\qquad\vc\phi_n(\vc k)^\dagger(\ii\mathbb J)\vc\phi_m(-\vc k)^*=0.\;}
+  \label{eq:phinorm}
+\end{equation} 
+
+For the eigenvector $\vc\xi$ returned by the solver, normalized by $\vc\xi^\dagger H\vc\xi=1$, this holds for $\vc\phi=\sqrt{2\hbar\omega/S_0}\,\vc\xi$. These relations allow us to invert \eqref{eq:collective} to express the local tilts in terms of magnon operators (Appendix~\ref{app:normalization}): 
+\begin{equation}
+  \boxed{\;\vc\xi_{A\vc R}=\frac1{\sqrt{2S_0N_c}}\sum_{n,\vc k}\Big[\vc\phi_{An}(\vc k)\,e^{\ii\vc k\cdot(\vc R+\vc r_A)}\,b_{n\vc k}+h.c.\Big].\;}
+  \label{eq:modeexp}
+\end{equation}
+Each local tilt is a superposition of magnons of all bands and wavevectors: magnons are the collective normal modes of the lattice of tilts.
+
+\paragraph{Diagonalization.}
+Inserting \eqref{eq:modeexp} into \eqref{eq:qquad} expresses the Hamiltonian in the magnon operators. We prove in Appendix~\ref{app:diagform} that the Hamiltonian takes the diagonal form 
+\begin{equation}
+  \boxed{\;H=\mathrm{const}+\sum_{n,\vc k}\hbar\omega_n(\vc k)\Big(b_{n\vc k}^\dagger b_{n\vc k}+\tfrac12\Big).\;}
+  \label{eq:diag}
+\end{equation}
+
+\paragraph{Absence of Damping.}
+The quantum treatment above is that of the undamped Hamiltonian, which is the case for the crystal considered: the exciton--magnon coupling of \S\ref{sec:exciton} is built on $H=\mathrm{const}+\sum\hbar\omega_n(\vc k)(b_{n\vc k}^\dagger b_{n\vc k}+\tfrac12)$ and contains no dissipation. In the classical approach damping would give the modes complex frequencies $\hbar\omega-\ii\Gamma$ (section~\ref{sec:damping-rates}), but a quantum description of this decay requires coupling the magnons to an environment, an open-system treatment in which the magnon modes decohere through their interaction with the bath. This is a natural direction for future work and is not considered here.  
+
+\subsection{Dipolar lattice sums by Ewald summation}\label{sec:ewald}
+The sum $D_{AB}(\vc k)$ of \eqref{eq:XDk} converges only conditionally and, with oscillating phases, slowly under a sharp cutoff. It is evaluated by Ewald summation (Refs.~[15--17]) in the form used for dipolar spin waves in rare-earth magnets (Refs.~[19,20]). With $D(\vc x)=-\nabla\nabla(1/x)$ for $\vc x\ne0$, the splitting $1/x=\mathrm{erfc}(\eta x)/x+\mathrm{erf}(\eta x)/x$ gives a real-space sum with Gaussian decay and a smooth part summed in reciprocal space.
+\begin{theorem}[Ewald representation of the dipolar sum]\label{thm:ewald}
+For $\vc k\notin\{\vc G\}$ and every $\eta>0$,
+\begin{align}
+  D_{AB}(\vc k)&=D^{\rm real}_{AB}(\vc k)+D^{\rm rec}_{AB}(\vc k)-\delta_{AB}\frac{4\eta^3}{3\sqrt\pi}\,\mathbb 1,\label{eq:Dewald}\\
+  D^{\rm real}_{AB}(\vc k)&={\sum_{\vc R}}'\,e^{\ii\vc k\cdot\vc x}\Big[B(\vc x)\mathbb 1-C(\vc x)\vc x\vc x^T\Big]_{\vc x=\vc r_B+\vc R-\vc r_A},\label{eq:Dreal}\\
+  B(x)&=\frac{\mathrm{erfc}(\eta x)+\frac{2\eta x}{\sqrt\pi}e^{-\eta^2x^2}}{x^3},\quad
+  C(x)=\frac{3\,\mathrm{erfc}(\eta x)+\frac{2\eta x}{\sqrt\pi}(3+2\eta^2x^2)e^{-\eta^2x^2}}{x^5},\label{eq:BC}\\
+  D^{\rm rec}_{AB}(\vc k)&=\frac{4\pi}{V}\sum_{\vc G}\frac{\vc q\vc q^T}{q^2}\,e^{-q^2/4\eta^2}\,e^{-\ii\vc G\cdot(\vc r_B-\vc r_A)},\qquad\vc q=\vc k+\vc G,\ V=L^3,\label{eq:Drec}
+\end{align}
+with $\vc G=\tfrac{2\pi}L(m_1,m_2,m_3)$ the reciprocal lattice. The self term $-\delta_{AB}\tfrac{4\eta^3}{3\sqrt\pi}\mathbb 1$ removes the spurious $\vc R=0$ contribution of the smooth sum for $A=B$. As $\eta\to0$, $B\to x^{-3}$, $C\to3x^{-5}$, recovering the bare sum, and the right-hand side is independent of $\eta$.
+\end{theorem}
+The proof is in Appendix~\ref{app:ewald}. 
+
+\label{sec:tolerance}For a tolerance $\tau$ and $s=\sqrt{-\ln\tau}$, requiring the Gaussian factors $e^{-\eta^2x^2}$ and $e^{-q^2/4\eta^2}$ to be $\le\tau$ at the cutoffs gives
+\begin{equation}
+  R_c=\frac s\eta,\qquad G_c=2\eta s;
+  \label{eq:cutoffs}
+\end{equation}
+real-space terms with $|\vc x|<R_c$ and reciprocal vectors with $|\vc k+\vc G|<G_c$ are retained, and $\eta$ only distributes the work between the two sums. The defaults $\eta=0.25\,$\AA$^{-1}$, $\tau=10^{-12}$ give $R_c=21.0\,$\AA\ and $G_c=2.63\,$\AA$^{-1}$.
+
+\begin{proposition}[Non-Analyticity at $\Gamma$]\label{prop:gamma}
+The $\vc G=0$ term of \eqref{eq:Drec}, $\tfrac{4\pi}V\hat{\vc k}\hat{\vc k}^Te^{-k^2/4\eta^2}$, tends to $\tfrac{4\pi}V\hat{\vc k}\hat{\vc k}^T$ as $\vc k\to0$ and depends on the direction of approach. Therefore
+\begin{equation}
+  D_{AB}(\vc k\to0)=D^{(\mathrm{sphere})}_{AB}(0)+\frac{4\pi}V\Big(\hat{\vc k}\hat{\vc k}^T-\tfrac13\mathbb 1\Big),
+  \label{eq:gamma}
+\end{equation}
+with $D^{(\rm sphere)}(0)$ the $\vc k=0$ sum over a large sphere.
+\end{proposition}
+The proof (Appendix~\ref{app:shape}) identifies the singular $\vc G=0$ term with the demagnetizing field of a wave whose magnetic charge is $-\ii\vc k\cdot\vc m$; this matters because it fixes which sample shape each choice of the $\vc k\to0$ limit corresponds to.
+\label{sec:kzero}The origin of this behaviour is physical rather than numerical. A spin wave of long wavelength carries a net oscillating moment per unit volume $\vc m$, whose magnetic charges produce a demagnetizing field $\vc H_d=-N\vc m$, where the tensor $N$ ($\mathrm{tr}\,N=1$; $N=\tfrac13\mathbb 1$ for a sphere) depends only on the shape of the sample and not on the crystal. In the lattice sum this field appears as the additive term $\tfrac{4\pi}V N$, so that the value of $D_{AB}$ at $\vc k=0$ is not a single number but a function of the sample shape,
+\begin{equation*}
+  D_{AB}(0;N)=D^{\rm tf}_{AB}(0)+\frac{4\pi}V\,N,\qquad D^{(\mathrm{sphere})}_{AB}(0)=D^{\rm tf}_{AB}(0)+\frac{4\pi}{3V}\mathbb 1,
+\end{equation*}
+where $D^{\rm tf}$ is the Ewald sum \eqref{eq:Dewald} with the $\vc G=0$ term omitted (``tin-foil'' boundary conditions, formally $N=0$). At small but non-zero $\vc k$ the shape is fixed by the wave itself, $N=\hat{\vc k}\hat{\vc k}^T$, which is \eqref{eq:gamma}; at exactly $\vc k=0$ it has to be specified. Branches with a net oscillating moment therefore have direction-dependent limits as $\vc k\to0$; for the uniform mode of a finite sample $\hat{\vc k}\hat{\vc k}^T$ is replaced by the demagnetizing tensor (Refs.~[18,21]). Branches without net moment are unaffected.
+
+The three prescriptions listed below are not three physical models but three ways of fixing $N$. The physical choice for the model is the sphere, $N=\tfrac13\mathbb 1$: it is the convention of the classical energy (\S\ref{sec:dipolar}), so that $H(0)$ is the Hessian of that energy (Proposition~\ref{prop:psd}), and it is the one used in the exciton model. The tin-foil choice $N=0$ differs from it only by the isotropic term $\tfrac{4\pi}{3V}\mathbb 1$ in $D$, which shifts the coupling of modes with a net oscillating moment and nothing else; both choices are cubic-symmetric. A non-cubic $N$, such as $N=\hat{\vc x}\hat{\vc x}^T$ obtained by approaching $\Gamma$ along $[100]$, is used only to evaluate the $\Gamma$ limit along paths. At exactly $\vc k=0$, \texttt{DipolarEwald} omits the $\vc G=0$ term unless a direction $\hat{\vc k}$ is supplied:
+\begin{center}
+\begin{tabular}{@{}p{0.37\linewidth}p{0.24\linewidth}p{0.33\linewidth}@{}}\toprule
+call & effective $N$ & where\\ \midrule
+\texttt{modes(np.zeros(3))} (no $\hat{\vc k}$) & $N=0$ (tin-foil; cubic) & point observables ($\vc k=0$ modes of the sweeps)\\
+tiny $\vc k$ along $[100]$ & $N=\hat{\vc x}\hat{\vc x}^T$ (not cubic) & $\Gamma$-point energies, band-structure paths\\
+\texttt{bare\_coupling(..., demag\_N=SPHERE\_DEMAG)} & $N=\tfrac13\mathbb 1$ & exciton model; matches \S\ref{sec:dipolar}\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{When the solver refuses}\label{sec:eigen-refuse}
+$H(\bk)$ is the second derivative of the energy with respect to the tilts of a plane-wave pattern of wavevector $\bk$. If $H(\bk)$ has a \emph{negative} eigenvalue, some tilt pattern lowers the energy: the reference state is not a minimum. If it has a \emph{zero} eigenvalue (a ``soft direction''), some tilt pattern costs no energy to second order, as for a Goldstone mode of a continuous symmetry or at the edge of an instability. A state is a true local minimum, ``stable against modulation'', when $H(\bk)\succ0$ at every $\bk$ and not only at $\bk=0$: at $\bk\neq0$ the tilt pattern is a spin wave whose phase varies from cell to cell, which the macrospin ground state cannot represent but which can still lower the energy. The Cholesky factorization $H=LL^\dg$ exists \emph{if and only if} $H\succ0$; otherwise \fn{np.linalg.cholesky} raises \fn{LinAlgError}. The refusal is deliberate: an indefinite $H$ can still have a real spectrum (a dynamically stable saddle), but such a state is not a ground state, and real frequencies alone are not evidence of one. An exact Goldstone mode makes $H$ only semidefinite and would need a shift $H+\epsilon\id$ (Colpa's second paper~\cite{colpa86}); with anisotropic $g$ and dipolar coupling the spectrum here is gapped. The same refusal tests a ground state found under the body-centring constraint (\cref{sec:tied}): the solver works with all 32 classes, so it fails if a mode odd under the body-centring translation is unstable.
+
+\subsubsection{Branch tracking}
+Branches are returned sorted by energy, so labels swap at crossings. To follow a branch along a path, match modes between neighbouring points by the overlaps $O_{mn}=|\bxi_m(\bk_i)^\dg H\bxi_n(\bk_{i+1})|/(\|\bxi_m\|_H\|\bxi_n\|_H)$ with a one-to-one assignment (Hungarian algorithm). The field sweeps of $\bk=0$ modes track modes by rank only (\cref{sec:sweep}).
+
+\subsubsection{From code to equations}
+\begin{center}\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.42\textwidth}@{}}\toprule
+code line in \fn{solve\_modes} & equation\\\midrule
+\fn{J=np.kron(np.eye(n//2), J2)} & $\Jc=\id_Z\otimes\Jtwo$\\
+\fn{L=np.linalg.cholesky(H)} & $H=LL^\dg$\\
+\fn{Kh=L.conj().T@(1j*J)@L} & $\Kh=L^\dg(\ii\Jc)L$\\
+\fn{lam=S0*eigh((Kh+Kh.conj().T)/2)} & $\hbar\omega=S_0\,\mathrm{eig}(\Kh)$\\
+{\scriptsize\fn{A=S0/(1+alpha**2)*(Kh-1j*alpha*(L.conj().T@L))}} & $A=c(\Kh-\ii\alpha Q)$\\
+\fn{pos=np.argsort(lam.real)[n//2:]} & the $Z$ positive branches\\
+\fn{Gamma=-lam.imag[pos]} & $\Gamma_n=-\Imag\lambda_n$\\
+\fn{xi=np.linalg.solve(L.conj().T, y[:,pos])} & $\bxi=L^{-\dg}\mathbf y$\\\bottomrule
+\end{tabular}\end{center}
+\begin{impl}
+\item \fn{solve\_modes(H, S0, alpha=0.0, vectors=False)}: $H$ is $(2Z,2Z)$ Hermitian positive definite, ordered $(A,p)$, in K; \fn{alpha} the Gilbert damping. Returns a dictionary: \fn{w} $(Z,)$ energies in K, ascending; \fn{Gamma} $(Z,)$ decay rates (zero for $\alpha=0$); with \fn{vectors}, \fn{xi} $(2Z,Z)$ with $\bxi^\dg H\bxi=1$. Raises \fn{np.linalg.LinAlgError} when $H$ is not positive definite, which the sweep engine turns into a failed point.
+\item \fn{compute\_damping(model, k\_path, gilbert\_alpha)}: a \fn{Damping} object with \fn{decay\_rate} $\Gamma$ and \fn{enhancement} $\Gamma/(\alpha\hbar\omega)$, both $(n_k,Z)$.
+\item \fn{symplectic\_modes(H, S0)}: the same reduction in real arithmetic, used only by the impurity code (\cref{sec:impurity}).
+\end{impl}
+
+\subsection{Dispersion Relation and Brillouin Zone}\label{sec:dispersion}\label{sec:hksym}
+\paragraph{Periodicity and the first zone.}
+The reciprocal lattice of the cells is $\mathbf G=\tfrac{2\pi}L(m_1,m_2,m_3)$. For a reciprocal-lattice vector, $\ee^{\ii\mathbf G\cdot\Rc}=1$, so from \cref{eq:HkBlocks}, $H_{AB}(\bk+\mathbf G)=\ee^{\ii\mathbf G\cdot(\br_B-\br_A)}H_{AB}(\bk)$, i.e.
+\begin{equation}
+H(\bk+\mathbf G)=U_{\mathbf G}H(\bk)U_{\mathbf G}^\dg,\qquad U_{\mathbf G}=\mathrm{diag}\big(\ee^{\ii\mathbf G\cdot\br_A}\id_2\big).\label{eq:Gshift}
+\end{equation}
+$U_{\mathbf G}$ is unitary and commutes with $\Jc$, so $\omega_n(\bk+\mathbf G)=\omega_n(\bk)$ (although $H(\bk)$ itself is not periodic, because of the convention $\ee^{\ii\bk\cdot\br_A}$). Counting all $\bk$ would list every mode infinitely often, so $\bk$ is restricted to the first Brillouin zone $[-\pi/L,\pi/L)^3$.
+
+\paragraph{Mode counting.}
+By \cref{eq:kallowed} there are $N_c=N^3$ wavevectors, each with $Z$ positive-frequency modes and their conjugates (\cref{eq:mirror}), i.e.\ $2ZN_c$ real degrees of freedom: the two transverse degrees of freedom of each of the $ZN_c$ spins. The plane waves are therefore complete. As $N\to\infty$, $N_c^{-1}\sum_{\bk}\to V_{\mathrm{cell}}(2\pi)^{-3}\int_{\mathrm{BZ}}\dd^3k$, the measure used for the density of states (\cref{sec:dos-def}).
+
+\paragraph{Cells and body centring.}
+The Bravais lattice is body-centred with primitive vectors $\tfrac L2(\pm1,\pm1,\pm1)$ and 16 Er per primitive cell. The 32-ion cubic cell is always admissible and does not assume that the magnetic structure keeps the body-centring translation; its Brillouin zone is half the primitive one and the bands are folded into it. Densities of states per ion are the same.
+
+\paragraph{Special points and the path.}
+The points $\Gamma=(0,0,0)$, $X=(\tfrac12,0,0)$, $M=(\tfrac12,\tfrac12,0)$, $R=(\tfrac12,\tfrac12,\tfrac12)$ (units of $2\pi/L$) satisfy $\bk\equiv-\bk$ modulo $\mathbf G$; there $\omega(\bk)=\omega(-\bk)$ trivially. The default path is $\Gamma$--$X$--$M$--$\Gamma$--$R$--$X$, with $\Gamma$ replaced by a step of $10^{-4}$ along the outgoing segment because of the non-analyticity of \cref{eq:Dk0}.
+\begin{impl}
+\item \fn{k\_grid(cell\_width, points\_per\_axis, kind)}: \fn{kind} $\in\{$\texttt{'shifted'}, \texttt{'gamma'}$\}$; $(n^3,3)$ wavevectors in \AA$^{-1}$ (grids: \cref{sec:dos-def}).
+\item \fn{band\_energies(model, k\_vecs)}: $(n_k,Z)$ magnon energies in K.
+\item \fn{build\_k\_path}, \fn{compute\_band\_structure(model, k\_path)}: path through the special points; returns a \fn{BandStructure} with \fn{energy\_plus\_k}, \fn{energy\_minus\_k} $(n_k,Z)$ (the energies at $\bk$ and $-\bk$, \cref{eq:mirror}).
+\item \fn{energies\_near\_gamma}, \fn{gamma\_point\_energies}: the $\bk\to0$ limits along chosen directions.
+\item \fn{plot\_magnon\_summary}: dispersion and damping summary plot.
+\end{impl}

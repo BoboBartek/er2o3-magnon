@@ -1,0 +1,297 @@
+\section{Computational workflow}\label{sec:workflow}
+\begin{symbols}
+$\bB=B\hat{\mathbf n}$ & applied field, magnitude $B$ and direction $\hat{\mathbf n}$\\
+$\bm_A,\ \bb_A,\ h_A$ & unit spin, effective field and its component along the spin (\cref{sec:cell-energy})\\
+$H(\bk)$ & spin-wave stiffness matrix (\cref{sec:bloch}); called $M(\bk)$ in the Supplement\\
+$\mathbf t_A,\ \eta$ & tangential field and step size of the gradient flow\\
+$\alpha$ & Gilbert damping\\
+$\rho_{\mathrm{DoS}},\ \rho_V$ & plain and weighted magnon density of states\\
+$A_{\mathrm{pow}}$ & powder-averaged sideband\\
+$\Th$ & point group of $Ia\bar3$; $T$ the 12 proper rotations of the tetrahedron\\
+\end{symbols}
+
+\subsection{Overview}\label{sec:workflow-overview}
+This section describes how the pieces of the previous sections are combined into the results for a polycrystalline $\ErO$ sample, following the workflow of the Supplement~\cite{draft} but in more technical detail. Methods that apply to any crystal are marked \emph{general}; those that use properties of $\ErO$ are marked \emph{specific}.
+\begin{enumerate}[itemsep=2pt]
+\item \emph{Model and ordered state.} The 32-class macrospin energy with symmetry-allowed exchange tensors on all bonds up to 5.45~\AA\ (8 bond classes, 59 parameters, \cref{sec:tensor-exchange}); the observed structure~\cite{moon} is imposed and checked to be a stable minimum (\cref{sec:observed}).
+\item \emph{Magnons.} Linear spin-wave theory about that state (\cref{sec:lswt}) gives 32 branches $\nu_n(\bk)$.
+\item \emph{Sideband.} The exciton--magnon coupling weights the branches but does not move them (\cref{sec:absorption}); the sideband is compared with the magnon density of states, which is the object computed here (\cref{sec:dos-def,sec:weighted}).
+\item \emph{Applied field and polycrystalline average.} In a field the ordered state is followed from step to step (\cref{sec:follow}), spectra are averaged over field directions (\cref{sec:powder}), and the direction average is reduced 24-fold using the $\Th$ symmetry (\cref{sec:symmetry-reduction}). The whole calculation is organized by one sweep engine (\cref{sec:sweep}).
+\end{enumerate}
+
+\subsection{The ordered state in an applied field \emph{(general method)}}\label{sec:follow}
+A ceramic in an experiment is swept from a remanent state, not re-minimized at every field. At each field step we therefore relax the \emph{previous} state to the nearest stable state instead of searching for the global minimum.
+
+\subsubsection{The procedure}
+The field is raised in steps of at most $\Delta B=5$~mT: between stored fields $B_{i-1}$ and $B_i$ there are $\lceil|B_i-B_{i-1}|/\Delta B\rceil$ steps. At each step:
+\begin{enumerate}[itemsep=1pt]
+\item The spins are relaxed from the previous step's state by the local minimizer (\cref{sec:minimizer}), all 32 spins free.
+\item The result is \emph{accepted} if (a) every spin lies along its local field, $h_A=\bm_A\!\cdot\bb_A>0$, and (b) $H(\bk)\succ0$ (smallest eigenvalue positive) on a set of test wavevectors: $\pm$ small $\bk$ along $x$, $y$, $z$ and $[111]$ (the non-analytic $\bk\to0$ limits of the dipolar sum, \cref{eq:Dk0}), and the $3\times3\times3$ $\Gamma$-centred grid. The couplings $K_{AB}(\bk)$ depend on neither the spins nor the field, so they are computed once and only the frames $P_A$ and $h_A$ are re-applied for every state (about $100\times$ faster than rebuilding the model).
+\item If the state fails the test, it is perturbed (below) and relaxed again.
+\item A change of any spin by more than $15^\circ$ within one stored field is flagged as a change of the ordered state. Beyond such a point the followed state depends on the field history and may lie far from the true ordered state, so field maps end at the first flagged change.
+\end{enumerate}
+\emph{Why these two conditions.} At a stationary state the energy in the tilt coordinates is $E=E_0+\tfrac{S_0^2}2\bxi^\transp H\bxi+O(\xi^3)$ (\cref{eq:harmonic}). If $H$ has a negative eigenvalue $\lambda_{\min}<0$ with unit eigenvector $\bxi_{\min}$, the displacement $\epsilon\bxi_{\min}$ changes the energy by $\tfrac{S_0^2}2\lambda_{\min}\epsilon^2+O(\epsilon^3)<0$, so the state is not a minimum; $H\succ0$ for every $\bk$ is the condition for the whole crystal, and testing a finite set of $\bk$ is therefore necessary but not sufficient. The requirement $h_A>0$ is a cheap necessary condition: an isolated spin pointing against its field has curvature $h_A/S_0<0$.
+
+\subsubsection{When the followed state is unstable: the kick and the restarts}\label{sec:kick}
+The relaxation follows the gradient. At a stationary state that is not a minimum (a ridge top or saddle) the gradient vanishes, so the relaxation sits still: this is the case the \emph{soft-mode kick} exists for.
+\begin{itemize}[itemsep=2pt]
+\item \emph{Soft-mode kick.} Diagonalize $H(\bk)$ on the test set and take the eigenvector $\bxi_{\min}$ of the lowest eigenvalue. If its $\bk$ is not (nearly) zero ($|\bk|>10^{-2}\,2\pi/L$) the instability cannot be represented in the cubic cell, and the kick gives up (see below). Otherwise the transverse pattern (real part, scaled to maximum 1) gives the spin displacement $\delta\bm_A=P_A\bxi_A$; the states $\bm\pm\epsilon\,\delta\bm$ ($\epsilon=0.2$, renormalized) are each sent downhill by the gradient flow (\cref{sec:gradflow}) and the lower in energy is kept; it is accepted if stable.
+\item \emph{Random restarts.} If the kick fails, 12 random perturbations of the current state are generated: Gaussian noise of standard deviation $\sigma=0.02$ (\fn{jump='local'}, the $T=0$ sweep: each perturbation sent downhill by the gradient flow, the stable result closest to the current state is kept) or $\sigma=0.6$ (\fn{jump='global'}, a crude stand-in for thermally assisted switching: relaxed with the local minimizer, the lowest-energy stable one is kept). A noise of $\sigma=0.02$ tilts a spin by about $1.6^\circ$ rms and $\sigma=0.6$ by about $48^\circ$.
+\end{itemize}
+
+\paragraph{Why the kick direction is the lowest eigenvector.}
+Expand a transverse displacement in the orthonormal eigenvectors $\bxi_n$ of $H$ (real, at $\bk\approx0$): $\bxi=\sum_nc_n\bxi_n$. Then $\Delta E=\tfrac{S_0^2}2\sum_n\lambda_nc_n^2$. At fixed $|\bxi|^2=\sum_nc_n^2$ this is smallest for $\bxi=\bxi_{\min}$, since $\sum_n\lambda_nc_n^2\ge\lambda_{\min}\sum_nc_n^2$ with equality only for $c_n=0$, $n\neq\min$ (the Rayleigh--Ritz principle). So the lowest eigenvector is the direction of most negative curvature. The quadratic part is even under $\bxi\to-\bxi$, so $\pm\epsilon\bxi_{\min}$ lower the energy equally to second order; the cubic terms are odd and make the two sides differ, so both signs are tried and the lower result is kept. The quadratic term gives only the \emph{direction and sign} of the instability, not how far to move: the true amplitude is set by higher-order terms, which is why the kick of fixed size $\epsilon=0.2$ is followed by a gradient flow that finds it.
+\emph{The kick stays on the sphere.} Each spin has two transverse components, $\delta\bm_A=P_A\bxi_A\perp\bm_A$. The kicked state $(\bm_A+\epsilon P_A\bxi_A)/\sqrt{1+\epsilon^2|\bxi_A|^2}$ is exactly $\bm_A\sqrt{1-|\bxi'_A|^2}+P_A\bxi'_A$ with $\bxi'_A=\epsilon\bxi_A/\sqrt{1+\epsilon^2|\bxi_A|^2}$, the chart \cref{eq:chart}, so the expansion above applies to it. A component along $\bm_A$ would be removed by the renormalization and could not lower the energy.
+\emph{Why only $\bk\approx0$.} In the macrospin cell every image of a class carries the same tilt, i.e.\ a pattern $\bxi_A$ independent of the cell. A Bloch mode at $\bk\neq0$ has the cell-dependent phase $\ee^{\ii\bk\cdot\Rc}$, which the cell cannot hold; an instability at $\bk\neq0$ means the true ground state has a larger magnetic unit cell, which this method cannot follow. At $\bk\approx0$ the matrix is real up to $O(|\bk|)$, so the real part of the eigenvector is used.
+
+\paragraph{The shape convention and a subtle failure mode.}
+The test set contains points at tiny $\bk$, where the dipolar sum carries the shape term of \cref{eq:Dk0}, $(4\pi/V)\hat{\bk}\hat{\bk}^\transp$, whereas the energy minimized by the relaxation uses the sphere, $N=\tfrac13\id$. The two stiffness matrices therefore differ:
+\begin{equation}
+H(\bk\to0,\hat{\bk})-H^{\mathrm{sphere}}=\frac{4\pi c_0}V\,P^\transp g^\transp\Big(\hat{\bk}\hat{\bk}^\transp-\tfrac13\id\Big)gP,\qquad c_0=\text{\fn{DD\_PREFACTOR}}=0.623~\mathrm{K\,\AA^3},
+\end{equation}
+where $P$ and $g$ are the block-diagonal frames and $g$-tensors. This is $4\pi c_0/V=6.7\times10^{-3}$~K per $\muB^2$ of oscillating moment, so the eigenvalues shift by up to a few tenths of a kelvin for patterns with $|g\bxi|\sim10$. Only patterns with a net moment feel it. A negative eigenvalue at tiny $\bk$ along $\hat{\bk}$ thus means that the state is unstable against a long-wavelength modulation along $\hat{\bk}$ (a domain-like instability, whose energy includes the demagnetizing term for that wavevector), \emph{not} that a uniform tilt lowers the energy being minimized. A state can therefore be a true minimum of the minimized energy and still fail the test. In that case the soft-mode kick built from the tiny-$\bk$ point refers to a different energy from the one the relaxation minimizes, the energy rises along it, and the follower falls back on the random restarts. The remedy for future work is to use the sphere convention for the uniform-pattern test and the kick, and to report long-wavelength instabilities separately as domain-type warnings.
+
+\subsubsection{The gradient flow, Gilbert damping, and the limits of the method}\label{sec:gradflow}
+To land in the nearest minimum rather than wherever a global search would go, the spins are moved downhill by a \emph{gradient flow on the spheres}. It is the overdamped limit of the spin dynamics, which we derive here from the classical equation \cref{eq:torque}.
+
+\paragraph{Gilbert damping.}
+A magnet loses energy to other degrees of freedom. The phenomenological Gilbert term adds a torque proportional to the rate of change of the spin, with a dimensionless damping $\alpha$:
+\begin{equation}
+\hbar\dot{\bS}_j=\bS_j\times\bb_j-\frac\alpha{S_0}\,\bS_j\times\hbar\dot{\bS}_j.\label{eq:gilbert}
+\end{equation}
+Take $\bS_j\times$ of \cref{eq:gilbert}. Since the length is conserved, $\dot{\bS}\perp\bS$, so $\bS\times(\bS\times\hbar\dot{\bS})=-S_0^2\hbar\dot{\bS}$ and
+\begin{equation}
+\bS\times\hbar\dot{\bS}=\bS\times(\bS\times\bb)+\alpha S_0\,\hbar\dot{\bS}.
+\end{equation}
+Substituting back into \cref{eq:gilbert} and collecting the $\hbar\dot{\bS}$ terms gives the Landau--Lifshitz form
+\begin{equation}
+(1+\alpha^2)\,\hbar\dot{\bS}_j=\bS_j\times\bb_j-\frac\alpha{S_0}\,\bS_j\times(\bS_j\times\bb_j).\label{eq:LL}
+\end{equation}
+The first term is the precession of \cref{eq:torque}; the second pulls the spin toward the field. Using $\bS\times(\bS\times\bb)=\bS(\bS\!\cdot\bb)-S_0^2\bb$, the damping term equals $\alpha S_0\bb_\perp$ with $\bb_\perp=\bb-\bs(\bs\!\cdot\bb)$ the part of $\bb$ tangent to the sphere. The energy changes at the rate $\dot E=\sum_j(\partial E/\partial\bS_j)\!\cdot\dot{\bS}_j=-\sum_j\bb_j\!\cdot\dot{\bS}_j$; inserting \cref{eq:LL} and using $\bb\!\cdot(\bS\times\bb)=0$,
+\begin{equation}
+\frac{\dd E}{\dd t}=-\frac{\alpha S_0}{\hbar(1+\alpha^2)}\sum_j|\bb_{j\perp}|^2\le0,\label{eq:energybalance}
+\end{equation}
+with equality exactly at the stationary points \cref{eq:stationary}: the damped dynamics always runs downhill in energy.
+
+\paragraph{The overdamped limit.}
+For $\alpha\to\infty$ the precession term of \cref{eq:LL} is smaller than the damping term by $1/\alpha$, and
+\begin{equation}
+\hbar\dot{\bS}_j\to\frac{S_0}\alpha\,\bb_{j\perp},\qquad\frac{\dd E}{\dd t}\to-\frac{S_0}{\alpha\hbar}\sum_j|\bb_{j\perp}|^2:
+\end{equation}
+each spin moves along the tangential force, i.e.\ along minus the tangential gradient of $E$, and precession is ignored. This is a gradient flow on the product of spheres. The code discretizes it as $\bm_A\to(\bm_A+\eta\mathbf t_A)/|\bm_A+\eta\mathbf t_A|$ with $\mathbf t_A=(\id-\bm_A\bm_A^\transp)\bh_A$ and $\bh_A=-\partial E/\partial\bm_A=S_0\bb_A$; the step is capped so that no spin turns by more than 0.05~rad, $\eta\le0.05/\max_A|\mathbf t_A|$, and a step is accepted only if $E$ decreases (then $\eta\to1.3\eta$), otherwise $\eta\to\eta/2$ and the step is retried, which guarantees monotone descent. The flow stops when $\max_A|\mathbf t_A|<10^{-6}$ or $\eta\max|\mathbf t|<10^{-10}$ and is finished by the local minimizer.
+
+\paragraph{What the method can and cannot claim.}
+\begin{itemize}[itemsep=1pt]
+\item \emph{It finds a nearby minimum, not the true dynamical outcome.} The overdamped flow ignores precession and is a discretized version of a continuous flow with a step cap, so it follows the energy surface downhill without large jumps. At finite $\alpha$ the real spins precess around their fields while relaxing and can leave the basin that the overdamped flow would enter; the minimum they reach then depends on $\alpha$, which is not known for $\ErO$.
+\item \emph{It cannot cross barriers.} Descent in energy never climbs, so a state that has to pass a barrier to reach a lower minimum is held in a metastable branch until the branch disappears. The followed state is therefore history dependent (hysteresis), which is intended, but it is also the reason a flagged change of the ordered state ends the field maps.
+\item \emph{It is local in the macrospin space.} Instabilities at $\bk\neq0$ (a larger magnetic cell) are outside the method.
+\end{itemize}
+\begin{impl}
+\item \fn{FrozenLSWT(params, crystal\_params, points\_per\_axis=6)}: caches $K_{AB}(\bk)$ on the stability test set \fn{k\_stab} (small $\bk$ along $\pm x,\pm y,\pm z$ and $[111]$ plus the $3^3$ $\Gamma$-centred grid) and on the DoS grid \fn{k\_dos}; \fn{H\_stack(s, h\_A, Ks)} $\to(n_k,2Z,2Z)$; \fn{omega(s, h\_A)} energies; \fn{stable(params, s)}: $h_A>0$ and $H(\bk)\succ0$ on \fn{k\_stab}.
+\item \fn{descend\_spins(params, s, max\_iter, tol, max\_rot)}: the gradient flow above (\fn{max\_rot} in rad per step), then \fn{relax\_spins}.
+\item \fn{FieldFollower(params, crystal\_params, points\_per\_axis, lswt)}: \fn{.h\_A(s)}, \fn{.stable(s)}, \fn{.kick(s, eps=0.2)}, \fn{.step(s, rng, jump, n\_restarts)} $\to$ (spins, \fn{kick\_failed}), \fn{.follow(u, B\_values, s\_start, dB\_step, jump, n\_restarts, seed, at\_field)} $\to$ dictionary of arrays over the fields: \fn{stable}, \fn{wmin\_GHz}, \fn{transition}, \fn{kick\_failed}, \fn{E}, \fn{M\_par}, \fn{centring\_deg}, \fn{spins}. The flag \fn{kick\_failed} is true whenever the local-mode fallback is reached; it does not separate a soft mode at $\bk\neq0$ from a $\bk\approx0$ kick whose result is still unstable.
+\item \fn{validate\_follower}: self-test of the follower (stability verdicts and jump logic).
+\end{impl}
+After the state at a stored field is fixed the follower also records the lowest magnon, the transition flag, the energy, the moment along $\hat{\mathbf u}$, the largest angle between body-centre partners (zero as long as the I-centring survives; it is not imposed here) and the spins. \fn{sweep\_field} with \fn{ground\_state='follow'} starts from the observed structure (or given spins), uses the wedge of directions \emph{and their negatives} (a fixed magnetic state is not invariant under time reversal, whereas the independently minimized ground state at $-\bB$ is the time reversal of the one at $\bB$, \cref{thm:TR}), and with \fn{hysteresis=True} also ramps each direction down from the state reached at the top field.
+
+\subsection{Density of states and grids \emph{(general method)}}\label{sec:dos-def}
+Per conventional cell,
+\begin{keyresult}
+\begin{align}
+&\rho(E)=\frac{V_{\mathrm{cell}}}{(2\pi)^3}\sum_{n=1}^Z\int_{\mathrm{BZ}}\dd^3k\ \delta\big(E-\hbar\omega_n(\bk)\big)\label{eq:dos}\\
+&\int_0^\infty\rho\,\dd E=Z=32\nonumber
+\end{align}
+\end{keyresult}
+evaluated on a uniform grid of $N_k=n^3$ points with normalized Gaussians of width $\sigma$,
+\begin{equation}
+\rho(E)\approx N_k^{-1}\sum_{n\bk}(2\pi\sigma^2)^{-1/2}\exp\big[-(E-\hbar\omega_n(\bk))^2/2\sigma^2\big]
+\end{equation}
+(\fn{gaussian\_dos}, \cref{sec:broadening}; converge by increasing $n$ while decreasing $\sigma$; the tetrahedron method~\cite{tetra} would resolve van Hove singularities without broadening). The lower band edge is set by the gaps, i.e.\ by the local fields $h_A$; the bandwidth by the $\bk$-dependence of $X_{AB}$ and $D_{AB}$; weakly dispersing branches give sharp peaks.
+
+\paragraph{Grids.}
+\fn{k\_grid(kind='shifted')} (the default) uses $f_i=(i+\tfrac12)/n-\tfrac12$ ($n$ even) in each reciprocal direction: it avoids $\Gamma$ and is exactly closed under sign changes and permutations of the components, i.e.\ under the cubic point group and $\bk\to-\bk$, which is what \cref{cor:orbit} needs. \fn{k\_grid(kind='gamma')} is $\Gamma$-centred, $f_i=(i-n/2)/n$, with $\Gamma$ replaced by a small step along $[100]$; it is used for the coarse stability test set only.
+
+\paragraph{Normalization.}
+For each band, $\frac{V_{\mathrm{cell}}}{(2\pi)^3}\int_{\mathrm{BZ}}\dd^3k=\frac{L^3}{(2\pi)^3}\big(\frac{2\pi}L\big)^3=1$, so $\int\rho\,\dd E=\sum_n1=Z=32$. On a uniform grid the integral becomes $N_k^{-1}\sum_{\bk}$, and a unit-area Gaussian per level preserves the total.
+\begin{impl}
+\item \fn{k\_grid(cell\_width, points\_per\_axis, kind)}: see \cref{sec:hksym}.
+\item \fn{compute\_density\_of\_states(model, cell\_width, points\_per\_axis=12, n\_energies=600, energy\_padding, broadening\_fraction)}: a \fn{MagnonModel}; the $\bk$ grid is \fn{k\_grid(cell\_width, points\_per\_axis)} (shifted); width $=\mathtt{broadening\_fraction}\times$ bandwidth. Returns a \fn{DensityOfStates}: \fn{k\_grid}, \fn{band\_energies} $(n_k,Z)$ in K, \fn{energy\_axis} in K, \fn{dos} (states per K per cell, \cref{eq:dos}), \fn{broadening}.
+\end{impl}
+
+\subsection{Gaussian broadening and the energy cutoff \emph{(general method)}}\label{sec:broadening}
+Evaluating $\sum_\ell w_\ell G_\sigma(E-E_\ell)$ directly costs $O(n_{\mathrm{levels}}n_{\mathrm{axis}})$. \fn{gaussian\_dos} uses an equivalent $O(n_{\mathrm{levels}}+n_{\mathrm{axis}})$ method on the uniform energy axis of spacing $\Delta$: each level is spread linearly over its two neighbouring grid points (weights $1-f$, $f$ for the fractional position $f$), the histogram is smoothed with a Gaussian of width $\sigma_f$, and the result is divided by $\Delta$. Linear spreading preserves the total weight and the mean position exactly and adds a variance $f(1-f)\Delta^2$, which averages to $\Delta^2\int_0^1f(1-f)\,\dd f=\Delta^2/6$ over uniformly distributed $f$; the filter width is therefore
+\begin{equation}
+\sigma_f^2=\sigma^2-\Delta^2/6\qquad(\text{requires }\sigma>\Delta/\sqrt6),
+\end{equation}
+so that the smoothed histogram has variance $\sigma^2$. The maximum error is $4\times10^{-4}$ of the peak for $\Delta/\sigma=0.25$ (5000 random weighted levels against the exact sum).
+
+\paragraph{The cutoff.}
+With an energy cutoff the axis stops at the cutoff but levels just above it still contribute their Gaussian tails below it. The histogram is therefore built on an axis padded by $6\sigma$ on both sides and cropped afterwards, so the DoS has no artificial edge at the cutoff. The alternative of discarding all levels above the cutoff before broadening lowers the DoS within about $3\sigma$ of the cutoff for no gain (the cost is dominated by the eigenproblems, not by the Gaussians, and the padded method skips levels beyond $6\sigma$ anyway at the same accuracy), so that option was removed.
+\begin{impl}
+\item \fn{gaussian\_dos(levels, axis, sigma, weights=None)}: \fn{levels} any-shape array of energies; \fn{axis} uniform grid (same units); \fn{sigma} Gaussian standard deviation; \fn{weights} one weight per level. Returns the $(n_{\mathrm{axis}},)$ array $\sum_\ell w_\ell G_\sigma(E-E_\ell)$. Step by step, with $\Delta$ the axis step and $\mathtt{pad}=\lceil6\sigma/\Delta\rceil$: (1) position of every level on the padded grid, \fn{x=(levels-axis[0])/step+pad}; (2) integer and fractional parts \fn{i=floor(x)}, \fn{f=x-i}; (3) linear spreading, \fn{hist=bincount(i, w(1-f))+bincount(i+1, w f)}; (4) \fn{gaussian\_filter1d(hist, sqrt(sigma**2-step**2/6)/step, truncate=6)}; (5) crop to the axis and divide by $\Delta$.
+\end{impl}
+
+\subsection{Weighted versus plain density of states \emph{(general method)}}\label{sec:weighted}
+The delta function in \cref{eq:rhoV} fixes $\nu_n(\bk)=\Omega$, so
+\begin{keyresult}
+\begin{align}
+&\rho_V(\Omega)=\mathcal W(\Omega)\,\rho_{\mathrm{DoS}}(\Omega),\qquad\mathcal W(\Omega)=\frac{\langle|V|^2\rangle_\Omega}{(h\Omega)^2}\label{eq:W}\\
+&\langle|V|^2\rangle_\Omega=\frac{\sum_{n\bk}|V_n(\bk)|^2\delta(\Omega-\nu_n(\bk))}{\sum_{n\bk}\delta(\Omega-\nu_n(\bk))}\nonumber
+\end{align}
+\end{keyresult}
+and $A_{\mathrm{sb}}=[\bar n+\Theta]\,\mathcal W\,\rho_{\mathrm{DoS}}$: the measured sideband is the plain DoS times a thermal factor and a matrix-element weight, which contains the projection of each band on the neighbours of the excited ion and a factor $1/\Omega^2$ favouring low energies (\fn{weighted\_dos}, \fn{plot\_weighted\_dos}). In addition $\Omega$ is measured from the principal line, whose position depends on field, direction and excited class. In a ceramic,
+\begin{equation}
+A_{\mathrm{pow}}(\nu;B,T)=\Bigg\langle\frac1{N_{\mathrm{cl}}}\sum_{R}A^{(R)}\Big(\nu-\nu_{\ZPL}^{(R)}(\hat{\mathbf n},B);\hat{\mathbf n},B,T\Big)\Bigg\rangle_{\hat{\mathbf n}},\qquad h\nu_{\ZPL}^{(R)}=\Delta E_0^{(R)}-\Erel^{(R)}\ (+\hbar\omega_0),\label{eq:Apow}
+\end{equation}
+where $R$ runs over the $N_{\mathrm{cl}}$ excited classes and every (direction, class) is shifted by its own line before averaging (\fn{sideband\_map}); the plain DoS of \cref{eq:rhodos-pow} averages at fixed energy and omits this shift. It equals $A_{\mathrm{pow}}$ only if $\mathcal W$ is constant and $\nu_{\ZPL}$ independent of direction. Because $\hbar\omega_0$ is not predicted at the GHz level, the detuning axis is anchored by putting the mean zero-field line at zero (\fn{anchor\_zero\_field=True}): only the field and class dependence of the line enters.
+\begin{impl}
+\item \fn{weighted\_dos(point, energy\_axis\_GHz, sigma\_GHz)}: \fn{point} a \fn{SidebandPoint}; one-sided axis $0\dots\nu_{\max}$. Returns \fn{(rho\_V, rho\_dos)}: $\rho_V$ $(n_{\mathrm{cl}},n_E)$ with weights \fn{point.weight[i]} $(=|V|^2/(\hbar\omega)^2)$, and the plain DoS $(n_E,)$, both divided by $n_k$ (\cref{eq:rhoV}).
+\item \fn{plot\_weighted\_dos}: plots $\rho_V$ and $\rho_{\mathrm{DoS}}$.
+\end{impl}
+
+\subsection{Powder averages: directions, broadening and convergence \emph{(general method)}}\label{sec:powder}
+A ceramic contains all crystal orientations relative to the field. The direction-averaged DoS is
+\begin{equation}
+\rho_{\mathrm{DoS}}(\nu;B)=\Bigg\langle\frac1{N_k}\sum_{n\bk}G_\sigma\big(\nu-\nu_n(\bk;B\hat{\mathbf n})\big)\Bigg\rangle_{\hat{\mathbf n}},\qquad G_\sigma(x)=\frac{\ee^{-x^2/2\sigma^2}}{\sigma\sqrt{2\pi}},\label{eq:rhodos-pow}
+\end{equation}
+in states per GHz per cell. The directions are a \emph{golden-angle spiral} of $N$ quasi-uniform points on the sphere; with \fn{symmetric=True} only those in the wedge of \cref{cor:orbit} are computed (about $N/24$; 15 for $N=384$), each standing for 24 equivalent ones with equal weight. Zero field is direction independent and computed once. At every (field, direction) the ground state is found afresh by the multi-start minimizer (\cref{sec:minimizer}) or followed (\cref{sec:follow}).
+
+\paragraph{Broadening versus angular sampling.}
+The average over a discrete set of directions resolves the angular dependence of the modes only if the frequency change between neighbouring directions, $\sim|\partial\nu/\partial\hat{\mathbf n}|\,\Delta\theta$ with $\Delta\theta\approx(4\pi/N)^{1/2}$ ($\approx10^\circ$ for $N=384$), is below $\sigma$. Otherwise each sampled direction leaves its own peak and the average acquires artificial structure. $\sigma$ must therefore be scaled with the angular sampling density (and with the $\bk$-grid), not chosen independently. In the code $\sigma$ (\fn{sigma\_GHz}) is a numerical parameter; the damped-solver linewidths are not used for it.
+
+\paragraph{Convergence.}
+Convergence is controlled by \fn{points\_per\_axis} (the $\bk$ grid, $n^3$ points) and \fn{n\_directions} (the powder average) of \fn{sweep\_field}, and by $\sigma$. It was established by the relative $L^1$ distance $\int|\rho_n-\rho_{\mathrm{ref}}|/\int\rho_{\mathrm{ref}}$ over an energy window between the DoS on successive grids and on the finest grid, at fixed $\sigma$, and likewise for the number of field directions of the powder-averaged sideband. The magnon bands of the states studied are nearly flat (energy steps between neighbouring grid points below 1~GHz on the lowest band), so $8^3$ points are converged for $\sigma\ge0.5$~GHz; features below 0.5~GHz need a finer grid. A coarse grid can only overestimate a band minimum that lies between grid points.
+
+\emph{Code:} \fn{field\_directions} (\cref{sec:symmetry-reduction}) and \fn{sweep\_field} (\cref{sec:sweep}).
+
+\subsection{Symmetry reduction of field-direction averages \emph{(specific to $\ErO$)}}\label{sec:symmetry-reduction}
+Let $\Omega_{\bB}(\bk)$ be the multiset of the 32 positive magnon frequencies at $\bk$ in the field $\bB$, computed by LSWT about the classical ground state. This subsection proves
+\begin{align}
+\Omega_{\mathcal A\bB}(R\bk)&=\Omega_{\bB}(\bk),\qquad\mathcal A=\det(R)R\in SO(3),\quad\text{for every }g=\{R|\mathbf t\}\in Ia\bar3,\label{eq:sym1}\\
+\Omega_{-\bB}(\bk)&=\Omega_{\bB}(-\bk),\label{eq:sym2}
+\end{align}
+and hence, since every $R$ fixes $\bk=0$,
+\begin{equation}
+\boxed{\;\Omega_{\varepsilon\mathcal A\bB}(0)=\Omega_{\bB}(0),\qquad\varepsilon=\pm1,\ \mathcal A\in T\;}\label{eq:sym3}
+\end{equation}
+At $\bk\neq0$, \cref{eq:sym1} relates $\bk$ to a different point $R\bk$, so dispersions along a fixed path are not invariant. The model is \cref{eq:H} with $K_{ij}$ of \cref{eq:K} (any exchange obeying \cref{eq:R2}).
+
+\subsubsection{Covariance of the parameters}
+An operation $g=\{R|\mathbf t\}$ acts as $\br\to R\br+\mathbf t$, a bijection $j\mapsto g(j)$ of the sites. Spins and moments are axial vectors:
+\begin{equation}
+\bS\to\mathcal A\bS,\qquad\mathcal A=\det(R)R\in SO(3)\label{eq:axial}
+\end{equation}
+(for improper $R$, $\mathcal A=-R$ is proper, so inversion acts trivially on axial vectors).
+\begin{lemma}[covariance]\label{lem:cov}
+$g_{g(j)}=Rg_jR^\transp$, and consequently $K_{g(i)g(j)}=\mathcal AK_{ij}\mathcal A^\transp=RK_{ij}R^\transp$.
+\end{lemma}
+\begin{proof}
+Invariance of the crystal requires the moment of the transformed spin to equal the transformed moment, $g_{g(j)}(\mathcal A\bS)=\mathcal A(g_j\bS)$ for all $\bS$; since $\mathcal A=\pm R$ and $R$ is orthogonal, $g_{g(j)}=Rg_jR^\transp$. Exchange: $(Rg_iR^\transp)^\transp X'(Rg_jR^\transp)$ with $X'=RXR^\transp$ by \cref{eq:R2} gives $R(g_i^\transp Xg_j)R^\transp$, and the cutoff depends only on $|R\br_{ij}|=|\br_{ij}|$. Dipolar: $D(R\br)=RD(\br)R^\transp$, and $\mathbf t$ cancels in $\br_{g(i)}-\br_{g(j)}=R\br_{ij}$. Finally $\mathcal AK\mathcal A^\transp=RKR^\transp$ since $\det(R)^2=1$.
+\end{proof}
+
+\subsubsection{Exact quantum statement}
+Take one spin $\tfrac12$ per site on a periodic supercell compatible with the point operations, and define
+\begin{equation}
+U_g=P_g\,\bar U_{\mathcal A},\qquad\bar U_{\mathcal A}=\bigotimes_ju(\mathcal A),\label{eq:Ug}
+\end{equation}
+where $u(\mathcal A)=\ee^{-\ii\theta\hat{\mathbf n}\cdot\bm{\sigma}/2}\in SU(2)$ is a spin rotation by $\mathcal A$ (it exists because $SU(2)\to SO(3)$ is onto; it is unitary and satisfies $u^\dg S^au=\sum_c\mathcal A_{ca}S^c$) and $P_g$ permutes the tensor factors, $P_g(\bigotimes_iv_i)=\bigotimes_jv_{g^{-1}(j)}$.
+\begin{lemma}[permutation operator]\label{lem:perm}
+$P_g$ is unitary and $P_gO_iP_g^\dg=O_{g(i)}$ for every single-site operator $O$.
+\end{lemma}
+\begin{proof}
+On product vectors $\langle P_gv|P_gw\rangle=\prod_j\langle v_{g^{-1}(j)}|w_{g^{-1}(j)}\rangle=\langle v|w\rangle$ since $g$ is a bijection; by linearity $P_g$ preserves inner products, and moving factors back is its inverse, so $P_g^\dg=P_{g^{-1}}$. For $w=\bigotimes w_j$, $P_g^\dg w=\bigotimes_iw_{g(i)}$; $O_i$ replaces the factor $w_{g(i)}$ on site $i$ by $Ow_{g(i)}$; $P_g$ returns every factor to its site, the modified one to $g(i)$. The result is $O_{g(i)}w$, and product vectors span the space.
+\end{proof}
+Hence $U_gS_i^aU_g^\dg=\mathcal A^\transp S_{g(i)}$. A map $\bS\to\mathcal A^\transp\bS$ preserves $[S^a,S^b]=\ii\epsilon_{abc}S^c$ only if $\det\mathcal A=+1$, because $\epsilon_{abc}$ changes sign under improper maps: for improper $R$ no unitary realizes $\bS\to R^\transp\bS$, but $\mathcal A=-R$ is proper. This is the axial-vector rule; no antiunitary is involved.
+\begin{proposition}\label{prop:Ug}
+$U_gH(\bB)U_g^\dg=H(\mathcal A\bB)$, and $U_gT_{\mathbf a}U_g^\dg=T_{R\mathbf a}$ for lattice translations.
+\end{proposition}
+\begin{proof}
+The $K_{ij}$ are c-number matrices and commute with $U_g$. Inserting $U_g^\dg U_g$ between the factors, $U_g(\sum_{ab}S_i^aK_{ij}^{ab}S_j^b)U_g^\dg=\sum_{cd}S_{g(i)}^c[\sum_{ab}\mathcal A_{ca}K_{ij}^{ab}\mathcal A_{db}]S_{g(j)}^d=\bS_{g(i)}^\transp(\mathcal AK_{ij}\mathcal A^\transp)\bS_{g(j)}$, which by \cref{lem:cov} is $\bS_{g(i)}^\transp K_{g(i)g(j)}\bS_{g(j)}$; relabelling the sums leaves $H_0$ invariant. Zeeman: with $g_i=R^\transp g_{g(i)}R$, $\bB^\transp g_i\mathcal A^\transp=\det(R)(R\bB)^\transp g_{g(i)}=(\mathcal A\bB)^\transp g_{g(i)}$ (using $R\mathcal A^\transp=\det(R)\id$), so $U_gH_Z(\bB)U_g^\dg=H_Z(\mathcal A\bB)$. $U_g$ moves the cell at $\mathbf x$ to $R\mathbf x+\mathbf t$.
+\end{proof}
+So $U_g$ maps eigenstates of $H(\bB)$ to eigenstates of $H(\mathcal A\bB)$ with the same energy, and ground states to ground states (no state of $H(\mathcal A\bB)$ can lie lower, since $U_g^\dg$ would map it to a lower state of $H(\bB)$): the two spectra coincide with degeneracies.
+
+\subsubsection{Linear spin-wave theory}
+\paragraph{Classical states.}
+Every spin-$\tfrac12$ state is a coherent state, and on products $|s\rangle=\bigotimes_j|\bs_j\rangle$ one has $E_{\bB}[s]=\langle s|H(\bB)|s\rangle$ because $\langle S_i^aS_j^b\rangle=\langle S_i^a\rangle\langle S_j^b\rangle$ for $i\neq j$. Since $U_g|s\rangle$ is again a product state with spins $\bs'_{g(i)}=\mathcal A\bs_i$, \cref{prop:Ug} gives $E_{\mathcal A\bB}[\bs']=E_{\bB}[\bs]$: classical minimizers map to minimizers with the same energy, and gradients rotate together, $\nabla'_{g(i)}E'=\mathcal A\nabla_iE$, so $h'_{g(i)}=h_i$.
+
+\paragraph{Transformation of $H$.}
+For the image state use the frames $P'_{g(i)}=\mathcal AP_i$, still right-handed because $\det\mathcal A=+1$. By \cref{lem:cov}
+\begin{equation}
+H'_{g(i)g(j)}=P_i^\transp\mathcal A^\transp K_{g(i)g(j)}\mathcal AP_j=P_i^\transp K_{ij}P_j=H_{ij}.\label{eq:Hprime}
+\end{equation}
+In the Bloch sum \cref{eq:Hk}, $\br'_{g(j)}-\br'_{g(i)}=R(\br_j-\br_i)$ and $R$ is orthogonal, so $\ee^{\ii(R\bk)\cdot(\br'_{g(j)}-\br'_{g(i)})}=\ee^{\ii\bk\cdot(\br_j-\br_i)}$, and
+\begin{equation}
+H'(R\bk)=\Pi\,H(\bk)\,\Pi^\transp\label{eq:HprimeRk}
+\end{equation}
+with $\Pi$ the sublattice permutation induced by $g$ (tensored with $\id_2$). $\Jc$ is the same block on every site and commutes with $\Pi$, so the spectra of $\ii\Jc H'(R\bk)$ and $\ii\Jc H(\bk)$ coincide.
+\begin{theorem}\label{thm:point}
+$\Omega_{\mathcal A\bB}(R\bk)=\Omega_{\bB}(\bk)$ for every $g=\{R|\mathbf t\}\in Ia\bar3$; in particular $\Omega_{\mathcal A\bB}(0)=\Omega_{\bB}(0)$.
+\end{theorem}
+\begin{remark}
+The Ewald-summed $D(\bk)$ obeys $D(R\bk)=RD(\bk)R^\transp$, including its non-analytic part $(4\pi/V)\hat{\bk}\hat{\bk}^\transp$. At exactly $\bk=0$ the macroscopic shape term must be cubic-symmetric (omitted, or $\tfrac13\id$) for the argument to hold; an anisotropic $N$ breaks it, since $N\to RNR^\transp$ (\cref{sec:kzero}).
+\end{remark}
+
+\subsubsection{Time reversal}
+The antiunitary $\Theta$ satisfies $\Theta\bS_i\Theta^{-1}=-\bS_i$, so $\Theta H_0\Theta^{-1}=H_0$, $\Theta H_Z(\bB)\Theta^{-1}=H_Z(-\bB)$, and $\Theta$ maps $\bk\to-\bk$. Within LSWT: if $\{\bs_i\}$ minimizes $E_{\bB}$ then $\{-\bs_i\}$ minimizes $E_{-\bB}$. For the state $-\bs$ take the right-handed frame $(\mathbf e_1,-\mathbf e_2,-\bs)$; matching $\bS'_i=-\bS_i$ gives $\bxi'_i=\mathcal Z_2\bxi_i$ with $\mathcal Z_2=\mathrm{diag}(-1,1)$ on every site, so
+\begin{equation}
+H'(\bk)=\mathcal Z_2H(\bk)\mathcal Z_2,\qquad\mathcal Z_2\Jc\mathcal Z_2=-\Jc,\qquad\mathcal Z_2[\ii\Jc H'(\bk)]\mathcal Z_2=-\ii\Jc H(\bk).\label{eq:TRH}
+\end{equation}
+\begin{lemma}\label{lem:Lambda}
+For a stable state let $\Lambda(\bk)$ be the spectrum of $\ii\Jc H(\bk)$. Then $\Lambda(-\bk)=-\Lambda(\bk)$, and $\Lambda(\bk)=\{+\omega_n(\bk)\}\cup\{-\omega_n(-\bk)\}$.
+\end{lemma}
+\begin{proof}
+Conjugating $\ii\Jc H(\bk)\mathbf v=\lambda\mathbf v$ with $\Jc$ real and $H(\bk)^*=H(-\bk)$ gives $\ii\Jc H(-\bk)\mathbf v^*=-\lambda\mathbf v^*$ ($\lambda$ real). The sign comes from the factor $\ii$, i.e.\ from $[x,p]=\ii$; it is the antiunitarity that connects $\bk$ and $-\bk$. Writing $\Lambda(\bk)=\{+\omega_n(\bk)\}\cup\{-\tilde\omega_n(\bk)\}$, the positive part of $\Lambda(-\bk)$ is $\{\omega_n(-\bk)\}$ and equals $\{\tilde\omega_n(\bk)\}$.
+\end{proof}
+\begin{theorem}\label{thm:TR}
+$\Omega_{-\bB}(\bk)=\Omega_{\bB}(-\bk)$; in particular $\Omega_{-\bB}(0)=\Omega_{\bB}(0)$.
+\end{theorem}
+\begin{proof}
+By $H'=\mathcal Z_2H\mathcal Z_2$ the spectrum of the time-reversed state is $\Lambda'(\bk)=-\Lambda(\bk)=\{-\omega_n(\bk;\bB)\}\cup\{+\omega_n(-\bk;\bB)\}$ (\cref{lem:Lambda}); its positive part is by definition $\{\omega_n(\bk;-\bB)\}$.
+\end{proof}
+
+\subsubsection{The orbit of field directions}
+The 12 distinct matrices $\mathcal A=\det(R)R$ form the tetrahedral rotation group $T$: the identity, the three $\pi$ rotations $\mathrm{diag}(1,-1,-1),\dots$, and the eight $2\pi/3$ rotations about the cube diagonals, which are the cyclic permutations of the coordinates composed with the $\pi$ rotations. Including $\varepsilon=\pm1$, $\{\varepsilon\mathcal A\}$ is the set of all $8\times3=24$ signed cyclic permutations.
+\begin{corollary}\label{cor:orbit}
+$\Omega_{\bB}(0)$ is constant on orbits of $\hat{\mathbf n}=\bB/|\bB|$ under these 24 matrices, for every field magnitude. A fundamental domain is the wedge $\{n_x,n_y,n_z\ge0,\ n_x\ge n_y,\ n_x\ge n_z\}$ of solid angle $4\pi/24$.
+\end{corollary}
+A transposition such as $(x,y,z)\to(y,x,z)$ is \emph{not} in the group: it needs a diagonal mirror or a face-diagonal twofold axis, which belong to $O_h$ but not to $\Th$. \Cref{cor:orbit} extends from $\bk=0$ to any quantity summed over a $\bk$-set closed under the point group and $\bk\to-\bk$, such as the density of states on the shifted grid of \cref{sec:dos-def}: by \cref{eq:sym1,eq:sym2} the image field permutes the grid points. The conditions are: (1) fields are compared at corresponding classical minimizers (a missed global minimum breaks the comparison); (2) the dipolar sum is covariant, with a cubic shape term at $\bk=0$; (3) the state is stable and has the periodicity of the cell; (4) at a general $\bk$ only the stabilizer of $\bk$ relates spectra.
+
+\emph{Numerical checks} ($S_0=\tfrac12$, real lattice, cutoff dipolar sum, random-start minimization as test tool): $g_{g(i)}=Rg_iR^\transp$ for all operations and atoms to $9\times10^{-16}$; cyclic and inversion$\times$cyclic images of a generic direction at 0.4~T give equal energies and spectra equal to $1.3\times10^{-5}$ and $2.6\times10^{-5}$~GHz; five random directions against their wedge images: $|\Delta E|\le6.3\times10^{-7}$~K, all 32 modes within $4.0\times10^{-5}$~GHz; the transposition $(y,x,z)$ of a generic direction changes the energy by 12.5~mK and the spectrum by 12.5~GHz; time reversal at $\bk=\frac{2\pi}L(0.13,0.31,0.07)$, 0.3~T: $\max|\omega(\bk;-\bB)-\omega(-\bk;\bB)|=1.6\times10^{-13}$~GHz; reciprocity at fixed $\bB$: $\max|\omega(\bk;\bB)-\omega(-\bk;\bB)|=1\times10^{-5}$~GHz (inversion has $\mathcal A=+1$, fixes $\bB$ and sends $\bk\to-\bk$, giving reciprocity when the state is carried to an equivalent one; not needed for the $\bk=0$ result).
+
+\subsubsection{The group \texorpdfstring{$T$}{T} and the 24 signed cyclic permutations}
+The point group of $Ia\bar3$ is $\Th=\{\pm\mathcal A:\mathcal A\in T\}$ with $T$ the 12 proper rotations of the tetrahedron. Explicitly, $T=\{DC\}$ where $D$ runs over the four diagonal sign matrices of determinant $+1$ ($\id$, $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, $\mathrm{diag}(-1,-1,1)$, the three $\pi$ rotations about the axes) and $C\in\{\id,C_+,C_+^2\}$ over the cyclic permutations $(x,y,z)\to(z,x,y)$: twelve distinct matrices. They close under multiplication since $CDC^{-1}$ is again a diagonal sign matrix of determinant $+1$ (it permutes the diagonal), so $DC\cdot D'C'=D(CD'C^{-1})CC'$. The eight elements $DC$ with $C\neq\id$ are the $2\pi/3$ rotations about the cube diagonals.
+For $R\in\Th$: if $R$ is proper, $\mathcal A=\det(R)R=R\in T$; if improper, $R=-\mathcal A'$ with $\mathcal A'\in T$ and $\mathcal A=-R=\mathcal A'$. So the matrices $\mathcal A$ run over $T$ (each twice), and with $\varepsilon=\pm1$, $\{\varepsilon\mathcal A\}=\{\pm DC\}$. Since $-D$ ranges over the diagonal sign matrices of determinant $-1$ (in three dimensions $\det(-D)=-\det D$), $\{\pm DC\}=\{D'C:D'\text{ any of the 8 diagonal sign matrices}\}$: 24 signed cyclic permutations.
+
+\paragraph{Fundamental domain.}
+For a unit vector $\hat{\mathbf n}$: the signs make all components non-negative (the octant, $1/8$ of the sphere), and a cyclic permutation moves the largest component to the first position (3 choices of which component is largest, $1/3$ of the octant). This leaves the wedge $\{n_x,n_y,n_z\ge0,\ n_x\ge n_y,\ n_x\ge n_z\}$ of fraction $\tfrac18\cdot\tfrac13=\tfrac1{24}$. Both orderings of $(n_y,n_z)$ remain inside it, because the transposition ($y\leftrightarrow z$) is not available (numerically a transposed field changes the spectrum by 12.5~GHz). The wedge therefore stands for 24 equivalent directions with equal weight in the powder average.
+\begin{impl}
+\item \fn{field\_directions(n, symmetric, both\_signs)}: \fn{n} golden-angle points; \fn{symmetric} for the wedge reduction (\cref{cor:orbit}); \fn{both\_signs} appends the negatives. Returns $(n_{\mathrm{dir}},3)$ unit vectors.
+\item \fn{space\_group\_ops}, \fn{moon\_spins}: the operations $g$ and the $\det(R)R$ action used in the numerical checks above (\cref{sec:tensor-exchange,sec:observed}).
+\end{impl}
+
+\subsection{The sweep engine}\label{sec:sweep}
+\fn{sweep\_field} computes, for every pair (field magnitude $B_i$, direction $\hat{\mathbf n}_j$), one \emph{record} from which every average of this section is formed. The field is $\bB=B_i\hat{\mathbf n}_j$ in tesla with $B_i=B_{\min}+i\,\Delta B$; the directions are the wedge of \cref{cor:orbit} (about $n_{\mathrm{dir}}/24$ of $n_{\mathrm{dir}}$ golden-angle points, each with equal weight) or an explicit list, and for followed states the wedge and its negatives. Zero field is computed once and stands for every direction.
+
+\paragraph{Ground state at each point.}
+\fn{ground\_state='free'}: the multi-start minimizer of \cref{sec:multistart} with all 32 spins free; \texttt{'body\_centred'}: the same with body-centre partners tied (\cref{sec:tied}); \texttt{'follow'}: the state is followed from the observed structure by the \fn{FieldFollower} of \cref{sec:follow}. A point whose magnon problem fails ($H(\bk)$ not positive definite, i.e.\ the state is not a minimum) is retried with a new seed and twice as many starts (at most \fn{max\_retries} times) and then recorded as failed; failed points are skipped by every average.
+
+\paragraph{The record.}
+For the ground state $\bs$ at $\bB$: the energy $E(\bs)$ (K per cell); the net moment $\sum_AS_0g_A\bs_A$ ($\muB$ per cell); the plain DoS $\rho_{\mathrm{DoS}}(\nu)$ on the common energy axis $0\dots\nu_{\max}$ (\cref{eq:rhodos-pow}); the exact $\bk=0$ magnon energies (GHz); and, with \fn{exciton=True}, for every excited $\Ci$ class the weighted DoS $\rho_V(\nu)$, the line position $\nu_{\ZPL}=(\Delta E_0-\Erel)/h$, $\Delta E_0$, $\Erel$ and $\lambda$ (\cref{sec:absorption}). A point costs one ground-state search, one $\bk$-grid of eigenproblems (shared by the DoS and the coupling) and, for the exciton, further passes over the grid for each excited class.
+
+\paragraph{Averages.}
+The direction average is the equal-weight mean over the valid directions, $\bar Q(B)=N_{\mathrm{valid}}^{-1}\sum_jQ(B,\hat{\mathbf n}_j)$: \fn{powder\_dos} for $\rho_{\mathrm{DoS}}$ (\cref{eq:rhodos-pow}), \fn{powder\_moment} for $|\mathbf M|$ and $\mathbf M\!\cdot\hat{\mathbf n}$, \fn{k0\_modes\_vs\_field} for the $\bk=0$ modes (modes at or below a cutoff at zero field, followed by rank in the sorted list: crossings swap labels, no eigenvector tracking), and \fn{sideband\_map} for the sideband of \cref{eq:Apow}, in which each (direction, class) is shifted by its own line before averaging; \fn{onset\_vs\_field} reads the Stokes edge of the result.
+
+\paragraph{Persistence and optional terms.}
+No function writes files by itself. A result can be passed back as \fn{resume=} (same settings) to skip the points it contains; an interrupted run (\fn{KeyboardInterrupt}) returns the points computed so far with \fn{complete=False}; \fn{save\_result}/\fn{load\_result} write and read a result at a path the caller chooses. Optional record terms are plugged in through the registry \fn{OPTIONAL\_TERMS}, so the engine does not depend on code defined after it; the only registered term is the impurity calculation, which is not treated here (\cref{sec:impurity}).
+
+\paragraph{The sideband pipeline.}
+For each $\Ci$ class and field direction the engine builds $\Delta K$ (\cref{eq:dH}), $\bff$ (\cref{eq:forces}) and $V_n(\bk)$ (\cref{eq:Vthrough}) from the solver eigenvectors; forms $\rho_V$, $\lambda$, $\Erel$, $\Delta E_0$ and $\nu_{\ZPL}$ (\fn{compute\_sideband\_point}, \fn{weighted\_dos}); checks $\int\rho_V=\lambda$ and $\Erel$ against $\tfrac12\bff^\transp H^{-1}\bff$ (\cref{eq:Erel-forms}); and averages with \cref{eq:Apow} at $T\to0$ and at 650~mK. \emph{Validity:} $\lambda\ll1$ for the first-order form (the generating function is exact for the linear model); harmonic LSWT; sudden and Condon approximations; a flat exciton; a stable gapped state; negligible $H_W$ (which would change the mode frequencies on excitation: Duschinsky mixing, \cref{sec:impurity}).
+\begin{impl}
+\item \fn{point\_observables(spins, crystal\_params, model\_params, k\_vecs, axis\_GHz, sigma\_GHz, exciton)}: \fn{spins} ground-state unit spins $(Z,3)$; the field is the one stored in \fn{model\_params}; \fn{k\_vecs} $(n_k,3)$. Returns the record dictionary above. Step by step: (1) $E$ and moment from \fn{cell\_energy}, \fn{net\_moment}; (2) without the exciton: \fn{M=model\_from\_params(spins, \dots)}, bands on the grid by \fn{band\_energies}, DoS by \fn{gaussian\_dos(bands.ravel()*GHZ\_PER\_K, axis, sigma)/n\_k}; with the exciton: \fn{X=build\_exciton\_model(\dots)}, \fn{pt=compute\_sideband\_point(X, k\_vecs)} (its energies are the bands), \fn{rho\_V, dos=weighted\_dos(pt, axis, sigma)}; (3) \fn{k0=sort(M.modes(zeros(3))['w'])*GHZ\_PER\_K}.
+\item \fn{sweep\_field(crystal\_params, model\_params, B\_max, B\_step, B\_min, n\_directions, directions, ground\_state, n\_starts, jump, dB\_step, spins0, hysteresis, points\_per\_axis, cutoff\_GHz, n\_energies, sigma\_GHz, exciton, max\_retries, retry\_failed, seed, resume, verbose)}: fields in tesla; \fn{points\_per\_axis} even ($n^3$ grid); \fn{cutoff\_GHz} top of the energy axis; \fn{sigma\_GHz} Gaussian width. Returns a dictionary: \fn{fields\_T}, \fn{directions}, \fn{energy\_GHz}, \fn{classes}, \fn{records} $\{(i,j):\text{record}\}$, \fn{follow}, \fn{failed}, \fn{settings}, \fn{complete}. (The code also accepts an \fn{impurity} option, not described here.)
+\item \fn{records\_at(result, iB)}: valid $(j,\text{record})$ pairs at field index \fn{iB}; $B=0$ stands for all directions.
+\item \fn{powder\_dos(result)}, \fn{powder\_moment}, \fn{k0\_modes\_vs\_field}: arrays over fields (mean, std, min/max over directions).
+\item \fn{sideband\_map(result, detuning\_axis\_GHz, temperature\_K, align\_line, weighted, anchor\_zero\_field, multi\_magnon, max\_order)}: $(n_{\mathrm{det}},n_{\mathrm{fields}})$ array, \cref{eq:Apow}.
+\item \fn{onset\_vs\_field}, \fn{follow\_summary}, \fn{export\_dos}, \fn{save\_result}, \fn{load\_result}: edge of the Stokes sideband versus field, a summary of followed sweeps, DoS export, and persistence.
+\item \fn{plot\_field\_map}, \fn{plot\_dos\_vs\_field}, \fn{plot\_k0\_modes\_vs\_field}, \fn{plot\_sideband\_vs\_field}, \fn{plot\_weighted\_dos}, \fn{plot\_follow\_summary}: plotting helpers for the results above.
+\end{impl}

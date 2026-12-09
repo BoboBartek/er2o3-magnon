@@ -1,0 +1,107 @@
+\section{Optical absorption: independent-boson sidebands}\label{sec:absorption}
+\begin{symbols}
+$H_g,\ H_e$ & magnon Hamiltonian with the ion in $|g\rangle$, resp.\ with the exciton present (\cref{eq:He})\\
+$x_p,\ c_p$ & displacement and displaced magnon operator of mode $p=(n,\bk)$\\
+$\lambda$ & total displacement $\sum_p|x_p|^2$ (sideband-to-line weight ratio)\\
+$\Erel,\ \nu_{\ZPL}$ & relaxation energy; principal-line frequency\\
+$\bar n_p$ & Bose occupation of magnon $p$\\
+$\rho_V(\Omega)$ & weighted magnon density of states, $\Omega=\nu-\nu_{\ZPL}$\\
+$A(\nu)$ & absorption spectrum\\
+\end{symbols}
+The optical transition of the $\Ci$ ion creates the exciton and, through the linear coupling, shifts the equilibrium of every magnon mode. Because the coupling is linear in the magnon operators and the exciton is flat, the problem is an exactly solvable independent-boson model, the magnon analogue of the Huang--Rhys theory of phonon sidebands~\cite{huangrhys,mahan}. To lowest order in $V$ the absorption is a principal line plus sidebands whose shape is the magnon density of states weighted by $|V_n(\bk)|^2/(\hbar\omega_n)^2$.
+
+\subsection{Stokes and anti-Stokes sidebands}\label{sec:phenomenology}
+Exciton--magnon sidebands are classic in antiferromagnetic insulators~\cite{tms,sgw,loudon}. \Cref{fig:levels} summarizes the process: a laser photon excites a single $\Ci$ ion either without disturbing the magnons (principal line) or while creating or annihilating one magnon.
+\begin{itemize}[itemsep=2pt]
+\item The \emph{Stokes sideband} lies at positive detuning, $\nu=\nu_X+\nu_m$: the photon pays for the exciton and creates a magnon. Its rate is $\propto\bar n+1$, so it is present at $T\to0$.
+\item The \emph{anti-Stokes sideband} lies at negative detuning, $\nu=\nu_X-\nu_m$: the photon is absorbed while a thermally present magnon gives up its energy. Its rate is $\propto\bar n$, so it vanishes as $T\to0$.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,lvl/.style={thick},arr/.style={-{Latex[length=2mm]},thick}]
+\node[font=\small\bfseries] at (1.3,5.3) {single-ion doublets};
+\draw[lvl] (0,4.2)--(2.6,4.2) node[right,font=\scriptsize] {$|e,+\rangle$};
+\draw[lvl] (0,3.6)--(2.6,3.6) node[right,font=\scriptsize] {$|e,-\rangle$};
+\draw[<->,gray] (-0.3,3.6)--(-0.3,4.2) node[midway,left,font=\scriptsize] {$\Delta_e\approx250$ GHz};
+\node[font=\scriptsize] at (1.3,4.7) {$Y_1\ ({}^4I_{13/2})$};
+\draw[lvl] (0,0.6)--(2.6,0.6) node[right,font=\scriptsize] {$|g,+\rangle$};
+\draw[lvl] (0,0)--(2.6,0) node[right,font=\scriptsize] {$|g,-\rangle$};
+\draw[<->,gray] (-0.3,0)--(-0.3,0.6) node[midway,left,font=\scriptsize] {$\Delta_g\approx210$ GHz};
+\node[font=\scriptsize] at (1.3,-0.5) {$Z_1\ ({}^4I_{15/2})$};
+\draw[arr,green!50!black] (1.0,0.05)--(1.0,3.55);
+\node[font=\scriptsize,green!40!black,rotate=90] at (0.75,1.9) {spin preserving};
+\draw[arr,dashed,gray] (1.9,0.65)--(1.9,3.55);
+\node[font=\scriptsize,gray,rotate=90] at (2.15,2.1) {spin flip: weak};
+\node[font=\small\bfseries] at (7.2,5.3) {optical process};
+\draw[lvl] (5,3.6)--(9.4,3.6) node[right,font=\scriptsize] {$|e,-;0\rangle$};
+\draw[lvl] (5,4.15)--(9.4,4.15) node[right,font=\scriptsize] {$|e,-;1_{n\bk}\rangle$};
+\draw[lvl] (5,0)--(9.4,0) node[right,font=\scriptsize] {$|g,-;0\rangle$};
+\draw[lvl] (5,0.55)--(9.4,0.55) node[right,font=\scriptsize] {$|g,-;1_{n\bk}\rangle$};
+\draw[arr,blue!70!black] (5.6,0.6)--(5.6,3.55) node[below right,font=\scriptsize,pos=0.25] {anti-Stokes};
+\draw[arr,green!50!black] (7.0,0.05)--(7.0,3.55) node[below right,font=\scriptsize,pos=0.25] {principal};
+\draw[arr,red!70!black] (8.4,0.05)--(8.4,4.1) node[below right,font=\scriptsize,pos=0.25] {Stokes};
+\node[font=\scriptsize,gray] at (7.2,-0.6) {(vertical scale broken: gap $\approx194$ THz)};
+\node[font=\small\bfseries] at (13.0,5.3) {absorption};
+\draw[->] (11.6,2.0)--(11.6,5.0) node[above,font=\scriptsize] {$h\nu$};
+\draw[->] (11.6,2.0)--(14.8,2.0);
+\draw[green!50!black,very thick] (11.6,3.6)--(14.3,3.6);
+\node[font=\scriptsize,green!40!black,anchor=west] at (14.35,3.6) {principal};
+\fill[red!40,draw=red!70!black] (11.6,3.8) .. controls (13.2,3.9) and (13.6,4.2) .. (12.6,4.5) .. controls (12.2,4.6) and (11.9,4.4) .. (11.6,4.35) -- cycle;
+\node[font=\scriptsize,red!70!black,anchor=west] at (13.0,4.5) {Stokes};
+\fill[blue!30,draw=blue!70!black] (11.6,3.4) .. controls (12.6,3.3) and (13.0,3.0) .. (12.3,2.75) .. controls (12.0,2.65) and (11.8,2.8) .. (11.6,2.85) -- cycle;
+\node[font=\scriptsize,blue!70!black,anchor=west] at (12.9,2.85) {anti-Stokes};
+\node[font=\scriptsize,anchor=east] at (11.5,3.6) {$h\nu_X$};
+\end{tikzpicture}%
+}
+\caption{The optical process in energy-level form (schematic, not to scale). Left: Kramers doublets of a $\Ci$ ion in $Z_1$ and $Y_1$, split in the ordered state by $\Delta_g\approx210$~GHz and $\Delta_e\approx250$~GHz (values from the Supplement~\cite{draft}); the spin-preserving transition $|g,-\rangle\to|e,-\rangle$ is the principal line. Middle: the same transition with the magnon bath: $|\cdot;0\rangle$ is the magnon vacuum and $|\cdot;1_{n\bk}\rangle$ one magnon in band $n$ at wavevector $\bk$. The principal line (green) leaves the magnon number unchanged; the Stokes process (red) creates a magnon, $h\nu=h\nu_X+\hbar\omega_m$; the anti-Stokes process (blue) annihilates a thermal one, $h\nu=h\nu_X-\hbar\omega_m$. Right: the resulting absorption versus photon energy.}\label{fig:levels}
+\end{figure}
+
+\subsection{Transitions: the Condon approximation and the golden rule}\label{sec:condon}
+A photon of energy $\hbar\omega$ is absorbed by raising ion $R$ from $|g\rangle$ to $|e\rangle$. The optical cycle ($\sim5$~fs) is much shorter than a magnon period ($\sim10$~ps), so during the absorption the magnons are spectators: the operator that excites an ion acts on the exciton only (the \emph{Condon approximation}),
+\begin{equation}
+\hat O=d\sum_RX_R^\dg\otimes\id_{\mathrm{mag}},
+\end{equation}
+with a transition dipole $d$ independent of the spin tilts (a dependence on the tilts would add a direct one-magnon channel and is neglected). A weak light field $\hat Oe^{-\ii\omega t}+\mathrm{h.c.}$ then gives the absorption rate by Fermi's golden rule,
+\begin{equation}
+A(\omega)=\frac{2\pi}\hbar\sum_{i,f}P_i\,|\langle f|\hat O|i\rangle|^2\,\delta(E_f-E_i-\hbar\omega).\label{eq:golden}
+\end{equation}
+The \emph{initial states} have no exciton and the magnons in thermal equilibrium of $H_g$: Fock states $|\{N\}\rangle$ with probability $P_i=\prod_p(1-\ee^{-\hbar\omega_p/\kB T})\ee^{-N_p\hbar\omega_p/\kB T}$, i.e.\ independent Bose variables of mean $\bar n_p=(\ee^{\hbar\omega_p/\kB T}-1)^{-1}$ (\cref{app:indep}). The \emph{final states} have the exciton on $R$ and the magnons in eigenstates of $H_e$. By \cref{eq:He} these are the Fock states of the displaced operators $c_p$, i.e.\ $D^\dg|\{M\}\rangle$ with $D=\exp\sum_p(x_pb_p^\dg-x_p^*b_p)$ and energies $\hbar\omega_X-\Erel+\sum_p\hbar\omega_pM_p$. The matrix element is therefore a \emph{Franck--Condon factor},
+\begin{equation}
+\langle f|\hat O|i\rangle=d\,\langle\{M\}|D|\{N\}\rangle,
+\end{equation}
+the overlap between Fock states of the undisplaced and displaced oscillators, which factorizes over modes. The key result is that \emph{the magnon frequencies are unchanged and the modes are displaced}, so the absorption has lines at $\omega_{\ZPL}+\sum_p\omega_p(M_p-N_p)$ with weights given by these overlaps, and the line energy $\omega_{\ZPL}$ contains the relaxation energy $\Erel$ of \cref{sec:total-ham}.
+
+\subsection{The spectrum}\label{sec:spectrum}
+With $\delta(x)=(2\pi\hbar)^{-1}\int\dd t\,\ee^{\ii xt/\hbar}$ the sums in \cref{eq:golden} collapse into a thermal correlator, and for each mode the correlator is $\exp\{-|x|^2[(\bar n+1)(1-\ee^{-\ii\omega t})+\bar n(1-\ee^{\ii\omega t})]\}$ (\cref{app:indep}). Expanding to first order in the total displacement
+\begin{equation}
+\lambda=\frac1{N_c}\sum_{n\bk}\frac{|V_n(\bk)|^2}{(\hbar\omega_n(\bk))^2}=\sum_p|x_p|^2\ll1,\label{eq:lambda}
+\end{equation}
+gives a principal line plus one-magnon sidebands:
+\begin{equation}
+\boxed{\;A(\nu)\simeq\delta(\nu-\nu_{\ZPL})+\frac1{N_c}\sum_{n\bk}\frac{|V_n(\bk)|^2}{(\hbar\omega_n)^2}\Big[(\bar n+1)\,\delta(h\nu-h\nu_{\ZPL}-\hbar\omega_{n\bk})+\bar n\,\delta(h\nu-h\nu_{\ZPL}+\hbar\omega_{n\bk})\Big]\;}\label{eq:A1}
+\end{equation}
+The first term of the bracket is the Stokes sideband, the second the anti-Stokes one. Define the \emph{weighted density of states}, with $\Omega=\nu-\nu_{\ZPL}$ the detuning from the principal line,
+\begin{equation}
+\rho_V(\Omega)=\frac1{N_c}\sum_{n\bk}\frac{|V_n(\bk)|^2}{(h\nu_n(\bk))^2}\,\delta\big(\Omega-\nu_n(\bk)\big),\qquad\int\rho_V\,\dd\Omega=\lambda,\qquad h\int\Omega\,\rho_V\,\dd\Omega=\Erel.\label{eq:rhoV}
+\end{equation}
+\emph{Normalization.} The weights in \cref{eq:A1} are dimensionless: the principal line has weight 1 and each sideband weight $|V|^2/(N_c(\hbar\omega)^2)\ll1$, so $\rho_V$ is the sideband weight per unit frequency and $\int\rho_V=\lambda$ is the sideband-to-line area ratio. The total area of the exact spectrum is conserved because $\sum_M|\langle M|D|N\rangle|^2=1$ (completeness of the final states); to first order the line loses the weight $\lambda_T=\sum|x_p|^2(2\bar n_p+1)$ that the sidebands gain (\cref{eq:Asb1}). The second sum rule, $h\int\Omega\rho_V=\Erel$, ties the mean sideband energy $\Erel/\lambda$ to the relaxation energy of \cref{sec:total-ham}: measuring the sideband area ratio and mean energy therefore checks the size of $\Delta K$ independently.
+
+\paragraph{Thermal and multi-magnon form used in the code.}
+The same generating function gives, at temperature $T$ and to all orders in the number of magnons,
+\begin{equation}
+A_{\mathrm{sb}}(\Omega)=\ee^{-\lambda_T}\sum_{m\ge1}\frac{R^{*m}(\Omega)}{m!},\qquad R(\Omega)=\big[\bar n(|\Omega|)+\Theta(\Omega)\big]\rho_V(|\Omega|),\qquad\lambda_T=\int R=\sum_p|x_p|^2(2\bar n_p+1),\label{eq:Asb}
+\end{equation}
+where $R^{*m}$ is the $m$-fold self-convolution (computed by FFT) and the $1/m!$ counts each set of modes once; at $T=0$, $R=\rho_V$ and the principal line has weight $\ee^{-\lambda}$. The one-magnon, first-order form is
+\begin{equation}
+A(\Omega;T)=(1-\lambda_T)\,\delta(\Omega)+A_{\mathrm{sb}}(\Omega;T),\qquad A_{\mathrm{sb}}(\Omega;T)=\big[\bar n(|\Omega|)+\Theta(\Omega)\big]\rho_V(|\Omega|).\label{eq:Asb1}
+\end{equation}
+The thermally deconvolved $A_{\mathrm{sb}}/[\bar n+\Theta]=\rho_V$ does not depend on $T$, so maps at different temperatures can be compared on $\rho_V$. At 650~mK, $\bar n(17.5~\mathrm{GHz})\approx0.38$ and $\bar n(50~\mathrm{GHz})\approx0.026$; at 7~mK every mode is empty.
+\begin{impl}
+\item \fn{compute\_sideband\_point(X, k\_vecs, classes)}: \fn{X} an \fn{ExcitonModel}; \fn{k\_vecs} $(n_k,3)$; \fn{classes} the excited classes (default four $\Ci$ classes). Returns a \fn{SidebandPoint}: \fn{classes}, \fn{nu\_GHz} $(n_k,Z)=\omega_n(\bk)/2\pi$, \fn{weight} $(n_{\mathrm{cl}},n_k,Z)=|V_n|^2/(\hbar\omega_n)^2$, \fn{dE0\_K}, \fn{Erel\_K}; properties \fn{lam} (\cref{eq:lambda}) and \fn{nu\_zpl\_GHz}$=(\Delta E_0-\Erel)/h$. Steps: (1) \fn{static=\{r: excited\_ion\_static(X, r)\}}; (2) per $\bk$: \fn{w,V=coupling\_amplitudes(X, k, classes, static)}; (3) \fn{nu[ik]=w*GHZ\_PER\_K}, \fn{wgt[:,ik]=|V|\^{}2/w\^{}2}, \fn{erel+=(|V|\^{}2/w).sum(1)}; (4) \fn{erel/len(k\_vecs)} is $\Erel=N_c^{-1}\sum|V|^2/\hbar\omega$.
+\item \fn{bose(nu\_GHz, temperature\_K)}: $\bar n=(\ee^{h\nu/\kB T}-1)^{-1}$, zero at $T=0$ (a floor at $\nu=0$ avoids $1/0$).
+\item \fn{multi\_magnon\_series(rho\_V, energy\_axis\_GHz, temperature\_K, max\_order)}: \fn{rho\_V} $(n_E,)$ on the one-sided axis $0\dots\nu_{\max}$ (should reach the top of the magnon spectrum); returns a list of \fn{(Omega\_m, term\_m)}, $m=1\dots\texttt{max\_order}$: $\ee^{-\lambda_T}R^{*m}/m!$.
+\item \fn{sideband\_spectrum(points, detuning\_axis\_GHz, energy\_axis\_GHz, rho\_V, temperature\_K, align\_line, multi\_magnon, max\_order)}: returns $A_{\mathrm{sb}}$ on the detuning axis, averaged with equal weights over (direction, class); \cref{eq:Asb1}. For every point and class $\Omega=\nu-\nu_{\ZPL}$ (or $\nu$ if \fn{align\_line}); one-magnon: \fn{(bose(|Om|)+(Om>0))*interp(|Om|, axis, rho\_V)}; multi-magnon: \fn{interp} of each term of \fn{multi\_magnon\_series}; sum and divide by the number of (point, class) pairs.
+\item \fn{sideband\_onset(detuning\_axis\_GHz, spectrum, fraction, side)}: first detuning on the Stokes (or anti-Stokes) side where the spectrum exceeds \fn{fraction} of its maximum.
+\end{impl}

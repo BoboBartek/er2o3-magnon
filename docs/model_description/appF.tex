@@ -1,0 +1,38 @@
+\section{The excited-ion impurity term}\label{app:impurity}
+\textbf{Status.} This appendix explains a term that is \emph{not treated} in the current implementation (\cref{sec:impurity}). It states what the term is, why it breaks translation invariance, how it could be included, and what it would change.
+
+\subsection{Why the word ``impurity''}
+There is no impurity in the literal sense: every ion of the crystal is an $\Er^{3+}$ ion in its regular site. The excited ion differs from the others only in that it is in the excited doublet, with a different $g$-tensor, for as long as the exciton lives. Seen from the spin lattice it is therefore a \emph{localized perturbation} of the same kind as a point defect, a single site with modified couplings, and the mathematics is that of impurity scattering.
+
+\subsection{The perturbation}
+By \cref{prop:shift} the quadratic form of the lattice with ion $R$ excited is $H_e=H+\Delta H^{(R)}$, with
+\begin{align}
+\Delta H_{RR}&=-\frac{\Delta E_0}{S_0^2}\id_2,\qquad\Delta H_{Rj}=P_R^\transp\Delta K_{Rj}P_j=\Delta H_{jR}^\transp,\nonumber\\
+\Delta H_{jj}&=-\big(\bs_j^\transp\Delta K_{jR}\bs_R\big)\id_2\quad(j\neq R),
+\end{align}
+all other blocks zero. In the Hamiltonian of \cref{sec:total-ham} this is the term $H_W=\tfrac{S_0^2}2\sum_RX_R^\dg X_R\,\bxi^\transp\Delta H^{(R)}\bxi$. Its blocks are nonzero only on $R$ and on the ions $j$ that couple to $R$ through $\Delta K_{jR}$, and since $\Delta K_{jR}$ contains the dipolar tensor, which decays as $r^{-3}$, they extend over all ions with a power-law tail.
+
+\subsection{Why translation invariance is broken}
+The Bloch reduction of \cref{sec:bloch} rests on $H_{(\Rc,A),(\Rc',B)}$ depending only on $\Rc'-\Rc$. The perturbation $\Delta H^{(R)}$ is centred on one particular ion $R$: translating the crystal by a lattice vector $\mathbf t$ maps $\Delta H^{(R)}$ to $\Delta H^{(R+\mathbf t)}$, a different matrix. Hence $H_e^{(R)}$ does not commute with the translations $T_{\mathbf t}$, Bloch's theorem no longer applies, and $\bk$ is not a good quantum number. In the basis of the unperturbed modes, the matrix elements $\langle n'\bk'|\Delta H|n\bk\rangle$ are nonzero for $\bk'\neq\bk$: the perturbation scatters a magnon from $(n,\bk)$ to $(n',\bk')$, as a defect scatters waves, elastically in the sense that only the final modes of equal energy are resonantly populated. A sufficiently strong local perturbation can in addition pull a state out of the band, a bound state below the band edge or in a gap.
+
+\subsection{How the calculation would proceed}
+Since $\bk$ cannot be used, the problem is solved in real space on a finite periodic crystal of $n^3$ cells ($N=Zn^3$ ions):
+\begin{enumerate}[itemsep=1pt]
+\item Build the bulk stiffness in real space by the inverse Bloch transform over the $\bk$-grid compatible with the boundary conditions (\cref{eq:kallowed}), $H_{jj'}=N_k^{-1}\sum_{\bk}\ee^{\ii\bk\cdot(\br_j-\br_{j'})}H_{A(j)A(j')}(\bk)$ (after removing the $\ee^{\ii\bk\cdot\br_A}$ convention), which corresponds to twisted boundary conditions and never needs $\bk=0$. The forces $\bff_j$ are obtained in the same way from $\tilde F_A(\bk)$.
+\item Add $\Delta H^{(R)}$ for the bonds within a cutoff radius, with exchange tensors from the model's own bond list and the dipolar tensor evaluated in real space.
+\item Diagonalize both $H$ and $H_e=H+\Delta H$ with the real Cholesky reduction (the real-symmetric version of \cref{sec:eigen}); if $H_e$ is not positive definite the excited-sector reference state is unstable.
+\item The one-magnon weights are $w_m=|\bff^\transp\bxi_m|^2/\hbar\Omega_m$ for the modes $\bxi_m$ of $H_e$ normalized to $\bxi^\transp H_e\bxi=1$, which for $\Delta H=0$ reproduces $|V|^2/(\hbar\omega)^2$, and the relaxation energy is $\Erel=\tfrac12\bff^\transp H_e^{-1}\bff$.
+\end{enumerate}
+The cost is one Hermitian diagonalization of size $64n^3$ per excited class.
+
+\subsection{What it would change}
+\begin{itemize}[itemsep=2pt]
+\item \emph{Different final modes.} The excited-sector modes are not the ground-sector modes displaced by a constant, as in \cref{eq:He}; they are the eigenmodes of $H+\Delta H$. The two sets are related by a Bogoliubov transformation (the quadratic Hamiltonians contain pairing terms), so the annihilation operators of the excited-sector modes are linear combinations of both annihilation and creation operators of the ground-sector modes. This mixing of normal modes between two electronic states is called \emph{Duschinsky mixing} in molecular spectroscopy.
+\item \emph{A squeezed state.} Because of this mixing the ground-sector vacuum is not the vacuum of the excited-sector modes but a multimode \emph{squeezed} state: it contains pairs of excited-sector magnons. Optical absorption can then create two magnons at once, adding \emph{pair-creation} lines to the sideband at $\hbar(\Omega_m+\Omega_{m'})$. On the test crystals of the implementation the weight of these lines was found to be about $10^{-4}$ to $3\times10^{-3}$ of the principal line.
+\item \emph{Shifted one-magnon lines and bound states.} The one-magnon weights $w_m$ and energies $\Omega_m$ change; in the zero-field ground state of the uniform-exchange model the strongly coupled $\Ci$ classes acquired a bound state about 15~GHz below the bulk edge that carried almost all of the one-magnon weight (this depends on A1--A3 and on the ground state).
+\item \emph{The zero-point energy shifts} by $\Delta E_{\mathrm{ZP}}$, to first order $\Delta E_{\mathrm{ZP}}\simeq\tfrac{S_0}{4N_c}\sum_p\psi_p^\dg\Delta H\psi_p$ with $(\psi_p)_{(j,c)}=\phi^c_{jn}(\bk)\ee^{\ii\bk\cdot\br_j}$ (the expectation value of $\tfrac{S_0^2}2\bxi^\transp\Delta H\bxi$ in the magnon vacuum), of order $S_0\Delta K$; it moves the line but not the sideband relative to it.
+\end{itemize}
+\emph{Why the main text neglects it.} The first-order theory of \cref{sec:absorption} is controlled by the small parameter $\lambda$; the impurity term is controlled by $\Delta K/K$ near the excited ion, which is not small ($g_\perp$ changes from 3.3 to 0.01). Its neglect is therefore a modelling approximation, not a controlled expansion.
+\begin{impl}[Code (not described further here)]
+\item \fn{torus\_sites}, \fn{torus\_hamiltonian}, \fn{torus\_forces}, \fn{excited\_ion\_perturbation}, \fn{impurity\_class\_spectra}, \fn{impurity\_observables} (registered in the sweep engine as an optional term), \fn{symplectic\_modes}, \fn{validate\_impurity\_crystal}.
+\end{impl}

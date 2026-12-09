@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.misc,decorations.pathmorphing}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\numberwithin{equation}{section}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[1]
+\emergencystretch=3em
+\hyphenation{photo-lumines-cence}
+
+% ---------- theorem-like environments (one shared counter per section) ----------
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\crefname{equation}{eq.}{eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\crefname{section}{section}{sections}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{section}{sections}
+\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{section}{sections}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\crefname{figure}{fig.}{figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{proposition}{proposition}{propositions}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{theorem}{theorem}{theorems}
+\crefname{definition}{definition}{definitions}
+\crefname{remark}{remark}{remarks}
+\crefname{table}{table}{tables}
+
+% ---------- code names: allow line breaks after underscores ----------
+\renewcommand{\_}{\textunderscore\penalty0\hskip0pt\relax}
+\newcommand{\fn}[1]{\texttt{#1}}
+
+% implementation lists at the end of (sub)sections
+\newenvironment{impl}[1][Code]{%
+  \par\smallskip
+  \begin{tcolorbox}[enhanced,breakable,colback=blue!3,colframe=blue!35!black,boxrule=0.4pt,
+     arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+     title={\small\bfseries #1},fonttitle=\small\bfseries,coltitle=black,colbacktitle=blue!10,
+     attach boxed title to top left={yshift=-1.5mm,xshift=2mm},boxed title style={size=small,boxrule=0.3pt,colframe=blue!35!black},
+     before skip=6pt, after skip=6pt]
+  \small\begin{itemize}[leftmargin=1.1em,itemsep=1.5pt,topsep=2pt,parsep=0pt]}%
+ {\end{itemize}\end{tcolorbox}}
+
+% key results on their own lines
+\newtcolorbox{keyresult}{enhanced,breakable,colback=yellow!6,colframe=orange!50!black,boxrule=0.4pt,arc=1.5pt,
+  left=5pt,right=5pt,top=2pt,bottom=2pt,before skip=6pt,after skip=6pt}
+
+% ---------- math macros ----------
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathbb{1}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bs}{\hat{\mathbf{s}}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\bphi}{\boldsymbol{\phi}}
+\newcommand{\bzeta}{\boldsymbol{\zeta}}
+\newcommand{\bdelta}{\boldsymbol{\delta}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\bff}{\mathbf{f}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\Rc}{\mathbf{R}_{\mathrm c}}
+\newcommand{\Jc}{\mathcal{J}}
+\newcommand{\Jtwo}{J_2}
+\newcommand{\Kc}{\mathcal{K}}
+\newcommand{\Kh}{K_{\mathrm h}}
+\newcommand{\Ex}{\mathcal{X}}
+\newcommand{\Erel}{E_{\mathrm{rel}}}
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\muB}{\mu_{\mathrm B}}
+\newcommand{\gL}{g_{\mathrm L}}
+\newcommand{\Rex}{R_{\mathrm{ex}}}
+\newcommand{\cdd}{c_{\mathrm{dd}}}
+\newcommand{\Th}{T_{\mathrm h}}
+\newcommand{\ZPL}{\mathrm{ZPL}}
+\newcommand{\Ci}{\mathrm{C}_{3i}}
+\newcommand{\Ctwo}{\mathrm{C}_{2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\Er}{\mathrm{Er}}
+\newcommand{\ErO}{\mathrm{Er}_2\mathrm{O}_3}
+\newcommand{\transp}{\mathsf T}
+\newcommand{\dg}{\dagger}
+\newcommand{\vc}[1]{\boldsymbol{#1}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\sref}[1]{\cref{#1}}
+
+% per-section symbol lists
+\newenvironment{symbols}{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[colback=gray!5,colframe=gray!55,boxrule=0.4pt,arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+    title={\small\bfseries Symbols used in this section},fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!15,breakable]
+  \small\begin{tabular}{@{}p{0.25\linewidth}p{0.7\linewidth}@{}}}%
+ {\end{tabular}\end{tcolorbox}\par\smallskip}
+% ======================================================================================
+% Compatibility definitions
+% ======================================================================================
+% Code box used in s3.tex (same appearance as the 'impl' lists)
+\newenvironment{codebox}{\par\smallskip
+  \begin{tcolorbox}[enhanced,breakable,colback=blue!3,colframe=blue!35!black,boxrule=0.4pt,
+     arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=6pt,after skip=6pt,fontupper=\small]}%
+  {\end{tcolorbox}\par\smallskip}
+\providecommand{\hc}{\mathrm{h.c.}}
+\providecommand{\Kcal}{\mathcal K}
+\providecommand{\diag}{\operatorname{diag}}
+
+% Label aliases.  \labelalias{cited name}{defined name} makes a label cited in one file
+% resolve to the equation or section that is defined under another name (number, page and
+% hyperlink).  The aliases below point to the targets named in the comments.
+\makeatletter
+\newcommand{\labelalias}[2]{\AtBeginDocument{%
+  \expandafter\let\csname r@#1\expandafter\endcsname\csname r@#2\endcsname
+  \expandafter\let\csname r@#1@cref\expandafter\endcsname\csname r@#2@cref\endcsname}}
+\makeatother
+\labelalias{eq:chart}{eq:tilt}          % spin chart (5.2)
+\labelalias{eq:eom}{eq:xieom}           % Heisenberg equation of motion (5.18)
+\labelalias{eq:xi-a}{eq:xicomm}         % tilt operators in terms of the bosons (5.16)
+\labelalias{eq:Hg}{eq:qquad}            % quantized harmonic Hamiltonian (5.17)
+\labelalias{eq:norm}{eq:phinorm}        % normalization of the mode vectors (5.20)
+\labelalias{eq:phi-xi}{eq:phinorm}      % phi = sqrt(2 hbar omega/S0) xi, stated after (5.20)
+\labelalias{eq:HkBlocks}{eq:blochmode}  % definition of H_AB(k) (5.10)
+\labelalias{eq:kallowed}{eq:kgrid}      % allowed wavevectors (5.9)
+\labelalias{eq:Dk0}{eq:gamma}           % k->0 limit of the dipolar sum (5.28)
+\labelalias{eq:XD}{eq:XDk}              % definition of D_AB(k)
+\labelalias{eq:torque}{eq:eomop}        % torque equation (5.4)
+\labelalias{eq:ewald}{eq:Dewald}        % Ewald representation
+\labelalias{eq:bj}{eq:beffA}            % effective field
+\labelalias{eq:H}{eq:3.1}               % classical Hamiltonian of section 3
+\labelalias{eq:K}{eq:3.2}               % coupling tensors of section 3
+\labelalias{sec:exciton}{sec:coupling}  % section 6
+\labelalias{sec:quant}{sec:quantum-approach}
+\labelalias{sec:multistart}{sec:minimizer}
+\labelalias{app:shape}{sec:kzero-deriv} % appendix E.1
+\labelalias{lem:B1}{sec:B1}             % lemma of appendix B.1
+\labelalias{lem:comm}{app:comm}         % local spin commutators, appendix B.10
+
+% \mathbb{1} has no glyph in the AMS blackboard font (the digit position holds a different
+% symbol).  Print a bold 1 instead; every other \mathbb letter is unchanged.  This covers
+% \id and any direct \mathbb 1.
+\let\mathbbstd\mathbb
+\renewcommand{\mathbb}[1]{\ifx1#1\mathbf{1}\else\mathbbstd{#1}\fi}
