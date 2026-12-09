@@ -130,9 +130,9 @@
   \small\begin{tabular}{@{}p{0.25\linewidth}p{0.7\linewidth}@{}}}%
  {\end{tabular}\end{tcolorbox}\par\smallskip}
 % ======================================================================================
-% Compatibility definitions
+% Additions (labels / boxes only; no change to any text)
 % ======================================================================================
-% Code box used in s3.tex (same appearance as the 'impl' lists)
+% 'codebox' is used in s3.tex but was not defined; same appearance as the 'impl' lists
 \newenvironment{codebox}{\par\smallskip
   \begin{tcolorbox}[enhanced,breakable,colback=blue!3,colframe=blue!35!black,boxrule=0.4pt,
      arc=1.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,before skip=6pt,after skip=6pt,fontupper=\small]}%
@@ -141,9 +141,10 @@
 \providecommand{\Kcal}{\mathcal K}
 \providecommand{\diag}{\operatorname{diag}}
 
-% Label aliases.  \labelalias{cited name}{defined name} makes a label cited in one file
-% resolve to the equation or section that is defined under another name (number, page and
-% hyperlink).  The aliases below point to the targets named in the comments.
+% Label aliases: some files cite an equation or section under a name that is defined
+% elsewhere under a different name.  \labelalias{cited name}{defined name} makes the
+% cited name resolve to the defined target (number, page and hyperlink), so that no
+% text has to be edited.
 \makeatletter
 \newcommand{\labelalias}[2]{\AtBeginDocument{%
   \expandafter\let\csname r@#1\expandafter\endcsname\csname r@#2\endcsname
@@ -172,7 +173,7 @@
 \labelalias{lem:comm}{app:comm}         % local spin commutators, appendix B.10
 
 % \mathbb{1} has no glyph in the AMS blackboard font (the digit position holds a different
-% symbol).  Print a bold 1 instead; every other \mathbb letter is unchanged.  This covers
-% \id and any direct \mathbb 1.
+% symbol and prints as a crossed "forces" sign).  Print a bold 1 instead; every other
+% \mathbb letter is unchanged.  This fixes \id and every direct \mathbb 1 without editing text.
 \let\mathbbstd\mathbb
 \renewcommand{\mathbb}[1]{\ifx1#1\mathbf{1}\else\mathbbstd{#1}\fi}

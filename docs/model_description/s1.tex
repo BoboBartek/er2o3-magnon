@@ -16,7 +16,7 @@ Photoluminescence data at zero field shows a broad magnon-assisted optical sideb
 The model as presently designed cannot measure optical coherence. However, it can test whether a magnon spectrum can account for the measured sideband and its field dependence, thereby demonstrating that the experimentally observed echoes are associated with optically created magnons at the given field settings. It does so in five steps: (i) compute a classical magnetic energy of the 32 magnetically distinct $Er^{3+}$ ions of the cubic cell, from which ground state spins are found at any field (\cref{sec:energy,sec:ground}); (ii) linear spin-wave theory about those states, giving the magnon bands and mode shapes (\cref{sec:lswt}); (iii) the coupling between the optically excited ion and the magnons, derived from the change of the ion's $g$-tensor on excitation (\cref{sec:coupling}); (iv) the resulting absorption sideband (\cref{sec:absorption}); and (v) the field- and direction-resolved averages of the sideband over a polycrystalline sample, using the $\Th$ point symmetry to reduce the powder average 24-fold (\cref{sec:workflow}).
 
 \subsection{Structure of the calculation}
-\Cref{fig:chain} shows the chain of calculations; every box is a function or a group of functions in the code, listed at the end of the corresponding (sub)section.
+\Cref{fig:chain} shows the chain of calculations; every box is a function or a group of functions in the notebook, listed at the end of the corresponding (sub)section.
 
 \begin{figure}[h]
 \centering
@@ -42,6 +42,6 @@ The model as presently designed cannot measure optical coherence. However, it ca
 
 \paragraph{Units.}
 Distances are in \AA, energies in $K$ (as in the code), fields in $T$. Conversions: $1~\mathrm K\leftrightarrow20.8366~\mathrm{GHz}\leftrightarrow86.173~\mu\mathrm{eV}$.
-\begin{impl}[Code: constants]
+\begin{impl}[Code: constants (notebook section 1)]
 \item \fn{mu\_0}, \fn{mu\_B}, \fn{k\_B}, \fn{GHZ\_PER\_K}, \fn{DD\_PREFACTOR} ($=\mu_0\muB^2/4\pi\kB=0.62295$~K\,\AA$^3$), \fn{J\_0} ($1.442\times10^{-25}$~J $=0.9~\mu$eV), \fn{G\_L} ($=\gL=6/5$, the Land\'e factor of ${}^4I_{15/2}$), \fn{S0} ($=\tfrac12$), \fn{ENERGY\_UNIT\_FROM\_KELVIN}.
 \end{impl}

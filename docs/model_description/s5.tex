@@ -361,7 +361,7 @@ By \cref{eq:kallowed} there are $N_c=N^3$ wavevectors, each with $Z$ positive-fr
 The Bravais lattice is body-centred with primitive vectors $\tfrac L2(\pm1,\pm1,\pm1)$ and 16 Er per primitive cell. The 32-ion cubic cell is always admissible and does not assume that the magnetic structure keeps the body-centring translation; its Brillouin zone is half the primitive one and the bands are folded into it. Densities of states per ion are the same.
 
 \paragraph{Special points and the path.}
-The points $\Gamma=(0,0,0)$, $X=(\tfrac12,0,0)$, $M=(\tfrac12,\tfrac12,0)$, $R=(\tfrac12,\tfrac12,\tfrac12)$ (units of $2\pi/L$) satisfy $\bk\equiv-\bk$ modulo $\mathbf G$; there $\omega(\bk)=\omega(-\bk)$ trivially. The default path is $\Gamma$--$X$--$M$--$\Gamma$--$R$--$X$, with $\Gamma$ replaced by a step of $10^{-4}$ along the outgoing segment because of the non-analyticity of \cref{eq:Dk0}.
+The points $\Gamma=(0,0,0)$, $X=(\tfrac12,0,0)$, $M=(\tfrac12,\tfrac12,0)$, $R=(\tfrac12,\tfrac12,\tfrac12)$ (units of $2\pi/L$) satisfy $\bk\equiv-\bk$ modulo $\mathbf G$; there $\omega(\bk)=\omega(-\bk)$ trivially. The notebook path is $\Gamma$--$X$--$M$--$\Gamma$--$R$--$X$, with $\Gamma$ replaced by a step of $10^{-4}$ along the outgoing segment because of the non-analyticity of \cref{eq:Dk0}.
 \begin{impl}
 \item \fn{k\_grid(cell\_width, points\_per\_axis, kind)}: \fn{kind} $\in\{$\texttt{'shifted'}, \texttt{'gamma'}$\}$; $(n^3,3)$ wavevectors in \AA$^{-1}$ (grids: \cref{sec:dos-def}).
 \item \fn{band\_energies(model, k\_vecs)}: $(n_k,Z)$ magnon energies in K.
