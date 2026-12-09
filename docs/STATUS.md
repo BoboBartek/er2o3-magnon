@@ -29,7 +29,7 @@ The document is a current work in progress.
 
 *Stability and the macrospin assumption*
 - The macrospin (cell-periodic) state is not tested against enlarged magnetic cells; positivity of
-  H(**k**) is checked only on a grid of wavevectors, and no Lipschitz bound turns that into a proof.
+  H(**k**) is checked only on a grid of wavevectors.
 - States returned by the minimizer should be accepted only after the stability test; the fraction that
   fail it has not been reported.
 
@@ -41,21 +41,16 @@ The document is a current work in progress.
   extension.
 - Sample shape: the model uses a sphere (demagnetizing tensor 𝟙/3) at **k** = 0; the experimental
   sample shape is not modelled, and for polycrystalline samples a single tensor is itself an
-  idealization. This affects only modes with a net oscillating moment near Γ.
+  idealization. 
 
 *Ewald summation*
 - The dependence of D(**k**) and of the final observables on the splitting parameter η and the
-  tolerance τ has not been quantified; τ is the size of the Gaussian factor at the cutoff, not an error bound.
+  tolerance τ has not been quantified. 
 
 *Exchange and single-ion input*
 - Uniqueness: the 59-parameter exchange space has not been analysed for sensitivity or identifiability.
   No uniqueness claim is made.
-- Open question: no tested exchange reproduces simultaneously the Moon structure as a minimum, the
-  sideband onset, width and peak structure, and the C₃ᵢ doublet splitting. It is not known whether the
-  59-parameter space contains such a point.
-- The *g*-tensors rest on the cited sources; Z₂ admixture (field-dependent *g*) and the Z₁/Y₁
-  pseudospin identification are untested. Second-order (virtual Z₂) corrections to the projected
-  exchange have not been estimated.
+- The *g*-tensors rest on the cited sources.
 - Truncation of the dipolar sum: the dependence of ground-state energies and critical points on the
   interaction radius, and the difference between the copy-averaged and the single-representative sum,
   have not been measured.
