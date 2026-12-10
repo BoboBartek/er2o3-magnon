@@ -1,0 +1,77 @@
+\section{Expansion of Classical Energies}\label{app:expansion}
+\textbf{Statement.} For a classical energy of the form \cref{eq:Egen} the expansion in the transverse tilts is \cref{eq:Eexp}; applied to the lattice energy it gives \cref{eq:harmonic}, and applied to the excited-ion energy it gives \cref{eq:dE,eq:dE0,eq:forces}.
+
+\subsection{Ground State: The Harmonic Energy}\label{app:classharm}
+We recall the parametrization of spins infinitesmally tilted along their transverse axes from \cref{eq:chart}: $\bm_i=\bs_i+\mathbf a_i+\mathbf c_i+O(\xi^3)$ with $\mathbf a_i=P_i\bxi_i$ and $\mathbf c_i=-\tfrac12|\bxi_i|^2\bs_i$.
+
+\paragraph{General Form Of The Energy.}
+For symmetric couplings $K_{i'i}=K_{ii'}^\transp$ ($K_{ii}=0$) and fields $\bzeta_i$ we define 
+\begin{equation}
+E[K,\bzeta](\bxi)=\tfrac12S_0^2\sum_{i\neq i'}\bm_i^\transp K_{ii'}\bm_{i'}-S_0\sum_i\bzeta_i\!\cdot\bm_i\label{eq:Egen}
+\end{equation}
+as the energy as a function of the spin tilts $\bxi$, parametrized by the exchange and dipolar couplings $K$ and local fields $\bzeta$. 
+We observe that because the correction to the longitudinal component is quadratic, all terms in the energy linear in $\bxi$ must come from the bilinear components. Each bilinear form expands as
+\[
+\bm_i^\transp K\bm_{i'}=\bs_i^\transp K\bs_{i'}+\big[\mathbf a_i^\transp K\bs_{i'}+\bs_i^\transp K\mathbf a_{i'}\big]+\big[\mathbf a_i^\transp K\mathbf a_{i'}+\mathbf c_i^\transp K\bs_{i'}+\bs_i^\transp K\mathbf c_{i'}\big]+O(\xi^3).
+\]
+With the effective field $\bb_i=\bzeta_i-S_0\sum_{i'}K_{ii'}\bs_{i'}$, including the Zeeman component, we collect powers of $\xi$, using the invariance of all quadratic forms under $i \leftrightarrow i' (K_{ii'}=K_{i'i}^T)$:
+\begin{itemize}[itemsep=1pt]
+\item $O(\xi^0)$: $E_0=\tfrac12S_0^2\sum\bs_i^\transp K_{ii'}\bs_{i'}-S_0\sum\bzeta_i\!\cdot\bs_i$;
+\item $O(\xi^1)$: $S_0^2\sum_i\bxi_i^\transp P_i^\transp\sum_{i'}K_{ii'}\bs_{i'}-S_0\sum_i\bxi_i^\transp P_i^\transp\bzeta_i=-S_0\sum_i\bxi_i^\transp P_i^\transp\bb_i$;
+\item $O(\xi^2)$: a tilt--tilt coupling term $\tfrac12S_0^2\sum\bxi_i^\transp P_i^\transp K_{ii'}P_{i'}\bxi_{i'}$ plus longitudinal coupling, $S_0^2\sum_i\mathbf c_i^\transp\sum_{i'}K_{ii'}\bs_{i'}-S_0\sum_i\bzeta_i\!\cdot\mathbf c_i=\tfrac12S_0\sum_i|\bxi_i|^2\,\bs_i\!\cdot\bb_i$.
+\end{itemize}
+Hence, with $h_i=\bs_i\!\cdot\bb_i$,
+\begin{equation}
+E[K,\bzeta](\bxi)=E_0-S_0\sum_i\bxi_i^\transp P_i^\transp\bb_i+\frac{S_0^2}2\bxi^\transp H[K,\bzeta]\bxi+O(\xi^3),\qquad H_{ii'}=P_i^\transp K_{ii'}P_{i'}+\delta_{ii'}\frac{h_i}{S_0}\id_2.\label{eq:Eexp}
+\end{equation}
+\paragraph{Harmonic Form At Stationary States.}
+At a stationary state the effective field is completely orthogonal to the transverse plane normal to the equilibrium spin, whence $P_i^\transp\bb_i=0$, and \cref{eq:harmonic} follows.
+
+\subsection{The excited ion}\label{sec:A2}
+\begin{proposition}[energy shift]\label{prop:shift}
+At a stationary ground state, with $\Delta E(\bxi)$ the energy of $\Delta H_R$ (\cref{eq:dH}) on the chart \cref{eq:chart}, \cref{eq:dE,eq:dE0,eq:forces} hold, and $\Delta H_{RR}=(\Delta h_R/S_0)\id_2$ with $\Delta h_R=-\Delta E_0/S_0$, $\Delta H_{Rj}=P_R^\transp\Delta K_{Rj}P_j=\Delta H_{jR}^\transp$, $\Delta H_{jj}=-(\bs_j^\transp\Delta K_{jR}\bs_R)\id_2$ ($j\neq R$), all other blocks zero.
+\end{proposition}
+\begin{proof}
+Extend $\Delta K$ by $\Delta K_{jR}=\Delta K_{Rj}^\transp$ and by zero for pairs not containing $R$, and set $\Delta\bzeta_i=\delta_{iR}\Delta\bzeta_R$. Then $\tfrac12S_0^2\sum_{i\neq i'}\bm_i^\transp\Delta K_{ii'}\bm_{i'}=S_0^2\sum_{j\neq R}\bm_R^\transp\Delta K_{Rj}\bm_j$, so $\Delta E=E[\Delta K,\Delta\bzeta]$ in the notation of \cref{eq:Egen}. \Cref{eq:Eexp} holds for any symmetric $K$ and any $\bzeta$ without using stationarity (stationarity is used only to remove the linear term of $E_g$), so
+\begin{equation}
+\Delta E=\Delta E_0-S_0\sum_i\bxi_i^\transp P_i^\transp\Delta\bb_i+\frac{S_0^2}2\bxi^\transp\Delta H\bxi+O(\xi^3),\qquad\Delta\bb_i=\Delta\bzeta_i-S_0\sum_{i'}\Delta K_{ii'}\bs_{i'},
+\end{equation}
+with $\Delta H_{ii'}=P_i^\transp\Delta K_{ii'}P_{i'}+\delta_{ii'}(\bs_i\!\cdot\Delta\bb_i/S_0)\id_2$. Only two kinds of $\Delta\bb_i$ are nonzero:
+\begin{equation}
+\Delta\bb_R=\Delta\bzeta_R-S_0\sum_{j\neq R}\Delta K_{Rj}\bs_j,\qquad\Delta\bb_j=-S_0\Delta K_{jR}\bs_R\quad(j\neq R).
+\end{equation}
+With $\bff_i\equiv-P_i^\transp\Delta\bb_i$ these are \cref{eq:forces}, and $\Delta E_0$ is the value at $\bxi=0$, \cref{eq:dE0}. Finally
+\begin{equation}
+\Delta h_R=\bs_R\!\cdot\Delta\bb_R=\Delta\bzeta_R\!\cdot\bs_R-S_0\bs_R^\transp\sum_{j\neq R}\Delta K_{Rj}\bs_j=-\frac{\Delta E_0}{S_0},\qquad\frac{\bs_j\!\cdot\Delta\bb_j}{S_0}=-\bs_j^\transp\Delta K_{jR}\bs_R.
+\end{equation}
+\end{proof}
+\begin{corollary}[relaxation]\label{cor:relax}
+(i) The gradient of the excited-state energy at $\bxi=0$ is exactly $S_0\bff$. (ii) If $\Delta H$ is neglected, $E_g+\Delta E$ is minimized at $\bxi^*=-H^{-1}\bff/S_0$ and lowered by $\Erel=\tfrac12\bff^\transp H^{-1}\bff$. (iii) $\bff_j\neq0$ requires the change of the field on $j$ to have a component transverse to $\bs_j$; a purely longitudinal change enters only $\Delta E_0$.
+\end{corollary}
+\begin{proof}
+(i) The gradient of $E_g$ vanishes at $\bxi=0$ (no linear term), and the gradient of $\Delta E$ is $S_0\bff$ by \cref{eq:dE}. (ii) $S_0\bff\!\cdot\bxi+\tfrac{S_0^2}2\bxi^\transp H\bxi$ is a quadratic form with $H\succ0$; setting its gradient to zero gives $\bxi^*$, and the minimum is $-\tfrac12\bff^\transp H^{-1}\bff$ (the factors $S_0$ cancel). (iii) $\bff_j=-P_j^\transp\Delta\bb_j$ projects onto the plane transverse to $\bs_j$.
+\end{proof}
+These are expansions of the \emph{classical} energy; the operator statement differs by ordering corrections of relative order $1/S_0$, the order of the Holstein--Primakoff truncation.
+
+\subsection{Proof of the relaxation-energy forms}\label{app:relax}
+\textbf{Statement.} For $\bk$ running over a set closed under $\bk\to-\bk$, the three forms of $\Erel$ in \cref{eq:Erel-forms} coincide.
+
+\textbf{Goal and plan.} We show that $\tfrac12\bff^\transp H^{-1}\bff$ equals the Bloch-space form and then the mode sum. The ingredients are the translation invariance of $H$ (\cref{sec:bloch}) and the normalization \cref{eq:norm2}.
+
+\begin{proof}
+\emph{Bloch form.} By translation invariance (with the phase convention of \cref{eq:HkBlocks}) the real-space inverse is
+\begin{equation}
+(H^{-1})_{jj'}=\frac1{N_c}\sum_{\bk}[H(\bk)^{-1}]_{AA'}\,\ee^{-\ii\bk\cdot(\br_{j'}-\br_j)}.
+\end{equation}
+Hence
+\begin{equation}
+\bff^\transp H^{-1}\bff=\frac1{N_c}\sum_{\bk}F_{\mathrm P}(\bk)^\dg H(\bk)^{-1}F_{\mathrm P}(\bk),\qquad F_{\mathrm P}(\bk)=\sum_j\bff_j\ee^{-\ii\bk\cdot\br_j}.
+\end{equation}
+For real $\bff$, $F_{\mathrm P}(\bk)=\ee^{-\ii\bk\cdot\br_R}\tilde F(\bk)^*$ (with the excited ion's own force included), and the phase cancels in the quadratic form, giving the middle form of \cref{eq:Erel-forms}.
+
+\emph{Mode sum.} Let $\Phi=(\bphi_n(\bk),\bphi_n(-\bk)^*)$ be the matrix of all $2Z$ mode vectors at $\bk$. By \cref{eq:norm2}, $\Phi^\dg H(\bk)\Phi=\tfrac2{S_0}\mathrm{diag}(\hbar\omega_n(\bk),\hbar\omega_n(-\bk))\equiv\mathcal D$, so
+\begin{equation}
+H(\bk)^{-1}=\Phi\mathcal D^{-1}\Phi^\dg=\frac{S_0}2\Big[\sum_n\frac{\bphi_n(\bk)\bphi_n(\bk)^\dg}{\hbar\omega_n(\bk)}+\sum_n\frac{\bphi_n(-\bk)^*\bphi_n(-\bk)^\transp}{\hbar\omega_n(-\bk)}\Big].
+\end{equation}
+Insert into $\tilde F^\transp H^{-1}\tilde F^*$ and use $\bphi_n(\bk)^\transp\tilde F(\bk)=\sqrt{2/S_0}\,V_n(\bk)\ee^{-\ii\bk\cdot\br_R}$ (\cref{eq:Vthrough}) together with $\tilde F(\bk)^*=\tilde F(-\bk)$: the first sum gives $\sum_n|V_n(\bk)|^2/\hbar\omega_n(\bk)$ and the second $\sum_n|V_n(-\bk)|^2/\hbar\omega_n(-\bk)$. Summing over a set closed under $\bk\to-\bk$ doubles the first, which cancels the factor $\tfrac12$ and gives the last form. It equals $\sum_p\hbar\omega_p|x_p|^2$ with $x_p=V_p^*/(\sqrt{N_c}\hbar\omega_p)$.
+\end{proof}
